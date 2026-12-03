@@ -6,7 +6,7 @@
 const SITE = {
 
   /* --- Genel --- */
-  name: "Selçuk YİĞİT",          // Örn: "Ahmet Yılmaz"
+  name: "Selçuk Yiğit",          // Örn: "Ahmet Yılmaz"
   title: "Yazılım & Ürün Geliştirme",
   tagline: "Fikirlerinizi hayata geçiren ürünler geliştiriyorum.",
   domain: "https://selcukcodestr.github.io/devselcukyigit/",

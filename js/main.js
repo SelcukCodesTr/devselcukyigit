@@ -16,7 +16,15 @@
 
   // --- WhatsApp ---
   const wa = document.getElementById("wa-float");
-  if (wa) wa.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Merhaba, siteniz üzerinden ulaşıyorum.")}`;
+  const waUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Merhaba, siteniz üzerinden ulaşıyorum.")}`;
+  if (wa) {
+    if (wa.tagName === "A") wa.href = waUrl;
+    wa.addEventListener("click", e => {
+      e.preventDefault();
+      window.open(waUrl, "_blank", "noopener");
+      window.trackEvent("whatsapp_click");
+    });
+  }
 
   // --- Sosyal medya ---
   const socialsEl = document.getElementById("socials");
@@ -293,6 +301,4 @@
     if (window.gtag) gtag("event", name, params || {});
   };
 
-  // WhatsApp tıklamasını takip et
-  if (wa) wa.addEventListener("click", () => window.trackEvent("whatsapp_click"));
 })();

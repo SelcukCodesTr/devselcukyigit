@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>İletişim — Selçuk Yiğit</title>
+<meta name="description" content="Proje teklifi almak veya iletişime geçmek için formu doldurun.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -154,6 +155,11 @@ document.getElementById('quote-form').addEventListener('submit', async e => {
 
   const data = { name, contact, service, budget, note };
 
+  // Popup engelleyiciyi aşmak için pencereyi gönderim anında (kullanıcı
+  // hareketi sırasında) açıyoruz; sunucu çalışırsa kapatacağız.
+  let waWin = null;
+  try { waWin = window.open("", "_blank"); } catch (_) {}
+
   try {
     // Önce sunucuya gönder (e-posta için). Sunucu yoksa WhatsApp'a düşer.
     const res = await fetch('/api/quote', {
@@ -162,6 +168,7 @@ document.getElementById('quote-form').addEventListener('submit', async e => {
       body: JSON.stringify(data)
     });
     if (res.ok) {
+      if (waWin) waWin.close();
       document.getElementById('form-success').style.display = 'block';
       e.target.reset();
       return;
@@ -173,7 +180,9 @@ document.getElementById('quote-form').addEventListener('submit', async e => {
     `Ad: ${name}\nİletişim: ${contact}\nHizmet: ${service}\n` +
     (budget ? `Bütçe: ${budget}\n` : '') +
     `Not: ${note}`;
-  window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`, '_blank');
+  const waUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+  if (waWin) waWin.location.href = waUrl;
+  else window.open(waUrl, '_blank', 'noopener');
   document.getElementById('form-success').style.display = 'block';
   e.target.reset();
 });
