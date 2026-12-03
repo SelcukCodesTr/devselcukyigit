@@ -192,19 +192,20 @@
         .then(xml => {
           const ids = [...xml.matchAll(/<yt:videoId>([^<]+)<\/yt:videoId>/g)].slice(0, 6).map(m => m[1]);
           if (!ids.length) throw new Error("video yok");
-          ytEl.innerHTML = ids.map(id =>
-            `<div class="yt-item"><iframe src="https://www.youtube.com/embed/${id}" loading="lazy" allowfullscreen></iframe></div>`).join("");
+          ytEl.innerHTML = ids.map(id => ytIframe(id)).join("");
         })
         .catch(() => { ytEl.innerHTML = manualVideos(); });
     } else {
       ytEl.innerHTML = manualVideos();
     }
   }
+  function ytIframe(id) {
+    return `<div class="yt-item"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  }
   function manualVideos() {
     const ids = SITE.youtube.videoIds.filter(id => !id.includes("ID_"));
     if (!ids.length) return '<p class="yt-placeholder" style="grid-column:1/-1">YouTube video ID\'lerinizi js/config.js dosyasına ekleyin.</p>';
-    return ids.map(id =>
-      `<div class="yt-item"><iframe src="https://www.youtube.com/embed/${id}" loading="lazy" allowfullscreen></iframe></div>`).join("");
+    return ids.map(ytIframe).join("");
   }
 
   // --- Scroll animasyonları: her bölüm farklı varyant ---
