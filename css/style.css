@@ -152,6 +152,7 @@ section { padding: 80px 0; }
   transition: transform .2s, border-color .2s;
 }
 .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.project-card { cursor: pointer; }
 .card .icon { font-size: 1.8rem; margin-bottom: 12px; }
 .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
 .card p { color: var(--muted); font-size: .93rem; }
@@ -282,6 +283,27 @@ section { padding: 80px 0; }
 .footer-links { display: flex; gap: 20px; }
 .footer-links a:hover { color: var(--text); }
 
+/* ============ DENEYİM ZAMAN ÇİZELGESİ ============ */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px;
+  width: 2px; background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  border-radius: 2px;
+}
+.tl-item { position: relative; margin-bottom: 26px; }
+.tl-dot {
+  position: absolute; left: -28px; top: 6px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--accent);
+  box-shadow: 0 0 12px rgba(79,140,255,.5);
+}
+.tl-content {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 22px;
+}
+.tl-content b { color: var(--accent); display: block; margin-bottom: 6px; }
+.tl-content p { color: var(--muted); font-size: .95rem; margin: 0; }
+
 /* ============ SSS ============ */
 .faq-item {
   background: var(--card); border: 1px solid var(--border);
@@ -371,8 +393,21 @@ section { padding: 80px 0; }
 .gallery-btn { display: inline-block; }
 
 /* ============ ANİMASYON ============
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
-.reveal.visible { opacity: 1; transform: none; }
+.reveal { opacity: 0; transition: opacity .6s, transform .6s, filter .6s; }
+.reveal.visible { opacity: 1; transform: none; filter: none; }
+
+/* Varyantlar — her katman farklı giriş yapar */
+.reveal-up    { transform: translateY(40px); }
+.reveal-left  { transform: translateX(-60px); }
+.reveal-right { transform: translateX(60px); }
+.reveal-scale { transform: scale(.85); }
+.reveal-blur  { transform: translateY(20px); filter: blur(8px); }
+
+/* Hero parallax */
+.hero-logo, .hero h1, .hero p, .hero-btns {
+  transition: transform .1s linear, opacity .3s;
+  will-change: transform;
+}
 
 /* ============ İLETİŞİM BİLGİ ============ */
 .contact-info { display: grid; gap: 14px; margin-top: 30px; }

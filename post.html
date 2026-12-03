@@ -91,15 +91,29 @@ if (!post) {
     <p style="margin-top:24px"><a href="blog.html" style="color:var(--accent)">← Tüm yazılara dön</a></p>`;
 } else {
   document.title = post.title + " — Selçuk Yiğit";
+  const meta = [post.date, post.category, post.readingTime ? post.readingTime + " dk okuma" : ""].filter(Boolean).join(" · ");
   art.innerHTML = `
-    <div class="date">${post.date}</div>
+    <div class="date">${meta}</div>
     <h1>${post.title}</h1>
     <div class="article-body">${post.content}</div>`;
   const prev = POSTS[idx - 1], next = POSTS[idx + 1];
+  const others = POSTS.filter((_, i) => i !== idx);
   nav.innerHTML = `
     ${prev ? `<a href="post.html?p=${prev.slug}">← ${prev.title}</a>` : "<span></span>"}
     <a href="blog.html">Tüm Yazılar</a>
     ${next ? `<a href="post.html?p=${next.slug}">${next.title} →</a>` : "<span></span>"}`;
+  if (others.length) {
+    const rel = document.createElement("div");
+    rel.style.cssText = "max-width:720px;margin:48px auto 0;padding:0 20px 60px";
+    rel.innerHTML = `<h2 style="font-size:1.2rem;margin-bottom:16px">İlgili Yazılar</h2>
+      <div class="grid">${others.map(o => `
+        <a class="card post-card" href="post.html?p=${o.slug}">
+          <div class="date">${o.date}${o.category ? ` · <span class="tag">${o.category}</span>` : ""}</div>
+          <h3 style="font-size:1rem">${o.title}</h3>
+          <p>${o.excerpt}</p>
+        </a>`).join("")}</div>`;
+    document.querySelector(".article-nav").after(rel);
+  }
 }
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>

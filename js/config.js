@@ -30,9 +30,17 @@ const SITE = {
   youtube: {
     // "auto": kanal ID'nizi girerseniz en son videolar otomatik gelir.
     // "manual": false yapıp videoId listesi girerseniz seçtikleriniz gösterilir.
-    auto: true,
-    channelId: "UC1osc34xfn25nQWS-GTEjig",   // YouTube kanal ID'niz
-    videoIds: ["VIDEO_ID_1", "VIDEO_ID_2", "VIDEO_ID_3"] // Otomatik kapalıysa bunlar kullanılır
+    auto: false,   // RSS tarayıcıdan okunamıyor (CORS); videoIds kullanılıyor
+    channelId: "UC1osc34xfn25nQWS-GTEjig",
+    // Kanalınızın son videoları (youtube.com/@selcukcodes → video linklerindeki ID'ler)
+    videoIds: [
+      "vvyPBfWGLVA",  // Marjio ile Profesyonel E-Ticaret Deneyimi // DİGGO
+      "z6gYV_PpxQg",  // ChatGPT Claude ve Gemini Maliyetsiz Üretim: Marjio
+      "JAHIXwv-mHg",  // Ücretsiz Yapay Zeka Geliştirmek
+      "Ly4sDgWnafU",  // Kendi AI Asistanım: JarvisCore İlk Demosu
+      "vddAHA8wPDE",  // Web Tabanlı Uzay RPG Mimari Anatomisi
+      "l_bVrJwP4bM"   // HTML & CSS Animation Tasarım
+    ]
   },
 
   /* --- İstatistikler (ana sayfada gösterilir) --- */
@@ -107,12 +115,16 @@ const SITE = {
     {
       slug: "english-word-rally",
       title: "English Word Rally",
-      desc: "Tarayıcıda oynanan İngilizce kelime bilgisi yarışması web uygulaması. Firebase altyapısı üzerinde yayınlandı; kelime bilgini test eden hızlı ve eğlenceli bir deneyim.",
-      detail: "English Word Rally, Firebase Hosting üzerinde yayınlanan, kurulum gerektirmeden tarayıcıda oynanan bir İngilizce kelime yarışması. Mobil ve masaüstü görünüme uyumlu arayüzüyle kelime dağarcığını eğlenceli bir formatta test ediyor.",
-      tags: ["JavaScript", "Firebase", "Web Uygulaması"],
-      image: "img/wordrally/app.png",
+      desc: "Oyunlaştırılmış İngilizce öğrenme uygulaması. Kısa dersler, günlük hedefler, XP ve lig sistemi, sesli pratik, mağaza ve profil takibi ile düzenli İngilizce çalışma alışkanlığı kazandırıyor. Firebase altyapısı üzerinde yayınlandı.",
+      detail: "English Word Rally, Duolingo tarzı oyunlaştırmayla İngilizce öğreten bir web uygulaması. Kullanıcılar kısa derslerle kelime eşleştirme, dinleme ve konuşma pratikleri yapıyor; her ders XP kazandırıyor, günlük hedefler seriyi canlı tutuyor ve lig tablosunda diğer öğrenenlerle yarışılıyor. Ek olarak tekrar modülü, mağaza, profil ve seviye sistemi içeriyor. Tamamen tarayıcıda çalışıyor; kurulum gerektirmeden Firebase Hosting üzerinden yayında.",
+      tags: ["JavaScript", "Firebase", "Web Uygulaması", "Eğitim Teknolojisi"],
+      image: "img/wordrally/home.png",
       tabs: [
-        { label: "Masaüstü", images: ["img/wordrally/app.png"] },
+        { label: "Ana Sayfa", images: ["img/wordrally/home.png"] },
+        { label: "Ders", images: ["img/wordrally/lesson.png"] },
+        { label: "Öğren", images: ["img/wordrally/learn.png"] },
+        { label: "Mağaza", images: ["img/wordrally/shop.png"] },
+        { label: "Profil", images: ["img/wordrally/profile.png"] },
         { label: "Mobil", images: ["img/wordrally/mobile.png"] }
       ],
       link: "https://english-word-rally.web.app",

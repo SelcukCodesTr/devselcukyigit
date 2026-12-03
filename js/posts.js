@@ -7,6 +7,8 @@ const POSTS = [
     slug: "jarviscore-yerel-ai-ajan",
     title: "JarvisCore: Kendi Bilgisayarımda Çalışan Yapay Zekâ Ajanı",
     date: "2025-11",
+    category: "Yapay Zeka",
+    readingTime: 4,
     excerpt: "Yerel dil modelleriyle kod yazan, test eden ve proje takip eden kişisel AI çalışma ortamımı nasıl geliştirdiğimi anlatıyorum.",
     content: `
 <p>Merhaba, ben Selçuk. Bu yazıda size en sevdiğim projemi anlatmak istiyorum: <strong>JarvisCore</strong> — kendi bilgisayarımda çalışan, yerel yapay zekâ modelleriyle yazılım geliştiren kişisel bir ajan platformu.</p>

@@ -59,7 +59,7 @@
     const galleryBtn = p.tabs
       ? `<button class="btn btn-outline gallery-btn" data-gallery="${totalImgs}">📷 Görüntüleri Gör (${totalImgs})</button>`
       : "";
-    return `<div class="card project-card" data-project-tabs='${p.tabs ? JSON.stringify(p.tabs).replace(/'/g, "&#39;") : ""}'>
+    return `<div class="card project-card" data-slug="${p.slug || encodeURIComponent(p.title)}" data-project-tabs='${p.tabs ? JSON.stringify(p.tabs).replace(/'/g, "&#39;") : ""}'>
       <div class="project-img">${img}</div>
       <div class="project-body"><h3>${p.title}</h3><p>${p.desc}</p>
       <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>${link}${detail}${galleryBtn}</div></div>`;
@@ -73,6 +73,13 @@
   if (allEl) {
     allEl.innerHTML = SITE.projects.map(projectCard).join("");
   }
+
+  // --- Proje kartına tıklayınca detaya git ---
+  document.addEventListener("click", e => {
+    const card = e.target.closest(".project-card");
+    if (!card || e.target.closest("a,button")) return;
+    if (card.dataset.slug) location.href = "proje.html?p=" + card.dataset.slug;
+  });
 
   // --- Sekmeli görsel galerisi (lightbox) ---
   (function initLightbox() {
@@ -192,11 +199,81 @@
       `<div class="yt-item"><iframe src="https://www.youtube.com/embed/${id}" loading="lazy" allowfullscreen></iframe></div>`).join("");
   }
 
-  // --- Scroll reveal animasyonu ---
+  // --- Scroll animasyonları: her bölüm farklı varyant ---
+  function variantFor(el) {
+    if (el.classList.contains("stat")) return "reveal-up";
+    if (el.closest("#services")) {
+      const cards = [...el.parentElement.children];
+      return cards.indexOf(el) % 2 ? "reveal-right" : "reveal-left";
+    }
+    if (el.closest("#featured-projects, #all-projects")) return "reveal-scale";
+    if (el.closest(".yt-grid")) return "reveal-left";
+    if (el.classList.contains("faq-item")) return "reveal-blur";
+    return "reveal-up";
+  }
+
   const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        io.unobserve(e.target);
+        // Sayaç animasyonu
+        const b = e.target.querySelector(".stat b, b");
+        if (e.target.classList.contains("stat") && b) animateCount(b);
+      }
+    });
   }, { threshold: 0.12 });
-  document.querySelectorAll(".card, .stat, .reveal").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+
+  function animateCount(el) {
+    const raw = el.textContent;
+    const m = raw.match(/^([\d.,]+)(.*)$/);
+    if (!m) return;
+    const target = parseFloat(m[1].replace(",", "."));
+    const suffix = raw.slice(m[1].length);
+    const dec = m[1].includes(",") ? 1 : 0;
+    const dur = 1200, t0 = performance.now();
+    function tick(t) {
+      const p = Math.min((t - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(dec).replace(".", ",") + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = raw;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  document.querySelectorAll(".card, .stat, .reveal, .faq-item, .yt-item")
+    .forEach(el => {
+      el.classList.add("reveal", variantFor(el));
+      io.observe(el);
+    });
+
+  // Stagger: aynı grid içindeki kartlara kademeli gecikme
+  document.querySelectorAll(".grid, .yt-grid").forEach(grid => {
+    [...grid.children].forEach((child, i) => {
+      child.style.transitionDelay = (i % 4) * 90 + "ms";
+    });
+  });
+
+  // --- Hero parallax ---
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    const layers = hero.querySelectorAll(".hero-logo, .hero h1, .hero p, .hero-btns");
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        layers.forEach((el, i) => {
+          const depth = 0.15 + i * 0.08;
+          el.style.transform = `translateY(${y * depth}px)`;
+          el.style.opacity = Math.max(0, 1 - y / 700);
+        });
+        ticking = false;
+      });
+    }, { passive: true });
+  }
 
   // --- Google Analytics ---
   if (SITE.analytics && SITE.analytics.gaId) {

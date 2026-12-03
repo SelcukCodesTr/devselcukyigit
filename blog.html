@@ -83,7 +83,7 @@ const list = document.getElementById("post-list");
 if (POSTS.length) {
   list.innerHTML = POSTS.map(p => `
     <a class="card post-card" href="post.html?p=${p.slug}">
-      <div class="date">${p.date}</div>
+      <div class="date">${p.date}${p.category ? ` · <span class="tag">${p.category}</span>` : ""}${p.readingTime ? ` · ${p.readingTime} dk okuma` : ""}</div>
       <h3>${p.title}</h3>
       <p>${p.excerpt}</p>
     </a>`).join("");
