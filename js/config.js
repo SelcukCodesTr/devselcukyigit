@@ -37,10 +37,10 @@ const SITE = {
 
   /* --- İstatistikler (ana sayfada gösterilir) --- */
   stats: [
-    { value: "10+",  label: "Tamamlanan Proje" },
-    { value: "2+",   label: "Yıl Deneyim" },
-    { value: "20+",  label: "Mutlu Müşteri" },
-    { value: "7/24", label: "Destek" }
+    { value: "4+",    label: "Tamamlanan Proje" },
+    { value: "2+",    label: "Yıl Deneyim" },
+    { value: "1100+", label: "Otomatik Test" },
+    { value: "1",     label: "Google Play Oyunu" }
   ],
 
   /* --- Hizmetler / Ürünler (ana sayfa + teklif formunda kullanılır) --- */
@@ -73,15 +73,15 @@ const SITE = {
       featured: true
     },
     {
-      slug: "marjio",
-      title: "Marjio — Yerel AI Çalışma Ortamı",
+      slug: "jarviscore",
+      title: "JarvisCore — Yerel AI Çalışma Ortamı",
       desc: "Kendi bilgisayarımda çalışan, yerel dil modelleriyle yazılım geliştiren kişisel yapay zekâ ajanı. FastAPI backend + masaüstü arayüzü; kod yazma, test çalıştırma ve proje takibini sohbet üzerinden yapar. Değiştirilemez politika motoru ve onay sistemiyle her etki kayıt altına alınır (~1100 test).",
-      detail: "Marjio (GitHub: JarvisCore), tamamen yerel çalışan bir AI ajan platformu. llama.cpp tabanlı modellerle sohbet üzerinden yazılım planlama, kod yazma, test çalıştırma ve proje takibi yapıyor. FastAPI backend + pywebview/tek-sayfa web arayüzüyle hem masaüstü hem tarayıcıdan kullanılabiliyor. En dikkat çekici yanı güvenlik mimarisi: finansal sistemlere erişim değiştirilemez şekilde yasak, her eylem politika motoru ve günlük (journal) kaydından geçiyor, onaylar öğrenilerek tekrarlanan işlemler otomatikleşiyor ama hard-coded sınırlar her zaman duruyor. Atomik kayıt, iş defteri ve dayanıklılık prensipleriyle çökme sonrası durum kaybolmuyor. ~1146 otomatik test ile doğrulanıyor.",
+      detail: "JarvisCore, tamamen yerel çalışan bir AI ajan platformu. llama.cpp tabanlı modellerle sohbet üzerinden yazılım planlama, kod yazma, test çalıştırma ve proje takibi yapıyor. FastAPI backend + pywebview/tek-sayfa web arayüzüyle hem masaüstü hem tarayıcıdan kullanılabiliyor. En dikkat çekici yanı güvenlik mimarisi: finansal sistemlere erişim değiştirilemez şekilde yasak, her eylem politika motoru ve günlük (journal) kaydından geçiyor, onaylar öğrenilerek tekrarlanan işlemler otomatikleşiyor ama hard-coded sınırlar her zaman duruyor. Atomik kayıt, iş defteri ve dayanıklılık prensipleriyle çökme sonrası durum kaybolmuyor. ~1146 otomatik test ile doğrulanıyor.",
       tags: ["Python", "FastAPI", "LLM", "llama.cpp", "Masaüstü Uygulama"],
-      image: "img/marjio/app.png",
+      image: "img/jarviscore/app.png",
       tabs: [
-        { label: "Genel Bakış", images: ["img/marjio/app.png"] },
-        { label: "Tam Arayüz", images: ["img/marjio/app-full.png"] }
+        { label: "Genel Bakış", images: ["img/jarviscore/app.png"] },
+        { label: "Tam Arayüz", images: ["img/jarviscore/app-full.png"] }
       ],
       link: "https://github.com/SelcukCodesTr/JarvisCore",
       featured: true
