@@ -5,10 +5,7 @@
   // --- İsim ve slogan ---
   document.querySelectorAll("#hero-name, #footer-name, .footer-name")
     .forEach(el => el.textContent = SITE.name);
-  const logoEl = document.querySelector(".logo");
-  if (logoEl && !logoEl.querySelector("img")) {
-    logoEl.innerHTML = SITE.name.split(" ")[0] + "<span>.</span>";
-  }
+  // Logo: HTML'de sabit "Selçuk." animasyonlu logo olarak tanımlı.
 
   const tagline = document.getElementById("hero-tagline");
   if (tagline) tagline.textContent = SITE.tagline;

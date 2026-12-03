@@ -48,7 +48,27 @@ section { padding: 80px 0; }
   max-width: var(--max); margin: 0 auto; padding: 14px 20px;
   display: flex; align-items: center; justify-content: space-between;
 }
-.logo { font-weight: 800; font-size: 1.15rem; letter-spacing: .5px; display: flex; align-items: center; }
+.logo {
+  font-weight: 800; font-size: 1.15rem; letter-spacing: .5px;
+  display: flex; align-items: center;
+  background: linear-gradient(90deg, #e8ecf4 0%, #4f8cff 45%, #7c5cff 55%, #e8ecf4 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: logoFlow 5s linear infinite;
+}
+.logo .dot {
+  display: inline-block;
+  animation: dotPulse 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(124,92,255,.8));
+}
+@keyframes logoFlow {
+  to { background-position: 220% center; }
+}
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: .6; }
+}
 .logo-img {
   height: 38px; width: auto; display: block;
   border-radius: 10px; border: 1px solid var(--border);
