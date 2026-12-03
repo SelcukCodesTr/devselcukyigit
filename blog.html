@@ -14,6 +14,13 @@
   .post-card p { color: var(--muted); font-size: .95rem; }
   .post-card:hover h3 { color: var(--accent); }
   .empty { text-align: center; color: var(--muted); padding: 60px 0; }
+  .featured-post { margin-bottom: 32px; }
+  .featured-post .post-card {
+    padding: 32px; border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(79,140,255,.08), rgba(168,85,247,.08));
+  }
+  .featured-post .post-card h3 { font-size: 1.6rem; }
+  .featured-post .post-card p { max-width: 640px; }
 </style>
 </head>
 <body>
@@ -81,12 +88,14 @@
 <script>
 const list = document.getElementById("post-list");
 if (POSTS.length) {
-  list.innerHTML = POSTS.map(p => `
+  const card = p => `
     <a class="card post-card" href="post.html?p=${p.slug}">
       <div class="date">${p.date}${p.category ? ` · <span class="tag">${p.category}</span>` : ""}${p.readingTime ? ` · ${p.readingTime} dk okuma` : ""}</div>
       <h3>${p.title}</h3>
       <p>${p.excerpt}</p>
-    </a>`).join("");
+    </a>`;
+  list.innerHTML = `<div class="featured-post">${card(POSTS[0])}</div>`
+    + (POSTS.length > 1 ? `<div class="grid">${POSTS.slice(1).map(card).join("")}</div>` : "");
 } else {
   list.innerHTML = '<p class="empty">Henüz yazı yok — yakında!</p>';
 }
