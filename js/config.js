@@ -9,7 +9,7 @@ const SITE = {
   name: "Selçuk YİĞİT",          // Örn: "Ahmet Yılmaz"
   title: "Yazılım & Ürün Geliştirme",
   tagline: "Fikirlerinizi hayata geçiren ürünler geliştiriyorum.",
-  domain: "ornek.com",
+  domain: "https://selcukcodestr.github.io/devselcukyigit/",
 
   /* --- İletişim --- */
   email: "selcuk.dev.tr@gmail.com",
@@ -170,6 +170,6 @@ Proje süreleri ve fiyatlar projeye göre değişir; kesin bilgi için teklif fo
   /* --- Analitik --- */
   analytics: {
     // Google Analytics 4 ölçüm ID'niz (G-XXXXXXXXXX). Boşsa takip çalışmaz.
-    gaId: ""
+    gaId: "G-66X8NGH4K0"
   }
 };
