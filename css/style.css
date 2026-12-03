@@ -399,16 +399,12 @@ section { padding: 80px 0; }
 }
 .gallery-btn { display: inline-block; }
 
-/* ============ ANİMASYON ============
-.reveal { opacity: 0; transition: opacity .6s, transform .6s, filter .6s; }
-.reveal.visible { opacity: 1; transform: none; filter: none; }
-
-/* Varyantlar — her katman farklı giriş yapar */
-.reveal-up    { transform: translateY(40px); }
-.reveal-left  { transform: translateX(-60px); }
-.reveal-right { transform: translateX(60px); }
-.reveal-scale { transform: scale(.85); }
-.reveal-blur  { transform: translateY(20px); filter: blur(8px); }
+/* ============ ANİMASYON ============ */
+/* Sade ve güvenli: tüm bölümler aynı hafif fade-up ile belirir.
+   (translateX/blur/scale varyantları yatay taşma ve görsel bozukluğa
+   yol açıyordu — kaldırıldı.) */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.visible { opacity: 1; transform: none; }
 
 /* Hero parallax */
 .hero-logo, .hero h1, .hero p, .hero-btns {

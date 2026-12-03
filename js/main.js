@@ -221,7 +221,8 @@
     return "reveal-up";
   }
 
-  const io = new IntersectionObserver(entries => {
+  const hasIO = "IntersectionObserver" in window;
+  const io = hasIO ? new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
         e.target.classList.add("visible");
@@ -231,7 +232,7 @@
         if (e.target.classList.contains("stat") && b) animateCount(b);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.12 }) : null;
 
   function animateCount(el) {
     const raw = el.textContent;
@@ -251,11 +252,24 @@
     requestAnimationFrame(tick);
   }
 
-  document.querySelectorAll(".card, .stat, .reveal, .faq-item, .yt-item")
+  document.querySelectorAll(".card, .stat, .reveal, .faq-item, .yt-item, .tl-item")
     .forEach(el => {
       el.classList.add("reveal", variantFor(el));
-      io.observe(el);
+      if (io) io.observe(el);
     });
+
+  // Güvence: IntersectionObserver'ın yakalayamadığı durumlarda
+  // içerik asla görünmez kalmasın.
+  if (!io) {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+  } else {
+    setTimeout(() => {
+      document.querySelectorAll(".reveal:not(.visible)").forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight + 200) el.classList.add("visible");
+      });
+    }, 2500);
+  }
 
   // Stagger: aynı grid içindeki kartlara kademeli gecikme
   document.querySelectorAll(".grid, .yt-grid").forEach(grid => {
