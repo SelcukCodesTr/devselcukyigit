@@ -1,0 +1,30 @@
+name: YouTube Video Sync
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Her Pazartesi 06:00 UTC
+  workflow_dispatch:      # Elle de çalıştırılabilir
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: videoIds güncelle
+        run: node .github/scripts/yt-sync.mjs
+
+      - name: Değişiklik varsa commit + push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/config.js
+          git diff --cached --quiet || git commit -m "chore: YouTube video listesi güncellendi"
+          git push

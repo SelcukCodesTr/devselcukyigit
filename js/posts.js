@@ -77,5 +77,64 @@ const POSTS = [
 <p>Proje iteratif geliştirildi: önce vitrin ve listeleme, sonra ürün detay ve sepet, en son checkout ve iletişim akışları. Her adımda responsive kontrol yapıldı.</p>
 <p>Projenin ekran görüntülerini <a href="https://selcukcodestr.github.io/devselcukyigit/projeler.html">projeler sayfamda</a> inceleyebilirsiniz.</p>
 `
+  },
+  {
+    slug: "web-tabanli-uzay-rpg-mimari",
+    title: "Web Tabanlı Uzay RPG'sinin Arkasındaki Mimari",
+    date: "2025-06",
+    category: "Oyun",
+    readingTime: 5,
+    excerpt: "Yıldızsavar'ın web tabanlı motoru nasıl çalışıyor? Canvas render, durum yönetimi, Firebase senkronizasyonu ve mobil paketleme sürecini anlatıyorum.",
+    content: `
+<p>Merhaba, ben Selçuk. Bu yazıda <strong>Yıldızsavar: Space Shooter</strong>'ın teknik tarafına bakıyoruz — oyun hem web'de oynanıyor hem de aynı kod tabanından Android'e paketleniyor.</p>
+<h2>Neden web tabanlı motor?</h2>
+<p>Oyun motoru (Unity/Godot) yerine web teknolojileri seçtim çünkü: tek kod tabanı web + mobil, hızlı iterasyon, ve JavaScript bilgimi doğrudan kullanabilme. Oyun Canvas API üzerine kurulu; render döngüsü <code>requestAnimationFrame</code> ile, varlıklar basit state nesneleriyle yönetiliyor.</p>
+<h2>Durum yönetimi</h2>
+<p>Oyunun tüm durumu (filo, kaynaklar, açık artırma turları, klan verisi) tek bir store nesnesinde tutuluyor. UI katmanı bu store'a subscribe oluyor — React'siz, vanilla JS ile küçük bir pub/sub yazdım. Bu sayede render mantığı oyun mantığından tamamen ayrıldı.</p>
+<h2>Çevrimiçi senkronizasyon</h2>
+<p>Açık artırma ve klan sıralaması gerçek zamanlı veri istiyor. Firebase Firestore ile snapshot listener'ları kullanıyorum: sunucu tarafında yazılan her değişiklik tüm oyunculara anında yansıyor. Kimlik doğrulama Firebase Auth ile.</p>
+<h2>Mobil paketleme</h2>
+<p>Aynı web build'i Capacitor/TWA ile Android'e sarıldı; dokunmatik kontroller ve tam ekran desteği eklendi. Play Store'a tek paketle çıktık.</p>
+<h2>Ders</h2>
+<p>Web tabanlı oyun motoru indie projeler için şaşırtıcı derecede yeterli — hem de dağıtım maliyeti sıfır. Denemek isteyenlere öneririm.</p>
+`
+  },
+  {
+    slug: "ucretsiz-yapay-zeka-gelistirme",
+    title: "Ücretsiz Yapay Zekâ ile Geliştirme: Maliyet Sıfır Rehberi",
+    date: "2025-05",
+    category: "Yapay Zeka",
+    readingTime: 4,
+    excerpt: "ChatGPT, Claude ve Gemini'nin ücretsiz katmanlarıyla neler yapılabilir? API'siz başlayıp ücretsiz katmanlara geçişin gerçekçi yol haritası.",
+    content: `
+<p>Selçuk burada. Son aylarda sık sorulan soruyu yanıtlayayım: <strong>"Yapay zekâ ile geliştirme para ister mi?"</strong> Kısa cevap: hayır, başlamak için para gerekmez.</p>
+<h2>Üç büyük ücretsiz katman</h2>
+<p>ChatGPT, Claude ve Gemini'nin hepsinin ücretsiz sohbet arayüzleri var ve günlük limitlerle oldukça cömert. Kod yazma, hata ayıklama, mimari danışmanlık için bunlar fazlasıyla yeterli.</p>
+<h2>API tarafı</h2>
+<p>Uygulamanıza AI eklemek isterseniz durum farklı: API kullanımı ücretli. Ama Google Gemini'nin ücretsiz API katmanı var (günlük istek limitli) — chatbot ve küçük otomasyonlar için ideal. Benim bu sitedeki asistan da o ücretsiz katmanla çalışacak şekilde tasarlandı.</p>
+<h2>Yerel alternatif</h2>
+<p>Daha da ötesi: JarvisCore projemde olduğu gibi llama.cpp tabanlı modelleri kendi bilgisayarınızda çalıştırabilirsiniz — sınırsız, tamamen ücretsiz, verileriniz cihazınızdan çıkmaz. Donanımınız yeterliyse en güçlü seçenek bu.</p>
+<h2>Pratik öneri</h2>
+<p>Öğrenme yolculuğunuzda önce ücretsiz sohbet arayüzlerini kullanın, projeye dönüştüğünüzde Gemini ücretsiz API'sine geçin, ciddi kullanımda yerel modellere bakın. Bu sırayla maliyet sıfırdan başlayıp istediğiniz noktada durabilirsiniz.</p>
+`
+  },
+  {
+    slug: "html-css-animasyon-tasarimi",
+    title: "HTML & CSS Animasyon Tasarımı: Sıfır Kütüphane",
+    date: "2025-04",
+    category: "Web Geliştirme",
+    readingTime: 3,
+    excerpt: "GSAP'siz, kütüphanesiz animasyon: CSS transition, keyframes ve IntersectionObserver ile modern scroll animasyonları nasıl yapılır?",
+    content: `
+<p>Ben Selçuk. Bu yazıda kütüphane kullanmadan animasyon yapmayı anlatıyorum — bu sitenin kendisi de bu tekniklerle çalışıyor.</p>
+<h2>Temel araçlar</h2>
+<p>Üç şey yeterli: <strong>CSS transitions</strong> (hover ve state değişimleri), <strong>CSS keyframes</strong> (sürekli animasyonlar) ve <strong>IntersectionObserver</strong> (scroll ile tetiklenen giriş animasyonları).</p>
+<h2>Pattern: scroll reveal</h2>
+<p>Elementlere başlangıçta <code>opacity:0</code> ve hafif bir <code>transform</code> verilir. IntersectionObserver element görünür alana girince <code>.visible</code> sınıfı eklenir, transition animasyonu oynatır. Performans dostu çünkü sadece görünür elementler animasyona girer.</p>
+<h2>Dikkat edilecekler</h2>
+<p>Animasyonları abartmayın — 40-60px kayma ve 0.4-0.6s süre modern sitelerde ideal. <code>translateX</code> ile yan girişler yatay scrollbar riski taşır; <code>overflow-x: clip</code> ile koruyun. Ve mutlaka <code>prefers-reduced-motion</code> medya sorgusunu ekleyin; hareket hassasiyeti olan kullanıcılar için animasyonları kapatın.</p>
+<h2>Sonuç</h2>
+<p>Basit animasyonlar için kütüphane gereksiz — CSS + birkaç satır JS ile akıcı, hafif ve bakımı kolay sonuç alınır. Bu sitenin kaynak kodunu inceleyerek örnekleri görebilirsiniz.</p>
+`
   }
 ];
