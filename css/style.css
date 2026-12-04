@@ -135,7 +135,7 @@ section { padding: 80px 0; }
   border: 1px solid rgba(74,222,128,.35);
   background: rgba(74,222,128,.08);
   padding: 4px 11px; border-radius: 999px;
-  margin-left: 14px; white-space: nowrap;
+  margin-left: 14px; margin-right: auto; white-space: nowrap;
 }
 .avail-dot {
   width: 7px; height: 7px; border-radius: 50%;
@@ -232,7 +232,7 @@ section { padding: 80px 0; }
 /* ============ CARDS ============ */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 20px;
 }
 .card {
@@ -272,7 +272,7 @@ section { padding: 80px 0; }
 
 /* ============ YOUTUBE ============ */
 .yt-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 20px;
 }
 .yt-item { aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); position: relative; }
