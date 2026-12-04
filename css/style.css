@@ -181,8 +181,6 @@ section { padding: 80px 0; }
   .nav-social { display: none; }
   .burger { display: block; z-index: 101; }
 }
-  .burger { display: block; }
-}
 
 /* ============ HERO ============ */
 .hero {
