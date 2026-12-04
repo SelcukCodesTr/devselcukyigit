@@ -135,6 +135,22 @@ const SITE = {
       ],
       link: "https://english-word-rally.web.app",
       featured: true
+    },
+    {
+      slug: "kisisel-portfolyo",
+      period: "2025 —",
+      title: "Kişisel Portfolyo Sitesi",
+      desc: "Bu sitenin kendisi: sıfırdan tasarladığım, iki dilli (TR/EN) kişisel portfolyo ve blog platformu. Statik HTML/CSS/JS ile bağımlılıksız, GitHub Pages üzerinde yayınlanıyor; SEO şeması, RSS feed, otomatik YouTube senkronu ve GitHub Actions ile sürekli güncelleniyor.",
+      detail: "Portfolyomun tamamı tek bir statik sitede toplandı: ana sayfa, hakkımda zaman çizelgesi, proje detay sayfaları, iki dilli blog ve iletişim formu. Tüm içerik js/config.js üzerinden merkezi yönetiliyor — proje, SSS, referans ve video listeleri tek dosyadan besleniyor. SEO için Schema.org yapısal verisi, sitemap, robots.txt ve RSS feed'leri mevcut. YouTube videoları tıklayınca oynatılan hafif embed'lerle gösteriliyor; kanal RSS'i GitHub Action ile haftalık otomatik senkronize ediliyor. Animasyonlar IntersectionObserver tabanlı, prefers-reduced-motion destekli. Netlify Functions altyapısı hazır olduğundan form ve chatbot tek anahtarla aktifleşebiliyor.",
+      tags: ["HTML/CSS/JS", "GitHub Pages", "SEO", "GitHub Actions", "İki Dilli"],
+      image: "img/site/home.webp",
+      tabs: [
+        { label: "Ana Sayfa", images: ["img/site/home.webp"] },
+        { label: "Projeler", images: ["img/site/projeler.webp"] },
+        { label: "Blog", images: ["img/site/blog.webp"] }
+      ],
+      link: "https://selcukcodestr.github.io/devselcumyigit/",
+      featured: false
     }
   ],
 
