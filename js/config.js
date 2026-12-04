@@ -69,6 +69,7 @@ const SITE = {
   projects: [
     {
       slug: "diggo-storefront",
+      period: "Ara 2026 —",
       title: "Diggo Storefront",
       desc: "Diggo markası için geliştirdiğim tam özellikli e-ticaret vitrini. Next.js + TypeScript ile ürün kataloğu, interaktif 3D ürün görüntüleyici, sepet ve ödeme akışı, müşteri hesapları ve ürün yönetimli admin paneli içeriyor. SQLite/PostgreSQL veritabanı desteği ve S3 uyumlu dosya depolama ile production'a hazır.",
       detail: "Diggo'nun kendi online mağazası olarak tasarlanan bu proje, ayakkabı ve genel ürün kataloğunu tek çatı altında topluyor. Next.js App Router ve TypeScript ile geliştirildi; ürünler JSON'dan SQLite/PostgreSQL'e seed edilen bir veritabanında tutuluyor. Müşteriler kayıt olup giriş yapabiliyor, sepet ve ödeme akışını tamamlayabiliyor. Admin paneli üzerinden ürün ekleme/düzenleme, stok ve kampanya yönetimi yapılıyor. Ürün görsellerine ek olarak gerçek GLB 3D modeller yüklenebiliyor ve interaktif ürün görüntüleyici ile sergileniyor — prosedürel geometri gerçek modelmiş gibi sunulmuyor. Dosya depolama S3 uyumlu bir soyutlamayla yapılıyor; tek komutla production'a alınabilir.",
@@ -84,6 +85,7 @@ const SITE = {
     },
     {
       slug: "jarviscore",
+      period: "2025 — Ara 2026",
       title: "JarvisCore — Yerel AI Çalışma Ortamı",
       desc: "Kendi bilgisayarımda çalışan, yerel dil modelleriyle yazılım geliştiren kişisel yapay zekâ ajanı. FastAPI backend + masaüstü arayüzü; kod yazma, test çalıştırma ve proje takibini sohbet üzerinden yapar. Değiştirilemez politika motoru ve onay sistemiyle her etki kayıt altına alınır (~1100 test).",
       detail: "JarvisCore, tamamen yerel çalışan bir AI ajan platformu. llama.cpp tabanlı modellerle sohbet üzerinden yazılım planlama, kod yazma, test çalıştırma ve proje takibi yapıyor. FastAPI backend + pywebview/tek-sayfa web arayüzüyle hem masaüstü hem tarayıcıdan kullanılabiliyor. En dikkat çekici yanı güvenlik mimarisi: finansal sistemlere erişim değiştirilemez şekilde yasak, her eylem politika motoru ve günlük (journal) kaydından geçiyor, onaylar öğrenilerek tekrarlanan işlemler otomatikleşiyor ama hard-coded sınırlar her zaman duruyor. Atomik kayıt, iş defteri ve dayanıklılık prensipleriyle çökme sonrası durum kaybolmuyor. ~1146 otomatik test ile doğrulanıyor.",
@@ -98,6 +100,7 @@ const SITE = {
     },
     {
       slug: "yildizsavar",
+      period: "Şub — Haz 2026",
       title: "Yıldızsavar: Space Shooter",
       desc: "Google Play'de yayınladığım Android uzay nişancı oyunu. Filonu kur, düşman dalgalarını yok et, gerçek zamanlı açık artırmalara katıl ve klanlar halinde küresel sıralamada yarış. Pasif gelir sistemi ve komutan gelişim ağacı ile idle RPG deneyimi. Firebase altyapısı, AdMob ve 32 ekran görüntülü mağaza sayfası.",
       detail: "Yıldızsavar, Android için sıfırdan geliştirdiğim ve Google Play'de yayınladığım bir uzay nişancı RPG'si. Oyuncu küçük bir savaş gemisiyle başlar; silah, jeneratör ve modül slotlarına stratejik ekipman yerleştirerek Anubis, Odin, Marduk ve Typhon gibi elit savaş gemilerinin kilidini açar. 45 dakikalık gerçek zamanlı açık artırma turları, 2× hasar / 3× kalkan gibi savaş güçlendirmeleri, komutan seviye atlama ve yetenek ağacı, klan sistemi ve küresel liderlik tablosu içeriyor. Oyundan çıkıldığında filonun pasif gelir üretmesiyle idle mekanik sunuyor. Firebase Authentication, Firestore, Analytics ve AdMob entegrasyonlarıyla canlı servisler üzerinde çalışıyor.",
@@ -116,6 +119,7 @@ const SITE = {
     },
     {
       slug: "english-word-rally",
+      period: "Eki 2026 —",
       title: "English Word Rally",
       desc: "Oyunlaştırılmış İngilizce öğrenme uygulaması. Kısa dersler, günlük hedefler, XP ve lig sistemi, sesli pratik, mağaza ve profil takibi ile düzenli İngilizce çalışma alışkanlığı kazandırıyor. Firebase altyapısı üzerinde yayınlandı.",
       detail: "English Word Rally, Duolingo tarzı oyunlaştırmayla İngilizce öğreten bir web uygulaması. Kullanıcılar kısa derslerle kelime eşleştirme, dinleme ve konuşma pratikleri yapıyor; her ders XP kazandırıyor, günlük hedefler seriyi canlı tutuyor ve lig tablosunda diğer öğrenenlerle yarışılıyor. Ek olarak tekrar modülü, mağaza, profil ve seviye sistemi içeriyor. Tamamen tarayıcıda çalışıyor; kurulum gerektirmeden Firebase Hosting üzerinden yayında.",

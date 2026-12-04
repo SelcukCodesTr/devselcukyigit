@@ -46,6 +46,7 @@ const SITE = {
   projects: [
     {
       slug: "diggo-storefront",
+      period: "Dec 2026 —",
       title: "Diggo Storefront",
       desc: "A full-featured e-commerce storefront I built for the Diggo brand. Product catalog, interactive 3D product viewer, cart and checkout, customer accounts and an admin panel — built with Next.js + TypeScript, ready for production with SQLite/PostgreSQL and S3-compatible storage.",
       detail: "Designed as Diggo's own online store, this project brings footwear and general products under one roof. Built with Next.js App Router and TypeScript; products live in a database seeded from JSON into SQLite/PostgreSQL. Customers can register, log in, complete cart and checkout flows. The admin panel handles product add/edit, stock and campaign management. Alongside product images, real GLB 3D models can be uploaded and showcased in an interactive viewer — procedural geometry is never passed off as a real model. File storage uses an S3-compatible abstraction; deployable to production with a single command.",
@@ -61,6 +62,7 @@ const SITE = {
     },
     {
       slug: "jarviscore",
+      period: "2025 — Dec 2026",
       title: "JarvisCore — Local AI Workspace",
       desc: "A personal AI agent that runs on my own computer, writing software with local language models. FastAPI backend + desktop UI; plans, writes code, runs tests and tracks projects via chat. Every action passes through an immutable policy engine and audit journal (~1100 tests).",
       detail: "JarvisCore is a fully local AI agent platform. Using llama.cpp-based models it plans software, writes code, runs tests and tracks projects through chat. A FastAPI backend plus a pywebview/single-page web UI works both as a desktop app and in the browser. Its most notable feature is the security architecture: access to financial systems is immutably forbidden, every action passes through a policy engine and journal log, and approvals are learned so repeated operations automate — while hard-coded limits always remain. Atomic writes, a ledger and durability principles mean state survives crashes. Verified with ~1146 automated tests.",
@@ -75,6 +77,7 @@ const SITE = {
     },
     {
       slug: "yildizsavar",
+      period: "Feb — Jun 2026",
       title: "Yıldızsavar: Space Shooter",
       desc: "My Android space shooter published on Google Play. Build your fleet, destroy enemy waves, join real-time auctions and compete on global leaderboards with clans. Idle RPG experience with passive income and a commander skill tree. Firebase backend, AdMob and a store page with 8 screenshots.",
       detail: "Yıldızsavar is a space shooter RPG I developed from scratch and published on Google Play. Players start with a small warship; by strategically equipping weapon, generator and module slots they unlock elite warships like Anubis, Odin, Marduk and Typhon. It features 45-minute real-time auction rounds, battle buffs like 2× damage / 3× shield, commander leveling with an ability tree, a clan system and a global leaderboard. An idle mechanic lets your fleet generate passive income while you're offline. Built on Firebase Authentication, Firestore, Analytics and AdMob.",
@@ -93,6 +96,7 @@ const SITE = {
     },
     {
       slug: "english-word-rally",
+      period: "Oct 2026 —",
       title: "English Word Rally",
       desc: "A gamified English-learning web app. Short lessons, daily goals, XP and league systems, speaking practice, shop and profile tracking — built to make English practice a daily habit. Live on Firebase.",
       detail: "English Word Rally is a Duolingo-style gamified English learning web app. Users take short lessons practicing word matching, listening and speaking; every lesson awards XP, daily goals keep the streak alive, and a league leaderboard lets learners compete. It also includes a review module, shop, profile and level system. Runs entirely in the browser with no install; live on Firebase Hosting.",

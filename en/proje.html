@@ -130,6 +130,7 @@
     ? `<a class="btn btn-outline" href="${p.landing}">🎮 Landing Page</a>` : "";
   hero.innerHTML = `
     <h1>${p.title}</h1>
+    ${p.period ? `<div class="proje-tags" style="margin-bottom:14px"><span class="tag" style="border-color:var(--accent);color:var(--accent)">📅 ${p.period}</span></div>` : ""}
     <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
     <p class="proje-desc">${p.detail || p.desc}</p>
     <div class="proje-actions">

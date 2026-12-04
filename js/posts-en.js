@@ -4,7 +4,7 @@ const POSTS = [
   {
     slug: "jarviscore-yerel-ai-ajan",
     title: "JarvisCore: An AI Agent Running on My Own Computer",
-    date: "2025-11",
+    date: "2026-12",
     category: "AI",
     readingTime: 4,
     excerpt: "How I built my favorite project: JarvisCore — a personal AI workspace that writes software with local language models.",
@@ -23,7 +23,7 @@ const POSTS = [
   {
     slug: "yildizsavar-play-store",
     title: "Yıldızsavar: A Game from Zero to the Play Store",
-    date: "2025-09",
+    date: "2026-07",
     category: "Gaming",
     readingTime: 5,
     excerpt: "The journey of my mobile game from idea to Google Play release: fleet building, auction economy, and lessons learned in the publishing process.",
@@ -42,7 +42,7 @@ const POSTS = [
   {
     slug: "english-word-rally",
     title: "English Word Rally: Gamified English Learning",
-    date: "2025-08",
+    date: "2026-11",
     category: "EdTech",
     readingTime: 4,
     excerpt: "How I built my gamified English learning web app on Firebase: lessons, XP, leagues and speaking practice.",
@@ -61,7 +61,7 @@ const POSTS = [
   {
     slug: "diggo-storefront",
     title: "Diggo Storefront: A Modern E-Commerce Experience",
-    date: "2025-07",
+    date: "2026-12",
     category: "Web Dev",
     readingTime: 3,
     excerpt: "How I built my Next.js-based e-commerce storefront with a 3D product viewer and a fluid cart experience.",
@@ -79,7 +79,7 @@ const POSTS = [
   {
     slug: "web-tabanli-uzay-rpg-mimari",
     title: "The Architecture Behind a Web-Based Space RPG",
-    date: "2025-06",
+    date: "2026-06",
     category: "Gaming",
     readingTime: 5,
     excerpt: "How does Yıldızsavar's web-based engine work? Canvas rendering, state management, Firebase sync and the mobile packaging process.",
@@ -100,7 +100,7 @@ const POSTS = [
   {
     slug: "ucretsiz-yapay-zeka-gelistirme",
     title: "Developing with Free AI: A Zero-Cost Guide",
-    date: "2025-05",
+    date: "2026-05",
     category: "AI",
     readingTime: 4,
     excerpt: "What can you do with the free tiers of ChatGPT, Claude and Gemini? A realistic roadmap from no-API to free API tiers.",
@@ -119,7 +119,7 @@ const POSTS = [
   {
     slug: "html-css-animasyon-tasarimi",
     title: "HTML & CSS Animation Design: Zero Libraries",
-    date: "2025-04",
+    date: "2026-04",
     category: "Web Dev",
     readingTime: 3,
     excerpt: "Animations without GSAP or libraries: how to build modern scroll animations with CSS transitions, keyframes and IntersectionObserver.",

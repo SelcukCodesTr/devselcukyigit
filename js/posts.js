@@ -6,7 +6,7 @@ const POSTS = [
   {
     slug: "jarviscore-yerel-ai-ajan",
     title: "JarvisCore: Kendi Bilgisayarımda Çalışan Yapay Zekâ Ajanı",
-    date: "2025-11",
+    date: "2026-12",
     category: "Yapay Zeka",
     readingTime: 4,
     excerpt: "Yerel dil modelleriyle kod yazan, test eden ve proje takip eden kişisel AI çalışma ortamımı nasıl geliştirdiğimi anlatıyorum.",
@@ -25,7 +25,7 @@ const POSTS = [
   {
     slug: "yildizsavar-play-store",
     title: "Yıldızsavar: Sıfırdan Play Store'a Bir Oyun",
-    date: "2025-09",
+    date: "2026-07",
     category: "Oyun",
     readingTime: 5,
     excerpt: "Uzay temalı mobil oyunumun fikrinden Google Play yayınına kadar olan süreci: filo kurma, açık artırma ekonomisi ve yayın sürecinde öğrenilenler.",
@@ -44,7 +44,7 @@ const POSTS = [
   {
     slug: "english-word-rally",
     title: "English Word Rally: Oyunlaştırılmış İngilizce Öğrenme",
-    date: "2025-08",
+    date: "2026-11",
     category: "Eğitim Teknolojisi",
     readingTime: 4,
     excerpt: "Duolingo tarzı oyunlaştırma ile İngilizce öğreten web uygulamamı Firebase üzerinde nasıl geliştirdiğimi anlatıyorum: dersler, XP, ligler ve sesli pratik.",
@@ -63,7 +63,7 @@ const POSTS = [
   {
     slug: "diggo-storefront",
     title: "Diggo Storefront: Modern E-Ticaret Deneyimi",
-    date: "2025-07",
+    date: "2026-12",
     category: "Web Geliştirme",
     readingTime: 3,
     excerpt: "Next.js tabanlı, 3D ürün görüntüleyici ve akıcı sepet deneyimi içeren e-ticaret storefront projesini nasıl inşa ettiğimi anlatıyorum.",
@@ -81,7 +81,7 @@ const POSTS = [
   {
     slug: "web-tabanli-uzay-rpg-mimari",
     title: "Web Tabanlı Uzay RPG'sinin Arkasındaki Mimari",
-    date: "2025-06",
+    date: "2026-06",
     category: "Oyun",
     readingTime: 5,
     excerpt: "Yıldızsavar'ın web tabanlı motoru nasıl çalışıyor? Canvas render, durum yönetimi, Firebase senkronizasyonu ve mobil paketleme sürecini anlatıyorum.",
@@ -102,7 +102,7 @@ const POSTS = [
   {
     slug: "ucretsiz-yapay-zeka-gelistirme",
     title: "Ücretsiz Yapay Zekâ ile Geliştirme: Maliyet Sıfır Rehberi",
-    date: "2025-05",
+    date: "2026-05",
     category: "Yapay Zeka",
     readingTime: 4,
     excerpt: "ChatGPT, Claude ve Gemini'nin ücretsiz katmanlarıyla neler yapılabilir? API'siz başlayıp ücretsiz katmanlara geçişin gerçekçi yol haritası.",
@@ -121,7 +121,7 @@ const POSTS = [
   {
     slug: "html-css-animasyon-tasarimi",
     title: "HTML & CSS Animasyon Tasarımı: Sıfır Kütüphane",
-    date: "2025-04",
+    date: "2026-04",
     category: "Web Geliştirme",
     readingTime: 3,
     excerpt: "GSAP'siz, kütüphanesiz animasyon: CSS transition, keyframes ve IntersectionObserver ile modern scroll animasyonları nasıl yapılır?",
