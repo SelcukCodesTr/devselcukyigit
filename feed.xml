@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Selçuk Yiğit — Blog</title>
+    <link>https://selcukcodestr.github.io/devselcukyigit/blog.html</link>
+    <description>Yazılım, yapay zekâ ve oyun geliştirme üzerine yazılar.</description>
+    <language>tr</language>
+    <atom:link href="https://selcukcodestr.github.io/devselcukyigit/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>JarvisCore: Kendi Bilgisayarımda Çalışan Yapay Zekâ Ajanı</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/post.html?p=jarviscore-yerel-ai-ajan</link>
+      <guid>jarviscore-yerel-ai-ajan</guid>
+      <pubDate>Sat, 01 Nov 2025 00:00:00 +0300</pubDate>
+      <description>Yerel dil modelleriyle kod yazan, test eden ve proje takip eden kişisel AI çalışma ortamımı nasıl geliştirdiğimi anlatıyorum.</description>
+    </item>
+    <item>
+      <title>Yıldızsavar: Sıfırdan Play Store'a Bir Oyun</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/post.html?p=yildizsavar-play-store</link>
+      <guid>yildizsavar-play-store</guid>
+      <pubDate>Mon, 01 Sep 2025 00:00:00 +0300</pubDate>
+      <description>Uzay temalı mobil oyunumun fikrinden Google Play yayınına kadar olan süreci: filo kurma, açık artırma ekonomisi ve yayın sürecinde öğrenilenler.</description>
+    </item>
+    <item>
+      <title>English Word Rally: Oyunlaştırılmış İngilizce Öğrenme</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/post.html?p=english-word-rally</link>
+      <guid>english-word-rally</guid>
+      <pubDate>Fri, 01 Aug 2025 00:00:00 +0300</pubDate>
+      <description>Duolingo tarzı oyunlaştırma ile İngilizce öğreten web uygulamamı Firebase üzerinde nasıl geliştirdiğimi anlatıyorum: dersler, XP, ligler ve sesli pratik.</description>
+    </item>
+    <item>
+      <title>Diggo Storefront: Modern E-Ticaret Deneyimi</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/post.html?p=diggo-storefront</link>
+      <guid>diggo-storefront</guid>
+      <pubDate>Tue, 01 Jul 2025 00:00:00 +0300</pubDate>
+      <description>Next.js tabanlı, 3D ürün görüntüleyici ve akıcı sepet deneyimi içeren e-ticaret storefront projesini nasıl inşa ettiğimi anlatıyorum.</description>
+    </item>
+    <item>
+      <title>Web Tabanlı Uzay RPG'sinin Arkasındaki Mimari</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/post.html?p=web-tabanli-uzay-rpg-mimari</link>
+      <guid>web-tabanli-uzay-rpg-mimari</guid>
+      <pubDate>Sun, 01 Jun 2025 00:00:00 +0300</pubDate>
+      <description>Yıldızsavar'ın web tabanlı motoru nasıl çalışıyor? Canvas render, durum yönetimi, Firebase senkronizasyonu ve mobil paketleme sürecini anlatıyorum.</description>
+    </item>
+    <item>
+      <title>Ücretsiz Yapay Zekâ ile Geliştirme: Maliyet Sıfır Rehberi</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/post.html?p=ucretsiz-yapay-zeka-gelistirme</link>
+      <guid>ucretsiz-yapay-zeka-gelistirme</guid>
+      <pubDate>Thu, 01 May 2025 00:00:00 +0300</pubDate>
+      <description>ChatGPT, Claude ve Gemini'nin ücretsiz katmanlarıyla neler yapılabilir? API'siz başlayıp ücretsiz katmanlara geçişin gerçekçi yol haritası.</description>
+    </item>
+    <item>
+      <title>HTML &amp; CSS Animasyon Tasarımı: Sıfır Kütüphane</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/post.html?p=html-css-animasyon-tasarimi</link>
+      <guid>html-css-animasyon-tasarimi</guid>
+      <pubDate>Tue, 01 Apr 2025 00:00:00 +0300</pubDate>
+      <description>GSAP'siz, kütüphanesiz animasyon: CSS transition, keyframes ve IntersectionObserver ile modern scroll animasyonları nasıl yapılır?</description>
+    </item>
+  </channel>
+</rss>

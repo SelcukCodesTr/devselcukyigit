@@ -8,6 +8,11 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="stylesheet" href="../css/style.css">
 <style>
+  .read-progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    background: linear-gradient(90deg, var(--accent), #7c5cff);
+    z-index: 200; transition: width .1s linear;
+  }
   .article { max-width: 720px; margin: 0 auto; padding: 140px 20px 80px; }
   .article .date { color: var(--accent); font-size: .9rem; margin-bottom: 10px; }
   .article h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.3; margin-bottom: 28px; }
@@ -22,8 +27,16 @@
   .article-nav a { color: var(--muted); font-size: .95rem; }
   .article-nav a:hover { color: var(--accent); }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","name":"Selçuk Yiğit","url":"https://selcukcodestr.github.io/devselcumyigit/en/","email":"selcuk.dev.tr@gmail.com","jobTitle":"Software Developer","address":{"@type":"PostalAddress","addressLocality":"Osmaniye","addressCountry":"TR"},"sameAs":["https://github.com/SelcukCodesTr","https://www.youtube.com/@selcukcodes","https://english-word-rally.web.app"]},
+{"@type":"WebSite","name":"Selçuk Yiğit","url":"https://selcukcodestr.github.io/devselcumyigit/en/","inLanguage":"en"}
+]}
+</script>
 </head>
 <body>
+
+<div class="read-progress" id="read-progress"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -92,6 +105,15 @@ if (!post) {
     <p style="margin-top:24px"><a href="blog.html" style="color:var(--accent)">← Back to all posts</a></p>`;
 } else {
   document.title = post.title + " — Selçuk Yiğit";
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": "BlogPosting",
+    headline: post.title, datePublished: post.date,
+    author: { "@type": "Person", name: "Selçuk Yiğit" },
+    url: location.href
+  });
+  document.head.appendChild(ld);
   const meta = [post.date, post.category, post.readingTime ? post.readingTime + " min read" : ""].filter(Boolean).join(" · ");
   art.innerHTML = `
     <div class="date">${meta}</div>
@@ -117,6 +139,13 @@ if (!post) {
   }
 }
 document.getElementById("year").textContent = new Date().getFullYear();
+
+const rp = document.getElementById("read-progress");
+window.addEventListener("scroll", () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+  rp.style.width = (p * 100) + "%";
+}, { passive: true });
 </script>
 </body>
 </html>

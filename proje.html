@@ -32,6 +32,12 @@
   .proje-nav a { color: var(--muted); font-size: .95rem; }
   .proje-nav a:hover { color: var(--accent); }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","name":"Selçuk Yiğit","url":"https://selcukcodestr.github.io/devselcumyigit/","email":"selcuk.dev.tr@gmail.com","jobTitle":"Yazılım Geliştirici","address":{"@type":"PostalAddress","addressLocality":"Osmaniye","addressCountry":"TR"},"sameAs":["https://github.com/SelcukCodesTr","https://www.youtube.com/@selcukcodes","https://english-word-rally.web.app"]},
+{"@type":"WebSite","name":"Selçuk Yiğit","url":"https://selcukcodestr.github.io/devselcumyigit/","inLanguage":"tr"}
+]}
+</script>
 </head>
 <body>
 
@@ -108,6 +114,15 @@
   }
 
   document.title = p.title + " — Selçuk Yiğit";
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": "CreativeWork",
+    name: p.title, description: (p.detail || p.desc || "").slice(0, 300),
+    author: { "@type": "Person", name: "Selçuk Yiğit" },
+    url: location.href
+  });
+  document.head.appendChild(ld);
 
   const linkBtn = p.link
     ? `<a class="btn btn-primary" href="${p.link}" target="_blank" rel="noopener">Projeyi Ziyaret Et →</a>` : "";
