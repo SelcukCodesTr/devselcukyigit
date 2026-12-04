@@ -102,30 +102,13 @@ section { padding: 80px 0; }
 .nav-links a:hover, .nav-links a.active { color: var(--text); }
 .nav-links a:hover::after, .nav-links a.active::after { right: 0; }
 
-/* İletişim linkini CTA butonuna çevir */
-.nav-links a[href="iletisim.html"] {
-  color: #fff !important; font-weight: 600;
-  background: linear-gradient(135deg, var(--accent), #7c5cff);
-  padding: 8px 18px !important; border-radius: 10px;
-  margin-left: 6px;
-  box-shadow: 0 4px 16px rgba(79,140,255,.3);
-  transition: transform .2s, box-shadow .2s;
-}
-.nav-links a[href="iletisim.html"]::after { display: none; }
-.nav-links a[href="iletisim.html"]:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(79,140,255,.45);
-}
-
-/* Dil seçici (EN / TR) */
+/* Dil seçici (EN / TR) — diğer linklerle aynı stil, sadece küçük harf */
 .nav-links a.lang-link {
-  font-size: .78rem; font-weight: 700; letter-spacing: .5px;
+  font-size: .8rem; font-weight: 700; letter-spacing: .5px;
   color: var(--muted) !important;
-  border: 1px solid var(--border); border-radius: 8px;
-  padding: 5px 10px !important;
 }
 .nav-links a.lang-link::after { display: none; }
-.nav-links a.lang-link:hover { color: var(--text) !important; border-color: var(--accent); }
+.nav-links a.lang-link:hover { color: var(--text) !important; }
 
 /* Müsait rozeti (logo yanı) */
 .avail-badge {
@@ -163,6 +146,9 @@ section { padding: 80px 0; }
   font-size: 1.5rem; cursor: pointer;
 }
 @media (max-width: 720px) {
+  /* backdrop-filter fixed öğelerin kapsayıcısını .nav'a çevirir;
+     mobil menünün tam ekran çalışması için mobilde kapatıyoruz */
+  .nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(11, 15, 23, .96); }
   .nav-links {
     position: fixed; inset: 0;
     flex-direction: column; justify-content: center;
@@ -173,10 +159,10 @@ section { padding: 80px 0; }
     z-index: -1;
   }
   .nav-links.open { transform: translateY(0); }
+  .nav-links { align-items: center; }
   .nav-links a { font-size: 1.25rem; padding: 12px 8px; }
   .nav-links a::after { display: none; }
-  .nav-links a[href="iletisim.html"] { margin-left: 0; margin-top: 14px; font-size: 1.05rem; }
-  .nav-links a.lang-link { font-size: .9rem; }
+  .nav-links a.lang-link { font-size: .95rem; }
   .avail-badge { margin-left: 10px; font-size: .62rem; padding: 3px 9px; }
   .nav-social { display: none; }
   .burger { display: block; z-index: 101; }
