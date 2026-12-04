@@ -16,6 +16,10 @@ const SITE = {
   phone: "+90 546 473 86 28",
   whatsapp: "905464738628",          // Ülke kodu + numara, + ve boşluk yok
   address: "Osmaniye, Türkiye",
+  // Formspree endpoint (ücretsiz): formspree.io'da form oluşturup
+  // "https://formspree.io/f/xxxxx" adresini buraya yapıştırın.
+  // Doluysa teklif formu e-posta ile gönderilir; boşsa WhatsApp'a düşer.
+  formEndpoint: "",
 
   /* --- Sosyal Medya (boş bıraktığınız linkler görünmez) --- */
   socials: {

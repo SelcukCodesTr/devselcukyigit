@@ -97,6 +97,7 @@
       <a href="projeler.html">Projects</a>
       <a href="blog.html">Blog</a>
       <a href="iletisim.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
     </div>
     <div class="socials" id="socials"></div>
   </div>
@@ -165,6 +166,23 @@ document.getElementById('quote-form').addEventListener('submit', async e => {
   // hareketi sırasında) açıyoruz; sunucu çalışırsa kapatacağız.
   let waWin = null;
   try { waWin = window.open("", "_blank"); } catch (_) {}
+
+  // If a Formspree endpoint is set, send by email (works on GitHub Pages)
+  if (SITE.formEndpoint) {
+    try {
+      const res = await fetch(SITE.formEndpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new URLSearchParams(data)
+      });
+      if (res.ok) {
+        if (waWin) waWin.close();
+        document.getElementById('form-success').style.display = 'block';
+        e.target.reset();
+        return;
+      }
+    } catch (_) { /* formspree unavailable — fall through */ }
+  }
 
   try {
     // Önce sunucuya gönder (e-posta için). Sunucu yoksa WhatsApp'a düşer.

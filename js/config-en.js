@@ -11,6 +11,7 @@ const SITE = {
   phone: "+90 546 473 86 28",
   whatsapp: "905464738628",
   address: "Osmaniye, Türkiye",
+  formEndpoint: "",
 
   socials: {
     linkedin: "https://linkedin.com/in/kullaniciadi",
