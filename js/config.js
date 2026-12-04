@@ -21,7 +21,7 @@ const SITE = {
   socials: {
     linkedin: "https://linkedin.com/in/kullaniciadi",
     instagram: "https://instagram.com/kullaniciadi",
-    github: "https://github.com/kullaniciadi",
+    github: "https://github.com/SelcukCodesTr",
     x: "https://x.com/kullaniciadi",
     youtube: "https://www.youtube.com/@selcukcodes"
   },

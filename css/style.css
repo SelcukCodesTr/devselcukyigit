@@ -127,6 +127,37 @@ section { padding: 80px 0; }
 .nav-links a.lang-link::after { display: none; }
 .nav-links a.lang-link:hover { color: var(--text) !important; border-color: var(--accent); }
 
+/* Müsait rozeti (logo yanı) */
+.avail-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .7rem; font-weight: 600; letter-spacing: .4px;
+  color: #4ade80;
+  border: 1px solid rgba(74,222,128,.35);
+  background: rgba(74,222,128,.08);
+  padding: 4px 11px; border-radius: 999px;
+  margin-left: 14px; white-space: nowrap;
+}
+.avail-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #4ade80; flex-shrink: 0;
+  animation: availPulse 2s ease-out infinite;
+}
+@keyframes availPulse {
+  0% { box-shadow: 0 0 0 0 rgba(74,222,128,.55); }
+  70% { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
+  100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
+}
+
+/* Nav sosyal ikonları */
+.nav-social { display: flex; gap: 8px; margin-right: 16px; }
+.nav-social a {
+  width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; border: 1px solid var(--border);
+  color: var(--muted); transition: color .2s, border-color .2s, transform .2s;
+}
+.nav-social a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+.nav-social svg { width: 15px; height: 15px; fill: currentColor; }
+
 .burger {
   display: none; background: none; border: none; color: var(--text);
   font-size: 1.5rem; cursor: pointer;
@@ -146,6 +177,8 @@ section { padding: 80px 0; }
   .nav-links a::after { display: none; }
   .nav-links a[href="iletisim.html"] { margin-left: 0; margin-top: 14px; font-size: 1.05rem; }
   .nav-links a.lang-link { font-size: .9rem; }
+  .avail-badge { margin-left: 10px; font-size: .62rem; padding: 3px 9px; }
+  .nav-social { display: none; }
   .burger { display: block; z-index: 101; }
 }
   .burger { display: block; }
