@@ -199,9 +199,29 @@
       ytEl.innerHTML = manualVideos();
     }
   }
+  // YouTube "lite embed": önce kapak görseli gösterilir, tıklayınca
+  // iframe yüklenir. Embed hatası (153 vb.) sayfayı hiç etkilemez;
+  // köşedeki ↗ simgesi videoyu YouTube'da açar.
   function ytIframe(id) {
-    return `<div class="yt-item"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+    return `<div class="yt-item" data-yt="${id}">
+      <a class="yt-thumb" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="YouTube videosu" loading="lazy">
+        <span class="yt-play" aria-hidden="true">▶</span>
+        <span class="yt-ext" title="YouTube'da aç" onclick="event.preventDefault();event.stopPropagation();window.open(this.dataset.href,'_blank')" data-href="https://www.youtube.com/watch?v=${id}">↗</span>
+      </a>
+    </div>`;
   }
+  function ytEmbed(id) {
+    return `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&autoplay=1" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  }
+  if (ytEl) ytEl.addEventListener("click", e => {
+    const item = e.target.closest(".yt-item");
+    if (!item || item.dataset.loaded) return;
+    if (e.target.closest(".yt-ext")) return; // ↗ zaten YouTube'da açıyor
+    e.preventDefault();
+    item.dataset.loaded = "1";
+    item.innerHTML = ytEmbed(item.dataset.yt);
+  });
   function manualVideos() {
     const ids = SITE.youtube.videoIds.filter(id => !id.includes("ID_"));
     if (!ids.length) return '<p class="yt-placeholder" style="grid-column:1/-1">YouTube video ID\'lerinizi js/config.js dosyasına ekleyin.</p>';
