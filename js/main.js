@@ -306,6 +306,27 @@
     });
   });
 
+  // --- Nav: scroll'da belirginleş + mobil menü yönetimi ---
+  const nav = document.querySelector(".nav");
+  if (nav) {
+    const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  const burger = document.querySelector(".burger");
+  const navLinks = document.querySelector(".nav-links");
+  if (burger && navLinks) {
+    burger.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      burger.textContent = open ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(a =>
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        burger.textContent = "☰";
+      }));
+  }
+
   // --- Hero parallax ---
   const hero = document.querySelector(".hero");
   if (hero) {

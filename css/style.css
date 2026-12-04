@@ -41,9 +41,16 @@ section { padding: 80px 0; }
 /* ============ NAV ============ */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: rgba(11, 15, 23, .85);
+  background: rgba(11, 15, 23, .55);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: background .3s, border-color .3s, box-shadow .3s;
+}
+.nav.scrolled {
+  background: rgba(11, 15, 23, .92);
+  border-bottom-color: var(--border);
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
 }
 .nav-inner {
   max-width: var(--max); margin: 0 auto; padding: 14px 20px;
@@ -81,22 +88,66 @@ section { padding: 80px 0; }
   box-shadow: 0 0 40px rgba(79,140,255,.15);
 }
 .logo span { color: var(--accent); }
-.nav-links { display: flex; gap: 28px; list-style: none; }
-.nav-links a { color: var(--muted); font-size: .95rem; transition: color .2s; }
+.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--muted); font-size: .95rem; transition: color .2s;
+  position: relative; padding: 4px 2px;
+}
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: -2px;
+  height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), #7c5cff);
+  transition: right .25s ease;
+}
 .nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-links a:hover::after, .nav-links a.active::after { right: 0; }
+
+/* İletişim linkini CTA butonuna çevir */
+.nav-links a[href="iletisim.html"] {
+  color: #fff !important; font-weight: 600;
+  background: linear-gradient(135deg, var(--accent), #7c5cff);
+  padding: 8px 18px !important; border-radius: 10px;
+  margin-left: 6px;
+  box-shadow: 0 4px 16px rgba(79,140,255,.3);
+  transition: transform .2s, box-shadow .2s;
+}
+.nav-links a[href="iletisim.html"]::after { display: none; }
+.nav-links a[href="iletisim.html"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(79,140,255,.45);
+}
+
+/* Dil seçici (EN / TR) */
+.nav-links a.lang-link {
+  font-size: .78rem; font-weight: 700; letter-spacing: .5px;
+  color: var(--muted) !important;
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 5px 10px !important;
+}
+.nav-links a.lang-link::after { display: none; }
+.nav-links a.lang-link:hover { color: var(--text) !important; border-color: var(--accent); }
+
 .burger {
   display: none; background: none; border: none; color: var(--text);
   font-size: 1.5rem; cursor: pointer;
 }
 @media (max-width: 720px) {
   .nav-links {
-    position: fixed; inset: 60px 0 auto 0;
-    flex-direction: column; background: var(--bg-2);
-    padding: 20px; gap: 16px;
-    border-bottom: 1px solid var(--border);
-    transform: translateY(-120%); transition: transform .25s;
+    position: fixed; inset: 0;
+    flex-direction: column; justify-content: center;
+    background: rgba(11, 15, 23, .97);
+    backdrop-filter: blur(16px);
+    padding: 20px; gap: 8px;
+    transform: translateY(-100%); transition: transform .3s ease;
+    z-index: -1;
   }
   .nav-links.open { transform: translateY(0); }
+  .nav-links a { font-size: 1.25rem; padding: 12px 8px; }
+  .nav-links a::after { display: none; }
+  .nav-links a[href="iletisim.html"] { margin-left: 0; margin-top: 14px; font-size: 1.05rem; }
+  .nav-links a.lang-link { font-size: .9rem; }
+  .burger { display: block; z-index: 101; }
+}
   .burger { display: block; }
 }
 
