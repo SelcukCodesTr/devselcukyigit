@@ -115,7 +115,7 @@ const SITE = {
     },
     {
       slug: "kisisel-portfolyo",
-      period: "2025 —",
+      period: "Dec 4, 2026",
       title: "Personal Portfolio Website",
       desc: "This site itself: a bilingual (TR/EN) personal portfolio and blog platform I designed from scratch. Dependency-free static HTML/CSS/JS, hosted on GitHub Pages; continuously updated with SEO schema, RSS feeds, automatic YouTube sync and GitHub Actions.",
       detail: "My entire portfolio lives on a single static site: homepage, about timeline, project detail pages, a bilingual blog and a contact form. All content is centrally managed through js/config.js — projects, FAQ, testimonials and video lists are fed from one file. SEO includes Schema.org structured data, sitemap, robots.txt and RSS feeds. YouTube videos are shown as lite embeds that load on click; the channel RSS is synced weekly by a GitHub Action. Animations are IntersectionObserver-based with prefers-reduced-motion support. Netlify Functions are ready, so the form and chatbot can be activated with a single key.",
