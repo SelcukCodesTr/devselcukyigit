@@ -68,6 +68,7 @@
     } catch (_) {
       thinking.remove();
       addMsg(
+        (SITE.chatbot && SITE.chatbot.offlineMsg) ||
         "Şu an yapay zeka asistanı aktif değil. " +
         "Teklif için lütfen iletişim formunu doldurun veya WhatsApp'tan yazın. " +
         "(Not: Bu özellik sunucu üzerinde çalışır; server.js'i başlatıp GEMINI_API_KEY ekleyince aktifleşir.)",

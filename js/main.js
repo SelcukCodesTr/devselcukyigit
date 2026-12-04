@@ -57,15 +57,23 @@
   }
 
   // --- Projeler ---
+  const ui = Object.assign({
+    details: "Detay →",
+    gallery: "📷 Görüntüleri Gör",
+    viewProject: "Projeyi Gör",
+    noImage: "Görsel eklenmedi",
+    ytEmpty: "YouTube video ID'lerinizi js/config.js dosyasına ekleyin."
+  }, SITE.ui || {});
+
   function projectCard(p) {
     const img = p.image
       ? `<img src="${p.image}" alt="${p.title}">`
-      : "<span>Görsel eklenmedi</span>";
-    const link = p.link ? `<a class="btn btn-outline" style="margin-top:16px;display:inline-block;padding:8px 18px;font-size:.85rem" href="${p.link}" target="_blank" rel="noopener">Projeyi Gör</a>` : "";
-    const detail = `<a class="btn btn-outline" style="margin-top:16px;display:inline-block;padding:8px 18px;font-size:.85rem" href="proje.html?p=${p.slug || encodeURIComponent(p.title)}">Detay →</a>`;
+      : `<span>${ui.noImage}</span>`;
+    const link = p.link ? `<a class="btn btn-outline" style="margin-top:16px;display:inline-block;padding:8px 18px;font-size:.85rem" href="${p.link}" target="_blank" rel="noopener">${ui.viewProject}</a>` : "";
+    const detail = `<a class="btn btn-outline" style="margin-top:16px;display:inline-block;padding:8px 18px;font-size:.85rem" href="proje.html?p=${p.slug || encodeURIComponent(p.title)}">${ui.details}</a>`;
     const totalImgs = p.tabs ? p.tabs.reduce((n, t) => n + t.images.length, 0) : 0;
     const galleryBtn = p.tabs
-      ? `<button class="btn btn-outline gallery-btn" data-gallery="${totalImgs}">📷 Görüntüleri Gör (${totalImgs})</button>`
+      ? `<button class="btn btn-outline gallery-btn" data-gallery="${totalImgs}">${ui.gallery} (${totalImgs})</button>`
       : "";
     return `<div class="card project-card" data-slug="${p.slug || encodeURIComponent(p.title)}" data-project-tabs='${p.tabs ? JSON.stringify(p.tabs).replace(/'/g, "&#39;") : ""}'>
       <div class="project-img">${img}</div>
@@ -224,7 +232,7 @@
   });
   function manualVideos() {
     const ids = SITE.youtube.videoIds.filter(id => !id.includes("ID_"));
-    if (!ids.length) return '<p class="yt-placeholder" style="grid-column:1/-1">YouTube video ID\'lerinizi js/config.js dosyasına ekleyin.</p>';
+    if (!ids.length) return `<p class="yt-placeholder" style="grid-column:1/-1">${ui.ytEmpty}</p>`;
     return ids.map(ytIframe).join("");
   }
 
