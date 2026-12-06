@@ -34,8 +34,8 @@
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Person","name":"Selçuk Yiğit","url":"https://selcukcodestr.github.io/devselcumyigit/","email":"selcuk.dev.tr@gmail.com","jobTitle":"Yazılım Geliştirici","address":{"@type":"PostalAddress","addressLocality":"Osmaniye","addressCountry":"TR"},"sameAs":["https://github.com/SelcukCodesTr","https://www.youtube.com/@selcukcodes","https://english-word-rally.web.app"]},
-{"@type":"WebSite","name":"Selçuk Yiğit","url":"https://selcukcodestr.github.io/devselcumyigit/","inLanguage":"tr"}
+{"@type":"Person","name":"Selçuk Yiğit","url":"https://selcukcodestr.github.io/devselcukyigit/","email":"selcuk.dev.tr@gmail.com","jobTitle":"Yazılım Geliştirici","address":{"@type":"PostalAddress","addressLocality":"Osmaniye","addressCountry":"TR"},"sameAs":["https://github.com/SelcukCodesTr","https://www.youtube.com/@selcukcodes","https://english-word-rally.web.app"]},
+{"@type":"WebSite","name":"Selçuk Yiğit","url":"https://selcukcodestr.github.io/devselcukyigit/","inLanguage":"tr"}
 ]}
 </script>
 </head>
@@ -144,8 +144,11 @@
     gal.innerHTML = p.tabs.map(t => `
       <div class="gal-section">
         <h2>${t.label}</h2>
+        ${t.note ? `<p class="proje-desc" style="margin-bottom:16px">${t.note}</p>` : ""}
         <div class="gal-grid">
-          ${t.images.map(src => `<img src="${src}" alt="${p.title} — ${t.label}" loading="lazy">`).join("")}
+          ${t.video
+            ? `<video src="${t.video}" controls preload="metadata" playsinline style="grid-column:1/-1;width:100%;border-radius:var(--radius);border:1px solid var(--border);background:#000"></video>`
+            : (t.images || []).map(src => `<img src="${src}" alt="${p.title} — ${t.label}" loading="lazy">`).join("")}
         </div>
       </div>`).join("");
 

@@ -95,7 +95,7 @@
       : `<span>${ui.noImage}</span>`;
     const link = p.link ? `<a class="btn btn-outline" style="margin-top:16px;display:inline-block;padding:8px 18px;font-size:.85rem" href="${p.link}" target="_blank" rel="noopener">${ui.viewProject}</a>` : "";
     const detail = `<a class="btn btn-outline" style="margin-top:16px;display:inline-block;padding:8px 18px;font-size:.85rem" href="proje.html?p=${p.slug || encodeURIComponent(p.title)}">${ui.details}</a>`;
-    const totalImgs = p.tabs ? p.tabs.reduce((n, t) => n + t.images.length, 0) : 0;
+    const totalImgs = p.tabs ? p.tabs.reduce((n, t) => n + (t.images ? t.images.length : 0), 0) : 0;
     const galleryBtn = p.tabs
       ? `<button class="btn btn-outline gallery-btn" data-gallery="${totalImgs}">${ui.gallery} (${totalImgs})</button>`
       : "";
@@ -154,6 +154,9 @@
       const raw = card.getAttribute("data-project-tabs");
       if (!raw) return;
       tabs = JSON.parse(raw.replace(/&#39;/g, "'"));
+      // Video veya görselsiz sekmeler lightbox'a alınmaz (sadece görsel galerisi)
+      tabs = tabs.filter(t => t.images && t.images.length);
+      if (!tabs.length) return;
       titleEl.textContent = card.querySelector("h3").textContent;
       tabIdx = 0; imgIdx = 0;
       tabsEl.innerHTML = tabs.map((t, i) =>

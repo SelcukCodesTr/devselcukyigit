@@ -153,7 +153,23 @@ const SITE = {
         { label: "Projeler", images: ["img/site/projeler.webp"] },
         { label: "Blog", images: ["img/site/blog.webp"] }
       ],
-      link: "https://selcukcodestr.github.io/devselcumyigit/",
+      link: "https://selcukcodestr.github.io/devselcukyigit/",
+      featured: false
+    },
+    {
+      slug: "qwen4-testleri",
+      period: "Aralık 2025 —",
+      title: "Qwen4 Testleri — Yerel LLM Denemeleri",
+      desc: "Qwen4-35B-A3B modelini llama.cpp ile kendi makinemde yerel olarak çalıştırıp test etme denemem. OpenAI uyumlu API sunucusu kurulumundan, ~390 token/sn'ye varan decode hızlarına kadar tam bir performans analizi.",
+      detail: "Qwen4-35B-A3B modelini llama.cpp ile yerel olarak derleyip çalıştırdım ve OpenAI uyumlu bir API sunucusu olarak ayağa kaldırdım. Terminal loglarıyla detaylı bir performans analizi yaptım: decode (token üretimi) hızları ~290-390 token/sn arasında seyretti, prompt işleme ~200-290 token/sn hızıyla 8K+ context'i saniyeler içinde işledi. Antigravity IDE üzerinden interaktif testler yaparak çok adımlı görev planlama, web araştırma ve kod üretimi senaryolarını denedim; modelin gerçek dünya görevlerindeki hızını ve davranışını yakından gözlemledim. Test sırasında karşılaşılan sınırlamalar da belgelendi.",
+      tags: ["llama.cpp", "Qwen4", "Yerel LLM", "Antigravity", "AI Test"],
+      image: "img/qwen4-testleri/llamacpp-1.jpg",
+      tabs: [
+        { label: "llama.cpp", images: ["img/qwen4-testleri/llamacpp-1.jpg", "img/qwen4-testleri/llamacpp-2.jpg"] },
+        { label: "Antigravity", images: ["img/qwen4-testleri/antigravity-1.jpg", "img/qwen4-testleri/antigravity-2.jpg", "img/qwen4-testleri/antigravity-3.jpg"], note: "Model, Antigravity IDE içinde mmproj (multimodal projeksiyon) dosyası sağlanmadığı için başlangıçta hata veriyordu; bu dosya olmadan model görsel işleme tarafında doğrulanamıyordu. Son yapılan iyileştirmeyle birlikte hız ciddi şekilde arttı: prompt işleme ~600-1075 token/sn seviyelerine çıkarken, üretimi yaklaşık 27-28 token/sn hızında devam ediyor (312 token'lık yanıt ~11 saniyede tamamlandı). Ekran görüntüsünde bu iyileştirmenin llama.cpp loglarına yansıması görülmekte." },
+        { label: "Blender CGI — Akışkan Çikolata", video: "video/molten-chocolate.mp4", note: "Bu 30 saniyelik video, Blender'ın Python API'si ile tamamen kodla oluşturuldu: malzemeler, ışıklar, kamera ve çikolata akışı animasyonunun tamamı yazılımla üretildi. Sahne, Cycles render motoruyla 1280×720 çözünürlükte ve 24 fps hızında 720 kare olarak işlendi (64 örnek + gürültü azaltma). Her kare CPU'da yaklaşık 12-15 saniye sürdü; toplam render yaklaşık 2,5 saat tamamlandı ve kareler H.264 MP4 formatına kodlandı." }
+      ],
+      link: "",
       featured: false
     }
   ],

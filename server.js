@@ -30,7 +30,7 @@ const GEMINI_KEY = process.env.GEMINI_API_KEY || "";
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.0-flash";
 const RESEND_KEY = process.env.RESEND_API_KEY || "";
 const MAIL_TO = process.env.MAIL_TO || "";   // tekliflerin düşeceği e-posta
-const SITE_NAME = "Adınız Soyadınız";       // config.js ile aynı tutun
+const SITE_NAME = "Selçuk Yiğit";           // config.js ile aynı tutun
 
 // Site bilgisi — chatbot'un "bilececeği" içerik.
 // js/config.js içindeki chatbot.knowledge ile aynı şeyi buraya da yazın
@@ -49,6 +49,7 @@ const chatHits = new Map();
 function rateLimited(ip) {
   const now = Date.now();
   const arr = (chatHits.get(ip) || []).filter(t => now - t < 3600e3);
+  if (arr.length === 0) chatHits.delete(ip);
   arr.push(now);
   chatHits.set(ip, arr);
   return arr.length > 30;
@@ -61,7 +62,8 @@ const MIME = {
   ".json": "application/json",
   ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
   ".svg": "image/svg+xml", ".ico": "image/x-icon", ".webp": "image/webp",
-  ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8"
+  ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8",
+  ".mp4": "video/mp4", ".webm": "video/webm", ".xml": "application/xml; charset=utf-8"
 };
 
 function sendJson(res, code, obj) {
@@ -173,7 +175,14 @@ function serveStatic(req, res) {
   let urlPath = decodeURIComponent(req.url.split("?")[0]);
   if (urlPath === "/") urlPath = "/index.html";
   const filePath = path.normalize(path.join(ROOT, urlPath));
-  if (!filePath.startsWith(ROOT)) { res.writeHead(403); return res.end("Forbidden"); }
+  if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) { res.writeHead(403); return res.end("Forbidden"); }
+
+  // Hassas dosya/dizinleri sunma (.env, .git, gizli dosyalar)
+  const rel = path.relative(ROOT, filePath);
+  const firstSeg = rel.split(path.sep)[0] || "";
+  if (rel === "" || firstSeg.startsWith(".") || rel.includes(path.sep + ".")) {
+    res.writeHead(403); return res.end("Forbidden");
+  }
 
   fs.readFile(filePath, (err, data) => {
     if (err) {

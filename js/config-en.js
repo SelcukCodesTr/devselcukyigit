@@ -127,7 +127,23 @@ const SITE = {
         { label: "Projects", images: ["../img/site/projeler.webp"] },
         { label: "Blog", images: ["../img/site/blog.webp"] }
       ],
-      link: "https://selcukcodestr.github.io/devselcumyigit/",
+      link: "https://selcukcodestr.github.io/devselcukyigit/",
+      featured: false
+    },
+    {
+      slug: "qwen4-testleri",
+      period: "Dec 2025 —",
+      title: "Qwen4 Tests — Local LLM Experiments",
+      desc: "My experiment running the Qwen4-35B-A3B model locally with llama.cpp. From OpenAI-compatible API setup to a full performance analysis with decode speeds reaching ~390 tokens/s.",
+      detail: "I compiled and ran the Qwen4-35B-A3B model locally with llama.cpp and served it as an OpenAI-compatible API server. I performed a detailed performance analysis from terminal logs: decode (token generation) speeds ranged between ~290-390 tokens/s, while prompt processing handled 8K+ context in seconds at ~200-290 tokens/s. Through the Antigravity IDE I ran interactive tests covering multi-step task planning, web research and code generation scenarios, closely observing the model's speed and behavior on real-world tasks. Limitations encountered during testing were also documented.",
+      tags: ["llama.cpp", "Qwen4", "Local LLM", "Antigravity", "AI Testing"],
+      image: "../img/qwen4-testleri/llamacpp-1.jpg",
+      tabs: [
+        { label: "llama.cpp", images: ["../img/qwen4-testleri/llamacpp-1.jpg", "../img/qwen4-testleri/llamacpp-2.jpg"] },
+        { label: "Antigravity", images: ["../img/qwen4-testleri/antigravity-1.jpg", "../img/qwen4-testleri/antigravity-2.jpg"] },
+        { label: "Blender CGI — Molten Chocolate", video: "../video/molten-chocolate.mp4", note: "This 30-second video was created entirely in code using Blender's Python API: materials, lighting, camera and the chocolate flow animation were all generated programmatically. The scene was rendered with the Cycles engine at 1280×720 and 24 fps as 720 frames (64 samples + denoising). Each frame took about 12-15 seconds on CPU; the full render finished in roughly 2.5 hours, and the frames were then encoded into an H.264 MP4." }
+      ],
+      link: "",
       featured: false
     }
   ],
