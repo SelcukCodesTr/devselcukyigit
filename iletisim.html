@@ -60,23 +60,23 @@
           <label for="f-budget">Tahmini Bütçe Aralığı (opsiyonel)</label>
           <select id="f-budget">
             <option value="">Belirtmek istemiyorum</option>
-            <option>10.000 TL altı</option>
+            <option>1.500 - 5.000 TL</option>
+            <option>5.000 - 10.000 TL</option>
             <option>10.000 - 25.000 TL</option>
             <option>25.000 - 50.000 TL</option>
-            <option>50.000 - 100.000 TL</option>
-            <option>100.000 TL üzeri</option>
+            <option>50.000 TL üzeri</option>
           </select>
         </div>
         <div class="field">
           <label for="f-note">Not / Detaylar *</label>
           <textarea id="f-note" required placeholder="Projeniz hakkında detayları yazın: ne yapmak istiyorsunuz, ne zaman lazım, özel istekleriniz var mı?"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%">Teklif Talebi Gönder</button>
-        <p class="form-note">Formu gönderdiğinizde bilgileri hem e-posta ile alırım hem de WhatsApp üzerinden size ulaşırım.</p>
+        <button type="submit" class="btn btn-primary" style="width:100%">Teklif Talebini WhatsApp'tan Gönder</button>
+        <p class="form-note">Formu doldurup gönderdiğinizde WhatsApp'ınız hazır bir teklif mesajıyla açılır — sadece gönder tuşuna basın.</p>
       </form>
 
       <div class="form-success" id="form-success">
-        Teşekkürler! Talebiniz alındı. En kısa sürede size dönüş yapacağım. Ayrıca WhatsApp üzerinden de ulaşabilirsiniz.
+        Teşekkürler! WhatsApp'ınız yeni sekmede açıldı — mesaj hazır, sadece <b>Gönder</b>'e basın. Birkaç saat içinde dönüş yapacağım.
       </div>
     </div>
 
@@ -160,46 +160,11 @@ document.getElementById('quote-form').addEventListener('submit', async e => {
     return;
   }
 
-  const data = { name, contact, service, budget, note };
-
   // Popup engelleyiciyi aşmak için pencereyi gönderim anında (kullanıcı
-  // hareketi sırasında) açıyoruz; sunucu çalışırsa kapatacağız.
+  // hareketi sırasında) açıyoruz; az sonra WhatsApp adresine yönlenecek.
   let waWin = null;
   try { waWin = window.open("", "_blank"); } catch (_) {}
 
-  // Formspree endpoint tanımlıysa e-posta ile gönder (GitHub Pages'te çalışır)
-  if (SITE.formEndpoint) {
-    try {
-      const res = await fetch(SITE.formEndpoint, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new URLSearchParams(data)
-      });
-      if (res.ok) {
-        if (waWin) waWin.close();
-        document.getElementById('form-success').style.display = 'block';
-        e.target.reset();
-        return;
-      }
-    } catch (_) { /* formspree yok — diğer kanallara düş */ }
-  }
-
-  try {
-    // Önce sunucuya gönder (e-posta için). Sunucu yoksa WhatsApp'a düşer.
-    const res = await fetch('/api/quote', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    if (res.ok) {
-      if (waWin) waWin.close();
-      document.getElementById('form-success').style.display = 'block';
-      e.target.reset();
-      return;
-    }
-  } catch (_) { /* sunucu yok — WhatsApp'a yönlendir */ }
-
-  // Sunucu çalışmıyorsa WhatsApp ile gönder
   const text = `Merhaba! Teklif talebi:\n` +
     `Ad: ${name}\nİletişim: ${contact}\nHizmet: ${service}\n` +
     (budget ? `Bütçe: ${budget}\n` : '') +

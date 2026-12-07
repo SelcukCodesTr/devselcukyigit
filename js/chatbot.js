@@ -67,11 +67,13 @@
       window.trackEvent && window.trackEvent("chatbot_message");
     } catch (_) {
       thinking.remove();
-      addMsg(
+      // Sunucu yoksa: basit yerel bilgi eşleştirmesiyle cevap dene.
+      const reply = offlineAnswer(text);
+      if (reply) addMsg(reply, "bot");
+      else addMsg(
         (SITE.chatbot && SITE.chatbot.offlineMsg) ||
         "Şu an yapay zeka asistanı aktif değil. " +
-        "Teklif için lütfen iletişim formunu doldurun veya WhatsApp'tan yazın. " +
-        "(Not: Bu özellik sunucu üzerinde çalışır; server.js'i başlatıp GEMINI_API_KEY ekleyince aktifleşir.)",
+        "Teklif için lütfen iletişim formunu doldurun veya WhatsApp'tan yazın.",
         "bot"
       );
     }
@@ -84,5 +86,22 @@
       role: m.classList.contains("user") ? "user" : "model",
       text: m.textContent
     }));
+  }
+
+  // Sunucu kapalıyken: anahtar kelimeyle yerel cevap.
+  function offlineAnswer(text) {
+    const t = text.toLocaleLowerCase("tr");
+    const cb = SITE.chatbot || {};
+    if (/(fiyat|ücret|kaç ?tl|kaçpara|ne ?kadar|price|cost|bütçe|butce)/.test(t) && cb.priceInfo) {
+      return cb.priceInfo + " Detaylı teklif için iletişim formundan WhatsApp'a yazabilirsiniz.";
+    }
+    if (/(hizmet|neler|paket|servic)/.test(t) && Array.isArray(SITE.services) && SITE.services.length) {
+      const list = SITE.services.map(s => `• ${s.title}${s.price ? " — " + s.price : ""}`).join("\n");
+      return "Hizmet paketlerimiz:\n" + list + "\nDetay için WhatsApp'tan yazabilirsiniz.";
+    }
+    if (/(selam|merhaba|hi|hello)/.test(t)) {
+      return cb.welcome || "Merhaba! Nasıl yardımcı olabilirim?";
+    }
+    return null;
   }
 })();

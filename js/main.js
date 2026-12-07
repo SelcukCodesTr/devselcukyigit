@@ -76,8 +76,11 @@
   // --- Hizmetler ---
   const servicesEl = document.getElementById("services");
   if (servicesEl) {
-    servicesEl.innerHTML = SITE.services.map(s =>
-      `<div class="card"><div class="icon">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p></div>`).join("");
+    servicesEl.innerHTML = SITE.services.map(s => {
+      const price = s.price ? `<div style="color:var(--accent);font-weight:700;margin:-4px 0 8px;font-size:.95rem">${s.price}</div>` : "";
+      const cta = s.cta ? `<a class="btn btn-primary" style="margin-top:12px;display:inline-block;padding:8px 18px;font-size:.85rem" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(s.cta)}" target="_blank" rel="noopener">Teklif Al</a>` : "";
+      return `<div class="card"><div class="icon">${s.icon}</div><h3>${s.title}</h3>${price}<p>${s.desc}</p>${cta}</div>`;
+    }).join("");
   }
 
   // --- Projeler ---

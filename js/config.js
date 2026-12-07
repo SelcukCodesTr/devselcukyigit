@@ -16,9 +16,8 @@ const SITE = {
   phone: "+90 546 473 86 28",
   whatsapp: "905464738628",          // Ülke kodu + numara, + ve boşluk yok
   address: "Osmaniye, Türkiye",
-  // Formspree endpoint (ücretsiz): formspree.io'da form oluşturup
-  // "https://formspree.io/f/xxxxx" adresini buraya yapıştırın.
-  // Doluysa teklif formu e-posta ile gönderilir; boşsa WhatsApp'a düşer.
+  // Form artık doğrudan WhatsApp'a gider (site formu → hazır WhatsApp mesajı).
+  // formEndpoint ileriye dönük uyumluluk için tutulur; boş bırakın.
   formEndpoint: "",
 
   /* --- Sosyal Medya (boş bıraktığınız linkler görünmez) --- */
@@ -58,11 +57,20 @@ const SITE = {
   ],
 
   /* --- Hizmetler / Ürünler (ana sayfa + teklif formunda kullanılır) --- */
+  // "price": kartta gösterilen başlangıç fiyatı. "cta": WhatsApp mesajı.
   services: [
-    { icon: "💻", title: "Web Sitesi Geliştirme", desc: "Kurumsal siteler, e-ticaret, landing page'ler." },
-    { icon: "📱", title: "Mobil Uygulama",       desc: "Android için native/hibrit uygulamalar." },
-    { icon: "🤖", title: "Yapay Zeka Çözümleri", desc: "Chatbot, otomasyon ve AI entegrasyonları." },
-    { icon: "⚙️", title: "Özel Yazılım",         desc: "İş süreçlerinize özel yazılım ve API geliştirme." }
+    { icon: "🚀", title: "Landing Page Paketi", price: "1.500 TL'den",
+      desc: "1-2 günde teslim, mobil uyumlu tek sayfa site. WhatsApp butonu ve form dahil.",
+      cta: "Landing Page Paketi hakkında teklif almak istiyorum." },
+    { icon: "📦", title: "E-Ticaret Başlangıç", price: "8.000 TL'den",
+      desc: "Ürün kataloğu, sepet ve ödeme akışı, admin paneli. Diggo Storefront projesiyle kanıtlı deneyim.",
+      cta: "E-Ticaret mağaza kurulumu hakkında teklif almak istiyorum." },
+    { icon: "📲", title: "Web → Android Dönüşüm", price: "10.000 TL'den",
+      desc: "Mevcut web sitenizi Play Store'da yayına hazır Android uygulamasına dönüştürürüm. Yıldızsavar yayında.",
+      cta: "Web sitemi Android uygulamaya dönüştürmek istiyorum." },
+    { icon: "🤖", title: "AI Otomasyon & Bot", price: "5.000 TL'den",
+      desc: "WhatsApp bot, chatbot ve iş süreçleri için yapay zekâ otomasyonları.",
+      cta: "AI otomasyon / chatbot projesi hakkında danışmak istiyorum." }
   ],
 
   /* --- Projeler (projeler.html + ana sayfa vitrini) --- */
@@ -182,7 +190,7 @@ const SITE = {
     },
     {
       q: "Fiyatlandırma nasıl çalışıyor?",
-      a: "Her proje kapsamına göre fiyatlandırılır. Genel aralıklar: tanıtım web sitesi 15.000-40.000 TL, kurumsal/e-ticaret sitesi 40.000-120.000 TL, özel yazılım ve oyun projeleri 100.000 TL ve üzeri. Net fiyat için teklif formu doldurun."
+      a: "Paketlerimize göre başlangıç fiyatları: landing page 1.500 TL'den, AI otomasyon 5.000 TL'den, e-ticaret mağaza 8.000 TL'den, Android uygulama dönüşümü 10.000 TL'den başlar. Büyük ölçekli ve özel projeler için teklif üzerinden ilerliyoruz. Öğrenci ve küçük işletmelere indirim mevcuttur — net fiyat için WhatsApp'tan yazın veya teklif formu doldurun."
     },
     {
       q: "Revizyon hakkı var mı?",
@@ -212,13 +220,13 @@ const SITE = {
     // Chatbot'un bileceği site bilgisi (otomatik RAG — buraya yazdıklarınız
     // asistanın cevaplarının temeli olur. Hizmet/fiyat bilgisi ekleyin.)
     knowledge: `
-Hizmetler: Web sitesi geliştirme, mobil uygulama, yapay zeka çözümleri, özel yazılım.
+Hizmet paketleri: Landing Page Paketi 1.500 TL'den (1-2 günde teslim), AI Otomasyon & Bot 5.000 TL'den, E-Ticaret Başlangıç 8.000 TL'den, Web→Android Dönüşüm 10.000 TL'den (Play Store yayınlama dahil).
 Teklif almak için ziyaretçiler iletişim formunu doldurabilir veya WhatsApp üzerinden yazabilir.
-Proje süreleri ve fiyatlar projeye göre değişir; kesin bilgi için teklif formu doldurulmalıdır.
+Öğrenci ve küçük işletmelere indirim mevcut. Büyük ölçekli özel projeler için teklif üzerinden görüşülür.
 `,
     // Fiyat aralıkları hakkında genel bilgi verebilmesi için örnek:
     // "Web siteleri genelde X-Y TL aralığındadır."
-    priceInfo: ""
+    priceInfo: "Landing page 1.500 TL'den, AI otomasyon 5.000 TL'den, e-ticaret mağaza 8.000 TL'den, Android uygulama dönüşümü 10.000 TL'den başlıyor. Kesin fiyat için WhatsApp'tan yazabilirsiniz."
   },
 
   /* --- Analitik --- */
