@@ -37,14 +37,14 @@ const SITE = {
     channelId: "UC1osc34xfn25nQWS-GTEjig",
     // Kanalınızın son videoları (youtube.com/@selcukcodes → video linklerindeki ID'ler)
     videoIds: [
+      "xvnSgeP7-co",
       "vvyPBfWGLVA",
       "z6gYV_PpxQg",
       "JAHIXwv-mHg",
       "Ly4sDgWnafU",
       "vddAHA8wPDE",
       "l_bVrJwP4bM",
-      "rxbzlFuF10Y",
-      "vh0728X9Blc"
+      "rxbzlFuF10Y"
     ]
   },
 
