@@ -145,6 +145,23 @@ const SITE = {
       ],
       link: "",
       featured: false
+    },
+    {
+      slug: "ocakbasi-restaurant",
+      period: "Dec 2026 —",
+      title: "Ocakbaşı — Restaurant Landing Page",
+      desc: "A single-page landing page demo designed for restaurants. With a warm, inviting design language it brings the menu board, about story, photo gallery and contact info together on one page. Mobile-friendly, dependency-free and fast-loading; CC-BY licensed images are used with their attributions.",
+      detail: "Ocakbaşı is a single-page landing page demo prepared for restaurants and cafés. Visitors find the menu board, the story behind the place, a photo gallery and contact info on one page. The design language is warm and inviting: flame-toned accents on a dark brown background, with Lora and Archivo typefaces. Technically it is written in dependency-free HTML/CSS/JS; the page is mobile-friendly, loads fast and includes smooth scroll and reveal animations. Images are CC-BY licensed and, as required by the license, attributions are visible at the bottom of the page. With its menu card system, average price indicators and contact section, it offers a skeleton ready to be turned into a real business site.",
+      tags: ["HTML/CSS/JS", "Template Hybridization", "CC-BY", "Openverse", "Restaurant"],
+      image: "../img/restaurant/site-hero.webp",
+      tabs: [
+        { label: "Page", images: ["../img/restaurant/site-hero.webp", "../img/restaurant/site-secim.webp", "../img/restaurant/site-footer.webp"] },
+        { label: "Menu", images: ["../img/restaurant/site-menu-1.webp", "../img/restaurant/site-menu-2.webp", "../img/restaurant/site-menu-3.webp"] },
+        { label: "About & Gallery", images: ["../img/restaurant/site-hakkinda.webp", "../img/restaurant/site-galeri.webp"] },
+        { label: "Reviews & Contact", images: ["../img/restaurant/site-yorumlar.webp", "../img/restaurant/site-iletisim.webp"] }
+      ],
+      link: "",
+      featured: false
     }
   ],
 

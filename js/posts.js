@@ -136,5 +136,54 @@ const POSTS = [
 <h2>Sonuç</h2>
 <p>Basit animasyonlar için kütüphane gereksiz — CSS + birkaç satır JS ile akıcı, hafif ve bakımı kolay sonuç alınır. Bu sitenin kaynak kodunu inceleyerek örnekleri görebilirsiniz.</p>
 `
+  },
+  {
+    slug: "ocakbasi-sablon-melezleme",
+    title: "Ocakbaşı: Şablon Melezleme ile Restaurant Sayfası",
+    date: "2026-12",
+    category: "Web Geliştirme",
+    readingTime: 4,
+    excerpt: "StartBootstrap/Templatemo hazır parçalarını melezleyerek kendi tasarım dünyamla nasıl restaurant demosu geliştirdiğimi anlatıyorum: lisans disiplini, görsel kaynağı ve modüler dosya yapısı.",
+    content: `
+<p>Ben Selçuk. Bu yazıda son projelerimden birini anlatıyorum: <strong>Ocakbaşı</strong> — bir restaurant tanıtım sayfası demosu. Ama bu sıradan bir demo değil: hazır şablon parçalarını melezleme yöntemiyle kurdum.</p>
+<h2>Şablon melezleme nedir?</h2>
+<p>Sıfırdan bir site yazmak yerine, hazır şablon parçalarını (StartBootstrap MIT + Templatemo CC-BY) seçip üzerine kendi tasarım dünyamı işledim. Bu sayede hız kazandım ama lisans disiplini korundu: MIT parçalarda footer'da telif satırı yeterli; CC-BY parçalarda atıf görünür kalıyor.</p>
+<h2>Tasarım dünyası</h2>
+<p>Koyu kahve zemin (#2A1A12 / #1E120C), krem porselen metin, alev #D96C2C ana aksan + fesligen #6B8E4E ikinci aksan. Lora display + Archivo govde tipografisi. "Ocakbaşı" konsepti: ateş üstünde pişen etler, sıcak ve davetkâr bir atmosfer.</p>
+<h2>Görseller</h2>
+<p>9 CC-BY lisanslı yemek görseli Openverse API üzerinden temin edildi (anahtarsız, ücretsiz). Görseller Flickr'dan yerel olarak indirildi; her birinin kaynağı lisans gereği sayfanın altında görünür. Proje kartımda ise sayfanın kendisinin ekran görüntüleri var: hero, menü tahtası, hakkında ve galeri bölümleri.</p>
+<h2>Kod yapısı</h2>
+<p>Bakım kolaylığı için kod modüler tutuldu: her işlev kendi dosyasında (8 CSS + 2 JS + tek HTML), hiçbir dosya şişirilmedi. Bu sayede okuma anlaşılır ve güncelleme güvenli.</p>
+<h2>Demo dürüstlüğü</h2>
+<p>Bu bir vitrin demosu: marka adı örnek, fiyatlar gösterge amaçlı. Ama tüm detaylar gerçekçi ve tutarlı — gerçek bir işletme sitesi bu iskeletten türetilebilir.</p>
+<h2>Sonuç</h2>
+<p>Şablon melezleme, freelance işlerde hız kazandırır ama lisans disiplini olmadan yapılmamalı. Bu proje, "hazır parça + özgün dünya" dengesinin nasıl kurulacağını gösteriyor. Demoyu <a href="https://selcukcodestr.github.io/devselcukyigit/projeler.html">projeler sayfamda</a> inceleyebilirsiniz.</p>
+`
+  },
+  {
+    slug: "kusolamaz-playtest-dersi",
+    title: "KUŞOLAMAZ: Test Geçmek ≠ Oyun İyi",
+    date: "2026-12",
+    category: "Oyun",
+    readingTime: 3,
+    excerpt: "Godot tabanlı KUŞOLAMAZ prototipimin playtest geri bildirimi: imleç-kristal hizası, atkı görseli ve mağaza dengesi. 'Test geçmek, oyunun iyi olduğunu anlamaz' dersini anlatıyorum.",
+    content: `
+<p>Ben Selçuk. Bu yazıda bitirdiğim bir oyun projesinden değil, <strong>durdurduğum</strong> bir projeden bahsedeceğim: KUŞOLAMAZ NEFESİN — Godot 4.7.2 ile geliştirdiğim bir nişancı RPG prototipi.</p>
+<h2>Prototip neydi?</h2>
+<p>Kuş şeklinde bir gemiyle düşman dalgalarını yok eden, mağazadan silah/generator/modül alan, idle gelir kazanan bir oyun. 3 ana sistem: nişancı mekanikleri, mağaza ekonomisi ve pasif gelir döngüsü.</p>
+<h2>Playtest geri bildirimi</h2>
+<p>Kullanıcı (ben değil, gerçek playtester) üç sorun bildirdi:</p>
+<ol>
+<li><strong>İmleç-kristal hizası bozuk:</strong> Nişan alırken kristal hedef ile imleç arasında hizalama sorunu.</li>
+<li><strong>Atkı görseli bozuk:</strong> Geminin atkı (scarf) dokusu render edilemiyordu.</li>
+<li><strong>Mağaza aşırı basit:</strong> Sadece 5 ürün, ~2800 balıkla "30 saniyede tükettim" — ekonomi dengesi yoktu.</li>
+</ol>
+<h2>Karar: durdur</h2>
+<p>Kullanıcı "devam etmek istemiyorum" dediğinde önce yanlış yorumladım (teşhise devam ettim). Doğrusu: o an dur. KUŞOLAMAZ tamamen arşive taşındı (<code>arsiv/kusolamaz/</code>), commit 2588c40.</p>
+<h2>Ders: test geçmek ≠ oyun iyi</h2>
+<p>Prototip teknik olarak çalışıyordu — testler geçiyordu, build alınıyordu. Ama <strong>kullanıcı gözü kapanmıyordu.</strong> Teknik doğrulama (unit test, build, lint) ile kullanıcı deneyimi (hizalama, görsel tutarlılık, ekonomi dengesi) farklı şeyler. Birini diğerinin yerine kullanmak felakete yol açar.</p>
+<h2>Sonuç</h2>
+<p>Bir oyun projesi bittiğinde değil, <strong>oynanmaya değer hale geldiğinde</strong> biter. Bazen durmak da bir karardır. KUŞOLAMAZ arşivde duruyor; belki bir gün, ama şimdi değil.</p>
+`
   }
 ];

@@ -134,5 +134,54 @@ const POSTS = [
 <h2>Result</h2>
 <p>Simple animations don't need libraries — CSS plus a few lines of JS gives smooth, lightweight, maintainable results. You can see the examples in this site's source code.</p>
 `
+  },
+  {
+    slug: "ocakbasi-sablon-melezleme",
+    title: "Ocakbaşı: Restaurant Page with Template Hybridization",
+    date: "2026-12",
+    category: "Web Dev",
+    readingTime: 4,
+    excerpt: "How I built a restaurant demo by hybridizing StartBootstrap/Templatemo ready-made parts with my own design world: licensing discipline, image sourcing and modular file structure.",
+    content: `
+<p>I'm Selçuk. In this post I'll talk about one of my recent projects: <strong>Ocakbaşı</strong> — a restaurant landing page demo. But this isn't an ordinary demo: I built it with the template hybridization method.</p>
+<h2>What is template hybridization?</h2>
+<p>Instead of writing a site from scratch, I selected ready-made template parts (StartBootstrap MIT + Templatemo CC-BY) and overlaid my own design world. This gave me speed but kept licensing discipline: MIT parts only need a copyright line in the footer; CC-BY parts keep their attribution visible.</p>
+<h2>Design world</h2>
+<p>Dark brown background (#2A1A12 / #1E120C), cream porcelain text, flame #D96C2C primary accent + leaf green #6B8E4E secondary accent. Lora display + Archivo body typography. "Ocakbaşı" concept: meats cooked over fire, warm and inviting atmosphere.</p>
+<h2>Images</h2>
+<p>9 CC-BY licensed food images sourced via the Openverse API (keyless, free). Images were downloaded locally from Flickr; each one's source is visible at the bottom of the page as required by the license. On my project card, however, there are screenshots of the page itself: hero, menu board, about and gallery sections.</p>
+<h2>Code structure</h2>
+<p>For maintainability the code is kept modular: every function lives in its own file (8 CSS + 2 JS + a single HTML), no file was bloated. This keeps reading clear and updates safe.</p>
+<h2>Demo honesty</h2>
+<p>This is a showcase demo: the brand name is an example and prices are indicative. But all details are realistic and consistent — a real business site can be derived from this skeleton.</p>
+<h2>Result</h2>
+<p>Template hybridization speeds up freelance work but shouldn't be done without licensing discipline. This project shows how to balance "ready-made parts + original world." You can view the demo on my <a href="https://selcukcodestr.github.io/devselcukyigit/projeler.html">projects page</a>.</p>
+`
+  },
+  {
+    slug: "kusolamaz-playtest-dersi",
+    title: "KUŞOLAMAZ: Passing Tests ≠ Good Game",
+    date: "2026-12",
+    category: "Game Dev",
+    readingTime: 3,
+    excerpt: "Playtest feedback on my Godot-based KUŞOLAMAZ prototype: cursor-crystal alignment, scarf rendering and shop balance. The lesson that 'passing tests doesn't mean the game is good.'",
+    content: `
+<p>I'm Selçuk. In this post I won't talk about a game I finished, but a project I <strong>stopped</strong>: KUŞOLAMAZ NEFESİN — a shooter RPG prototype I developed with Godot 4.7.2.</p>
+<h2>What was the prototype?</h2>
+<p>A game where you destroy enemy waves with a bird-shaped ship, buy weapons/generators/modules from the shop, and earn idle income. 3 main systems: shooter mechanics, shop economy and passive income loop.</p>
+<h2>Playtest feedback</h2>
+<p>The user (not me, a real playtester) reported three issues:</p>
+<ol>
+<li><strong>Cursor-crystal alignment broken:</strong> While aiming, there was a misalignment between the crystal target and cursor.</li>
+<li><strong>Scarf rendering broken:</strong> The ship's scarf texture couldn't render.</li>
+<li><strong>Shop too simple:</strong> Only 5 products, "consumed in 30 seconds" with ~2800 fish — no economy balance.</li>
+</ol>
+<h2>Decision: stop</h2>
+<p>When the user said "I don't want to continue," I first misinterpreted it (continued diagnosing). The right move: stop at that moment. KUŞOLAMAZ was fully moved to archive (<code>arsiv/kusolamaz/</code>), commit 2588c40.</p>
+<h2>Lesson: passing tests ≠ good game</h2>
+<p>The prototype worked technically — tests passed, build succeeded. But <strong>the user's eye wasn't satisfied.</strong> Technical validation (unit tests, build, lint) and user experience (alignment, visual consistency, economy balance) are different things. Using one in place of the other leads to disaster.</p>
+<h2>Result</h2>
+<p>A game project doesn't end when it's finished, but when it's <strong>worth playing.</strong> Sometimes stopping is also a decision. KUŞOLAMAZ stays in the archive; maybe one day, but not now.</p>
+`
   }
 ];

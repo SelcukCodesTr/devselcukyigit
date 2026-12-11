@@ -55,5 +55,19 @@
       <pubDate>Wed, 01 Apr 2026 00:00:00 +0300</pubDate>
       <description>GSAP'siz, kütüphanesiz animasyon: CSS transition, keyframes ve IntersectionObserver ile modern scroll animasyonları nasıl yapılır?</description>
     </item>
+    <item>
+      <title>Ocakbaşı: Şablon Melezleme ile Restaurant Sayfası</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/post.html?p=ocakbasi-sablon-melezleme</link>
+      <guid>ocakbasi-sablon-melezleme</guid>
+      <pubDate>Mon, 08 Dec 2026 00:00:00 +0300</pubDate>
+      <description>StartBootstrap/Templatemo hazır parçalarını melezleyerek kendi tasarım dünyamla nasıl restaurant demosu geliştirdiğimi anlatıyorum: lisans disiplini, görsel kaynağı ve 600 satır modüler dosya kuralı.</description>
+    </item>
+    <item>
+      <title>KUŞOLAMAZ: Test Geçmek ≠ Oyun İyi</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/post.html?p=kusolamaz-playtest-dersi</link>
+      <guid>kusolamaz-playtest-dersi</guid>
+      <pubDate>Mon, 08 Dec 2026 00:00:00 +0300</pubDate>
+      <description>Godot tabanlı KUŞOLAMAZ prototipimin playtest geri bildirimi: imleç-kristal hizası, atkı görseli ve mağaza dengesi. 'Test geçmek, oyunun iyi olduğunu anlamaz' dersini anlatıyorum.</description>
+    </item>
   </channel>
 </rss>

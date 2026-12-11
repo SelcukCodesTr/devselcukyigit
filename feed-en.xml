@@ -55,5 +55,19 @@
       <pubDate>Wed, 01 Apr 2026 00:00:00 +0300</pubDate>
       <description>Animations without GSAP or libraries: how to build modern scroll animations with CSS transitions, keyframes and IntersectionObserver.</description>
     </item>
+    <item>
+      <title>Ocakbaşı: Restaurant Page with Template Hybridization</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/en/post.html?p=ocakbasi-sablon-melezleme</link>
+      <guid>ocakbasi-sablon-melezleme</guid>
+      <pubDate>Mon, 08 Dec 2026 00:00:00 +0300</pubDate>
+      <description>How I built a restaurant demo by hybridizing StartBootstrap/Templatemo ready-made parts with my own design world: licensing discipline, image sourcing and the 600-line modular file rule.</description>
+    </item>
+    <item>
+      <title>KUŞOLAMAZ: Passing Tests ≠ Good Game</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/en/post.html?p=kusolamaz-playtest-dersi</link>
+      <guid>kusolamaz-playtest-dersi</guid>
+      <pubDate>Mon, 08 Dec 2026 00:00:00 +0300</pubDate>
+      <description>Playtest feedback on my Godot-based KUŞOLAMAZ prototype: cursor-crystal alignment, scarf rendering and shop balance. The lesson that 'passing tests doesn't mean the game is good.'</description>
+    </item>
   </channel>
 </rss>

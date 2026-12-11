@@ -179,6 +179,23 @@ const SITE = {
       ],
       link: "",
       featured: false
+    },
+    {
+      slug: "ocakbasi-restaurant",
+      period: "Aralık 2026 —",
+      title: "Ocakbaşı — Restaurant Tanıtım Sayfası",
+      desc: "Restoranlar için tasarladığım tek sayfalık tanıtım sitesi demosu. Sıcak ve davetkâr bir tasarım diliyle menü tahtası, hakkında, galeri ve iletişim bölümlerini tek sayfada topluyor. Mobil uyumlu, bağımlılıksız ve hızlı yükleniyor; CC-BY lisanslı görseller atıflarıyla birlikte kullanıldı.",
+      detail: "Ocakbaşı, restoran ve kafeler için hazırlanmış tek sayfalık bir tanıtım sitesi demosudur. Ziyaretçi sayfada menü tahtasını, hakkında hikâyeyi, fotoğraf galerisini ve iletişim bilgilerini bulur. Tasarım dili sıcak ve davetkârdır: koyu kahve zemin üzerine alev tonlu vurgular, Lora ve Archivo yazı tipleri. Teknik tarafta bağımlılıksız HTML/CSS/JS ile yazıldı; sayfa mobil uyumlu, hızlı yükleniyor ve smooth scroll ile reveal animasyonları içeriyor. Görseller CC-BY lisanslıdır ve lisans gereği atıfları sayfanın altında görünür. Menü kart sistemi, ortalama fiyat göstergeleri ve iletişim bölümü ile gerçek bir işletme sitesine dönüştürülmeye hazır bir iskelet sunar.",
+      tags: ["HTML/CSS/JS", "Şablon Melezleme", "CC-BY", "Openverse", "Restaurant"],
+      image: "img/restaurant/site-hero.webp",
+      tabs: [
+        { label: "Sayfa", images: ["img/restaurant/site-hero.webp", "img/restaurant/site-secim.webp", "img/restaurant/site-footer.webp"] },
+        { label: "Menü", images: ["img/restaurant/site-menu-1.webp", "img/restaurant/site-menu-2.webp", "img/restaurant/site-menu-3.webp"] },
+        { label: "Hakkında & Galeri", images: ["img/restaurant/site-hakkinda.webp", "img/restaurant/site-galeri.webp"] },
+        { label: "Yorumlar & İletişim", images: ["img/restaurant/site-yorumlar.webp", "img/restaurant/site-iletisim.webp"] }
+      ],
+      link: "",
+      featured: false
     }
   ],
 
