@@ -162,6 +162,72 @@ const SITE = {
       ],
       link: "",
       featured: false
+    },
+    {
+      slug: "jelatin-foto",
+      period: "Dec 2026 —",
+      title: "Jelatin — Analog Photography Demo Site",
+      desc: "A single-page demo designed for an analog photo shop and darkroom lab. Film catalog, hand-development price table, workshop story and a frame gallery on one page; with a darkroom red-safelight design language and a procedural film-strip signature.",
+      detail: "Jelatin is a shop + lab demo serving analog photography enthusiasts. The page contains the film catalog (ISO/DX/POZ spec chips), a C-41 and B&W development price table, a three-step process flow and a frame gallery. The design language is a 'darkroom' concept: a dark base with a red safelight glow and procedural CSS signatures like a hanging film strip and a reel ring. Typography: Bricolage Grotesque + Archivo + Spline Sans Mono. Technically dependency-free HTML/CSS/JS; mobile-friendly with prefers-reduced-motion support. Prices carry example-range labels; review areas are honestly left empty with PLACEHOLDER badges.",
+      tags: ["HTML/CSS/JS", "Single Page", "Openverse", "Analog Photography", "Demo"],
+      image: "../img/jelatin-foto/site-01.webp",
+      tabs: [
+        { label: "Hero & Catalog", images: ["../img/jelatin-foto/site-01.webp", "../img/jelatin-foto/site-02.webp"] },
+        { label: "Lab", images: ["../img/jelatin-foto/site-03.webp", "../img/jelatin-foto/site-04.webp"] },
+        { label: "Gallery & Reviews", images: ["../img/jelatin-foto/site-05.webp", "../img/jelatin-foto/site-06.webp"] },
+        { label: "Contact", images: ["../img/jelatin-foto/site-07.webp"] }
+      ],
+      link: "",
+      featured: false
+    },
+    {
+      slug: "kare-cekim",
+      period: "Dec 2026 —",
+      title: "Kare Çekim — Product Photography Demo Site",
+      desc: "A product-photography studio demo for e-commerce sellers. White-background (RGB 255) specification, package prices, a four-step process and a frame gallery with a viewfinder signature; in an open, studio-light design language.",
+      detail: "Kare Çekim is a studio demo offering product photography services to marketplace sellers. The page contains three packages (Single Item/Set/Catalog), the white-background + marketplace-spec commitment, the product's four-step journey from studio to frame, and a frame gallery with viewfinder corners. The design language is open and studio-lit: off-white base, amber accent, and procedural viewfinder and softbox drawings. Typography: Chivo + Instrument Sans. Technically dependency-free HTML/CSS/JS; mobile-friendly with prefers-reduced-motion support. Prices are example-labeled; gallery frames are CC0/BY licensed sample photos documented in KAYNAK.md.",
+      tags: ["HTML/CSS/JS", "B2B", "Product Photography", "Openverse", "Demo"],
+      image: "../img/kare-cekim/site-01.webp",
+      tabs: [
+        { label: "Hero & Packages", images: ["../img/kare-cekim/site-01.webp", "../img/kare-cekim/site-02.webp"] },
+        { label: "Process & Frames", images: ["../img/kare-cekim/site-03.webp", "../img/kare-cekim/site-04.webp"] },
+        { label: "FAQ & Booking", images: ["../img/kare-cekim/site-05.webp", "../img/kare-cekim/site-06.webp"] }
+      ],
+      link: "",
+      featured: false
+    },
+    {
+      slug: "balonluk",
+      period: "Dec 2026 —",
+      title: "Balonluk — Street Balloon Art Demo Site",
+      desc: "A street balloon art and event entertainment demo for birthdays, engagements and openings. Three packages, a three-step flow and a gallery of balloon work frames; on a cream base with a four-color palette and a balloon-cluster signature.",
+      detail: "Balonluk is a demo site for street balloon art and event entertainment. The page contains service cards, three packages (Small Celebration/Family Celebration/Big Event), a three-step 'describe the idea → pick a date → show up at the event' flow and a gallery of balloon work frames. The design language is cheerful and street-level: cream base, a four-color palette (coral/sea/sunflower/grape), procedural balloon clusters and wave transitions. Typography: Baloo 2 + Nunito. Technically dependency-free HTML/CSS/JS; mobile-friendly with prefers-reduced-motion support. Prices are example-labeled; the review area is honestly left empty with a PLACEHOLDER badge.",
+      tags: ["HTML/CSS/JS", "Events", "Street Art", "Openverse", "Demo"],
+      image: "../img/balonluk/site-01.webp",
+      tabs: [
+        { label: "Hero & Services", images: ["../img/balonluk/site-01.webp", "../img/balonluk/site-02.webp"] },
+        { label: "How It Works & Work", images: ["../img/balonluk/site-03.webp", "../img/balonluk/site-04.webp"] },
+        { label: "Packages & Reviews", images: ["../img/balonluk/site-05.webp", "../img/balonluk/site-06.webp"] },
+        { label: "Contact", images: ["../img/balonluk/site-07.webp"] }
+      ],
+      link: "",
+      featured: false
+    },
+    {
+      slug: "hatira-kutusu",
+      period: "Dec 2026 —",
+      title: "Hatıra Kutusu — Analog Media Digitization Demo Site",
+      desc: "A demo for VHS tape, photo album and cassette digitization services. Three service cards, a three-step flow, example packages and a 'recording from the past' theme; retro magenta-cyan accents on an indigo base.",
+      detail: "Hatıra Kutusu is a demo site offering digitization services for family archives (VHS tapes, albums, cassettes). The page contains three service cards (tape transfer, photo scanning, cassette-to-MP3), a three-step 'send the cassette → transfer → USB delivery' flow, example packages and the 'a tape loses a little every year' urgency message. The design language is retrospective: indigo base, magenta + cyan VHS accents, a procedural cassette SVG and a REC-on-tape badge. Typography: Unbounded + Archivo. Technically dependency-free HTML/CSS/JS; mobile-friendly with prefers-reduced-motion support. Prices carry example-range labels; the review area is left empty with a PLACEHOLDER badge.",
+      tags: ["HTML/CSS/JS", "Digitization", "Retro", "Openverse", "Demo"],
+      image: "../img/hatira-kutusu/site-01.webp",
+      tabs: [
+        { label: "Hero & Services", images: ["../img/hatira-kutusu/site-01.webp", "../img/hatira-kutusu/site-02.webp"] },
+        { label: "Process & Key Frames", images: ["../img/hatira-kutusu/site-03.webp", "../img/hatira-kutusu/site-04.webp"] },
+        { label: "Packages & Contact", images: ["../img/hatira-kutusu/site-05.webp", "../img/hatira-kutusu/site-06.webp"] }
+      ],
+      link: "",
+      featured: false
     }
   ],
 

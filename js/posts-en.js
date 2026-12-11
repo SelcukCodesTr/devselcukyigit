@@ -183,5 +183,26 @@ const POSTS = [
 <h2>Result</h2>
 <p>A game project doesn't end when it's finished, but when it's <strong>worth playing.</strong> Sometimes stopping is also a decision. KUŞOLAMAZ stays in the archive; maybe one day, but not now.</p>
 `
+  },
+  {
+    slug: "dort-nis-demo-siteleri",
+    title: "Four Niches, Four Design Worlds: Jelatin, Kare Çekim, Balonluk, Hatıra Kutusu",
+    date: "2026-12",
+    category: "Web Development",
+    readingTime: 5,
+    excerpt: "From analog photography to product shoots, from street balloons to VHS digitization: how I designed single-page demo sites for four completely different niches.",
+    content: `
+<p>I'm Selçuk. In this post I'm covering four of my recent works: <strong>Jelatin</strong> (analog photo shop), <strong>Kare Çekim</strong> (product photography studio), <strong>Balonluk</strong> (street balloon art) and <strong>Hatıra Kutusu</strong> (VHS/photo digitization). Four different niches, four different design worlds — all single-page, dependency-free HTML/CSS/JS.</p>
+<h2>Why four separate worlds?</h2>
+<p>Every niche has its own light, texture and rhythm. Analog photography lives in a darkroom under a red safelight glow; product photography happens on a white background (RGB 255) with amber accents; street balloons pop in four-color cheer on a cream base; VHS digitization runs on indigo with retro magenta-cyan accents. Same skeleton, four different souls — and that's the hard part: designing the <em>world</em>, not the template.</p>
+<h2>Method: ready-made parts + original world</h2>
+<p>In every demo I based the section skeleton (hero, price table, process flow, gallery, contact) on ready-made template parts, then layered that niche's design language on top. Signature examples: a hanging film strip and reel ring in Jelatin, viewfinder corners and softbox drawings in Kare Çekim, a procedural balloon cluster in Balonluk, and a cassette SVG with a REC badge in Hatıra Kutusu. All procedural CSS/SVG — not a single stock icon.</p>
+<h2>Image sourcing and licensing discipline</h2>
+<p>All photos were sourced via the Openverse API under CC0/PDM/BY licenses; attributions are visible in every site's footer and each folder carries a KAYNAK.md file. One critical rule I applied: <strong>contextual integrity.</strong> A studio site must show product shots, not crystal explosions; a digitization site must show cassette tapes, not smartphones. An image has to support the service promise.</p>
+<h2>Three-eye audit</h2>
+<p>I audited every section from three angles: technical (file integrity, 600-line limit, modular structure), aesthetic (composition and readability via screenshots) and contextual (image-text consistency). The first round surfaced six contextual flaws — all fixed, screenshots re-captured. Saying "I rendered it" isn't enough; you have to open the output and read it with your own eyes.</p>
+<h2>Result</h2>
+<p>Four demos, one lesson: ready-made parts give speed but don't carry the work; what carries it is the design world, licensing discipline and eyeball-level auditing. You can browse all four frame by frame on my <a href="en/projeler.html">projects page</a>.</p>
+`
   }
 ];

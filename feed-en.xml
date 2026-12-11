@@ -69,5 +69,12 @@
       <pubDate>Mon, 08 Dec 2026 00:00:00 +0300</pubDate>
       <description>Playtest feedback on my Godot-based KUŞOLAMAZ prototype: cursor-crystal alignment, scarf rendering and shop balance. The lesson that 'passing tests doesn't mean the game is good.'</description>
     </item>
+    <item>
+      <title>Four Niches, Four Design Worlds: Jelatin, Kare Çekim, Balonluk, Hatıra Kutusu</title>
+      <link>https://selcukcodestr.github.io/devselcukyigit/en/post.html?p=dort-nis-demo-siteleri</link>
+      <guid>dort-nis-demo-siteleri</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0300</pubDate>
+      <description>From analog photography to product shoots, from street balloons to VHS digitization: how I designed single-page demo sites for four completely different niches.</description>
+    </item>
   </channel>
 </rss>

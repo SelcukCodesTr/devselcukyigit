@@ -185,5 +185,26 @@ const POSTS = [
 <h2>Sonuç</h2>
 <p>Bir oyun projesi bittiğinde değil, <strong>oynanmaya değer hale geldiğinde</strong> biter. Bazen durmak da bir karardır. KUŞOLAMAZ arşivde duruyor; belki bir gün, ama şimdi değil.</p>
 `
+  },
+  {
+    slug: "dort-nis-demo-siteleri",
+    title: "Dört Niş, Dört Tasarım Dünyası: Jelatin, Kare Çekim, Balonluk, Hatıra Kutusu",
+    date: "2026-12",
+    category: "Web Geliştirme",
+    readingTime: 5,
+    excerpt: "Analog fotoğraftan ürün çekimine, sokak balonlarından VHS dijitalleştirmeye: birbirinden bambaşka dört niş için tek sayfalık demo sitelerini nasıl tasarladığımı anlatıyorum.",
+    content: `
+<p>Ben Selçuk. Bu yazıda son işlerimden dört tanesini anlatıyorum: <strong>Jelatin</strong> (analog fotoğraf mağazası), <strong>Kare Çekim</strong> (ürün fotoğrafçılığı stüdyosu), <strong>Balonluk</strong> (sokak balon sanatı) ve <strong>Hatıra Kutusu</strong> (VHS/fotoğraf dijitalleştirme). Dört farklı niş, dört farklı tasarım dünyası — hepsi bağımlılıksız HTML/CSS/JS ile tek sayfa.</p>
+<h2>Neden dört ayrı dünya?</h2>
+<p>Her nişin kendi ışığı, dokusu ve ritmi var. Analog fotoğraf karanlık odada kırmızı bir safelight parıltısıyla yaşar; ürün fotoğrafçılığı stüdyosu beyaz zeminde (RGB 255) ve amber vurgularla; sokak balonları krem zeminin üzerinde dört renkli neşede; VHS dijitalleştirme ise indigo zeminde magenta-cyan retro vurgularla. Aynı iskelet, dört farklı ruh — işin zor kısmı bu: şablonu değil, <em>dünyayı</em> tasarlamak.</p>
+<h2>Yöntem: hazır parça + özgün dünya</h2>
+<p>Her demoda hazır şablon bölümlerinin iskeletini (hero, fiyat tablosu, süreç akışı, galeri, iletişim) temel aldım; üzerine o nişin tasarım dilini işledim. Örnek imzalar: Jelatin'de asılı film şeridi ve makara halkası, Kare Çekim'de viewfinder köşeleri ve ışık kutusu çizimleri, Balonluk'ta prosedürel balon kümesi, Hatıra Kutusu'nda kaset SVG'si ve REC rozeti. Hepsi prosedürel CSS/SVG — tek bir hazır ikon bileğı yok.</p>
+<h2>Görsel kaynağı ve lisans disiplini</h2>
+<p>Tüm fotoğraflar Openverse API üzerinden CC0/PDM/BY lisanslı olarak temin edildi; her sitenin footer'ında atıflar görünür, klasörlerde KAYNAK.md dosyaları var. Kritik bir kural uyguladım: <strong>bağlam sadakati.</strong> Stüdyo sitesinde kristal toz patlaması değil ürün çekimi, dijitalleştirme sitesinde akıllı telefon değil kaset görünecek. Görsel, hizmet sözünü desteklemek zorunda.</p>
+<h2>Üç göz denetimi</h2>
+<p>Her bölümü üç açıdan denetledim: teknik (dosya bütünlüğü, 600 satır sınırı, modüler yapı), estetik (ekran görüntüsüyle kompozisyon ve okunabilirlik) ve bağlam (görsel-metin tutarlılığı). İlk turda altı bağlam kusuru çıktı — hepsi düzeltildi, ekran görüntüleri yenilendi. "Render aldım" demek yetmiyor; çıktıyı açıp gözünle okuman gerekiyor.</p>
+<h2>Sonuç</h2>
+<p>Dört demo, tek bir dersi doğruluyor: hazır parçalar hız verir ama işi taşımaz; taşıyan şey tasarım dünyası, lisans disiplini ve gözle denetlemedir. Dördünü de <a href="projeler.html">projeler sayfamda</a> kare kare inceleyebilirsiniz.</p>
+`
   }
 ];

@@ -196,6 +196,72 @@ const SITE = {
       ],
       link: "",
       featured: false
+    },
+    {
+      slug: "jelatin-foto",
+      period: "Aralık 2026 —",
+      title: "Jelatin — Analog Fotoğraf Demo Sitesi",
+      desc: "Analog fotoğraf mağazası ve karanlık oda laboratuvarı için tasarladığım tek sayfalık demo. Film kataloğu, elle geliştirme fiyat tablosu, atölye hikâyesi ve kare galerisi tek sayfada; kararan kırmızı-safelight tasarım dili ve prosedürel film şeridi imzasıyla.",
+      detail: "Jelatin, analog fotoğraf tutkunlarına hizmet veren bir mağaza + laboratuvar demosudur. Sayfa film kataloğunu (ISO/DX/POZ spec çipleri), C-41 ve B&W geliştirme fiyat tablosunu, üç adımlık süreç akışını ve kare galerisini içerir. Tasarım dili 'karanlık oda' konseptidir: koyu zemin üzerine kırmızı safelight parıltısı, asılı film şeridi ve makara halkası gibi prosedürel CSS imzaları. Tipografi Bricolage Grotesque + Archivo + Spline Sans Mono. Teknik tarafta bağımlılıksız HTML/CSS/JS; mobil uyumlu, prefers-reduced-motion destekli. Fiyatlar örnek aralık etiketlidir; yorum alanları YER TUTUCU rozetiyle dürüstçe boş bırakılmıştır.",
+      tags: ["HTML/CSS/JS", "Tek Sayfa", "Openverse", "Analog Fotoğraf", "Demo"],
+      image: "img/jelatin-foto/site-01.webp",
+      tabs: [
+        { label: "Hero & Katalog", images: ["img/jelatin-foto/site-01.webp", "img/jelatin-foto/site-02.webp"] },
+        { label: "Laboratuvar", images: ["img/jelatin-foto/site-03.webp", "img/jelatin-foto/site-04.webp"] },
+        { label: "Galeri & Yorumlar", images: ["img/jelatin-foto/site-05.webp", "img/jelatin-foto/site-06.webp"] },
+        { label: "İletişim", images: ["img/jelatin-foto/site-07.webp"] }
+      ],
+      link: "",
+      featured: false
+    },
+    {
+      slug: "kare-cekim",
+      period: "Aralık 2026 —",
+      title: "Kare Çekim — Ürün Fotoğrafçılığı Demo Sitesi",
+      desc: "e-ticaret satıcıları için ürün fotoğrafçılığı stüdyosu demosu. Beyaz zemin (RGB 255) spesifikasyonu, paket fiyatları, dört adımlık süreç ve viewfinder imzalı örnek kare galerisi; açık, stüdyo ışığı tasarım diliyle.",
+      detail: "Kare Çekim, Trendyol/Hepsiburada/Amazon satıcılarına ürün fotoğrafçılığı hizmeti sunan bir stüdyo demosudur. Sayfa üç paketi (Tek Ürün/Set/Katalog), beyaz zemin + pazar yeri spec taahhüdünü, ürünün stüdyodan kareye dört adımını ve viewfinder köşeli örnek kare galerisini içerir. Tasarım dili açık ve stüdyo ışığındadır: kırık beyaz zemin, amber vurgu, viewfinder ve ışık kutusu prosedürel çizimleri. Tipografi Chivo + Instrument Sans. Teknik tarafta bağımlılıksız HTML/CSS/JS; mobil uyumlu, prefers-reduced-motion destekli. Fiyatlar örnek etiketlidir; galeri kareleri CC0/BY lisanslı örnek fotoğraflardır ve KAYNAK.md'de belgelenmiştir.",
+      tags: ["HTML/CSS/JS", "B2B", "Ürün Fotoğrafçılığı", "Openverse", "Demo"],
+      image: "img/kare-cekim/site-01.webp",
+      tabs: [
+        { label: "Hero & Paketler", images: ["img/kare-cekim/site-01.webp", "img/kare-cekim/site-02.webp"] },
+        { label: "Süreç & Kareler", images: ["img/kare-cekim/site-03.webp", "img/kare-cekim/site-04.webp"] },
+        { label: "SSS & Randevu", images: ["img/kare-cekim/site-05.webp", "img/kare-cekim/site-06.webp"] }
+      ],
+      link: "",
+      featured: false
+    },
+    {
+      slug: "balonluk",
+      period: "Aralık 2026 —",
+      title: "Balonluk — Sokak Balon Sanatı Demo Sitesi",
+      desc: "Doğum günü, nişan ve açılış etkinlikleri için sokak balon sanatı ve etkinlik eğlencesi demosu. Üç paket, üç adımlı akış ve balon işlerinden kare galerisi; krem zemin üzerine dört renkli palet ve balon kümesi imzasıyla.",
+      detail: "Balonluk, sokak balon sanatı ve etkinlik eğlencesi sunan bir demo sitesi. Sayfa hizmet kartlarını, üç paketi (Küçük Kutlama/Aile Kutlaması/Büyük Etkinlik), 'fikri anlat → tarih ayır → etkinliğe gel' üç adımını ve balon işlerinden kare galerisini içerir. Tasarım dili neşeli ve sokaktır: krem zemin, mercan/deniz/ayçiçeği/üzüm dört renkli palet, prosedürel balon kümesi ve dalga geçişleri. Tipografi Baloo 2 + Nunito. Teknik tarafta bağımlılıksız HTML/CSS/JS; mobil uyumlu, prefers-reduced-motion destekli. Fiyatlar örnek etiketlidir; yorum alanı YER TUTUCU rozetiyle dürüstçe boş bırakılmıştır.",
+      tags: ["HTML/CSS/JS", "Etkinlik", "Sokak Sanatı", "Openverse", "Demo"],
+      image: "img/balonluk/site-01.webp",
+      tabs: [
+        { label: "Hero & Hizmetler", images: ["img/balonluk/site-01.webp", "img/balonluk/site-02.webp"] },
+        { label: "Nasıl Çalışır & İşler", images: ["img/balonluk/site-03.webp", "img/balonluk/site-04.webp"] },
+        { label: "Paketler & Yorumlar", images: ["img/balonluk/site-05.webp", "img/balonluk/site-06.webp"] },
+        { label: "İletişim", images: ["img/balonluk/site-07.webp"] }
+      ],
+      link: "",
+      featured: false
+    },
+    {
+      slug: "hatira-kutusu",
+      period: "Aralık 2026 —",
+      title: "Hatıra Kutusu — Analog Medya Dijitalleştirme Demo Sitesi",
+      desc: "VHS bant, fotoğraf albümü ve kaset dijitalleştirme hizmeti demosu. Üç hizmet kartı, üç adımlı akış, örnek paketler ve 'geçmiş kayıtta' temasıyla; indigo zemin üzerine magenta-cyan retro vurgular.",
+      detail: "Hatıra Kutusu, aile arşivlerini (VHS bantlar, albümler, kasetler) dijitalleştirme hizmeti sunan bir demo sitesi. Sayfa üç hizmet kartını (bant aktarımı, fotoğraf tarama, kaset MP3), 'kaset gelsin → aktarım → USB teslim' üç adımını, örnek paketleri ve 'bir bant her yıl biraz kaybolur' gerilik mesajını içerir. Tasarım dili retrospektiftir: indigo zemin, magenta + cyan VHS vurguları, prosedürel kaset SVG'si ve REC kayıttaki rozeti. Tipografi Unbounded + Archivo. Teknik tarafta bağımlılıksız HTML/CSS/JS; mobil uyumlu, prefers-reduced-motion destekli. Fiyatlar örnek aralık etiketlidir; yorum alanı YER TUTUCU rozetiyle boş bırakılmıştır.",
+      tags: ["HTML/CSS/JS", "Dijitalleştirme", "Retro", "Openverse", "Demo"],
+      image: "img/hatira-kutusu/site-01.webp",
+      tabs: [
+        { label: "Hero & Hizmetler", images: ["img/hatira-kutusu/site-01.webp", "img/hatira-kutusu/site-02.webp"] },
+        { label: "Süreç & Önemli Kareler", images: ["img/hatira-kutusu/site-03.webp", "img/hatira-kutusu/site-04.webp"] },
+        { label: "Paketler & İletişim", images: ["img/hatira-kutusu/site-05.webp", "img/hatira-kutusu/site-06.webp"] }
+      ],
+      link: "",
+      featured: false
     }
   ],
 
