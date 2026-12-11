@@ -225,7 +225,15 @@
   const ytEl = document.getElementById("yt-videos");
   // Liste artık GitHub Action ile otomatik güncelleniyor (en çok izlenenler +
   // yeniler). RSS'ten tarayıcıda çekme denemesi kaldırıldı (CORS + heuristik).
+  // Oyun/kişisel videolar (gameIds) bot tarafından videoIds'e ALINMAZ;
+  // bunlar "Oyun Geliştirme" bölümünde (#game-videos) gösterilir.
   if (ytEl) ytEl.innerHTML = manualVideos();
+  const gameEl = document.getElementById("game-videos");
+  if (gameEl) {
+    gameEl.innerHTML = manualGameVideos();
+    // Oyun içeriği yoksa bölümü gizle (boş grid görünmesin)
+    if (gameEl.innerHTML.trim()) document.getElementById("games-section").style.display = "";
+  }
   // YouTube "lite embed": önce kapak görseli gösterilir, tıklayınca
   // iframe yüklenir. Embed hatası (153 vb.) sayfayı hiç etkilemez;
   // köşedeki ↗ simgesi videoyu YouTube'da açar.
@@ -241,17 +249,27 @@
   function ytEmbed(id) {
     return `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&autoplay=1" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   }
-  if (ytEl) ytEl.addEventListener("click", e => {
-    const item = e.target.closest(".yt-item");
-    if (!item || item.dataset.loaded) return;
-    if (e.target.closest(".yt-ext")) return; // ↗ zaten YouTube'da açıyor
-    e.preventDefault();
-    item.dataset.loaded = "1";
-    item.innerHTML = ytEmbed(item.dataset.yt);
-  });
+  function ytClickHandler(el) {
+    if (!el) return;
+    el.addEventListener("click", e => {
+      const item = e.target.closest(".yt-item");
+      if (!item || item.dataset.loaded) return;
+      if (e.target.closest(".yt-ext")) return; // ↗ zaten YouTube'da açıyor
+      e.preventDefault();
+      item.dataset.loaded = "1";
+      item.innerHTML = ytEmbed(item.dataset.yt);
+    });
+  }
+  ytClickHandler(ytEl);
+  ytClickHandler(gameEl);
   function manualVideos() {
     const ids = SITE.youtube.videoIds.filter(id => !id.includes("ID_"));
     if (!ids.length) return `<p class="yt-placeholder" style="grid-column:1/-1">${ui.ytEmpty}</p>`;
+    return ids.map(ytIframe).join("");
+  }
+  function manualGameVideos() {
+    const ids = (SITE.youtube.gameIds || []).filter(id => !id.includes("ID_"));
+    if (!ids.length) return "";
     return ids.map(ytIframe).join("");
   }
 

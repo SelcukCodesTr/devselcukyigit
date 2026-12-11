@@ -21,20 +21,27 @@ const SITE = {
     youtube: "https://www.youtube.com/@selcukcodes"
   },
 
-  // List is auto-updated by GitHub Actions (.github/scripts/yt-sync.mjs).
+  // videoIds: auto-updated by GitHub Actions (.github/scripts/yt-sync.mjs).
   // Order: most viewed first, then latest. Do not edit by hand.
+  // gameIds: game/personal content — the bot EXCLUDES these from videoIds;
+  // they are shown in the "Game Development" section (en/index.html #game-videos).
+  // Duplicates are removed (best-viewed version kept).
   youtube: {
     channelId: "UC1osc34xfn25nQWS-GTEjig",
     videoIds: [
-      "O8zr8lOirY4",
-      "Qe5QiXhmKns",
       "Ly4sDgWnafU",
       "l_bVrJwP4bM",
-      "vddAHA8wPDE",
       "z6gYV_PpxQg",
       "JAHIXwv-mHg",
       "61j-qy496-k",
-      "JXyCCSDdU9A"
+      "JXyCCSDdU9A",
+      "vvyPBfWGLVA",
+      "JkfMB4hMgww",
+      "rxbzlFuF10Y"
+    ],
+    gameIds: [
+      "dfZ3aES1YOY",
+      "jV6KbM_ntVk"
     ]
   },
 

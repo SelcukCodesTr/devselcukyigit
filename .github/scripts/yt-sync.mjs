@@ -15,6 +15,8 @@
 
    GitHub Action tarafından çalıştırılır (.github/workflows/youtube-sync.yml). */
 
+import fs from "fs";
+
 const CHANNEL_ID = "UC1osc34xfn25nQWS-GTEjig";
 const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
 const MAX_VIDEOS = 9; // 3x3 grid
@@ -119,16 +121,38 @@ for (const v of videos.values()) {
   if (!prev || (v.views ?? -1) > (prev.views ?? -1)) byTitle.set(key, v);
 }
 
-/* --- 5. Sırala: views bilinenler öne (azalan), bilinmeyenler en sonda --- */
-const list = [...byTitle.values()].sort((a, b) => {
+/* --- 5. Filtrele: ana bölüm profesyonel içerik gösterir.
+   - Oyun/kişisel deneme videoları (başlıkta "oyun", "game", "matrix") ELENECEK —
+     bunlar "Oyun Geliştirme" bölümünde (config: gameIds) gösterilir.
+   - gameIds'teki videolar (dupe'lar dahil) ASLA videoIds'e giremez.
+   - Başlığı not taslağı gibi görünenler (ör. "Hero altına yeni section.") ELENECEK —
+     kanal içeriği değil, yayınlanmamış taslak. --- */
+const GAME_PATTERNS = /\b(oyun|game|matrix|valorant|fps|rpg)\b/i;
+const DRAFT_TITLE = /alt\.?na yeni section|k.?sa .?hakk.?mda/i;
+
+/* Config'den mevcut gameIds'i oku (dupe koruması için) */
+function readGameIds() {
+  try {
+    const cfg = fs.readFileSync("js/config.js", "utf8");
+    const m = cfg.match(/gameIds:\s*\[([\s\S]*?)\]/);
+    return m ? [...m[1].matchAll(/"([^"]+)"/g)].map(x => x[1]) : [];
+  } catch { return []; }
+}
+const protectedIds = new Set(readGameIds());
+
+const filtered = [...byTitle.values()].filter(v =>
+  !protectedIds.has(v.id) && !GAME_PATTERNS.test(v.title) && !DRAFT_TITLE.test(v.title)
+);
+
+/* --- 6. Sırala: views bilinenler öne (azalan), bilinmeyenler en sonda --- */
+const list = filtered.sort((a, b) => {
   const av = a.views ?? -1, bv = b.views ?? -1;
   if (av !== bv) return bv - av;
   return (b.published || "").localeCompare(a.published || "");
 });
 const ids = list.slice(0, MAX_VIDEOS).map(v => v.id);
 
-/* --- 6. Config dosyalarını güncelle --- */
-const fs = await import("fs");
+/* --- 7. Config dosyalarını güncelle --- */
 let changed = false;
 for (const file of CONFIG_FILES) {
   const cfg = fs.readFileSync(file, "utf8");

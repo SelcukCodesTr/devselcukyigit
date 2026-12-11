@@ -30,21 +30,28 @@ const SITE = {
   },
 
   /* --- YouTube --- */
-  // Liste GITHUB ACTIONS ile otomatik güncellenir (.github/scripts/yt-sync.mjs,
+  // videoIds: GITHUB ACTIONS ile otomatik güncellenir (.github/scripts/yt-sync.mjs,
   // her Pazartesi 06:00 UTC + elle tetiklenebilir). Sıra: önce en çok
   // izlenenler, sonra en yeni videolar. Bu diziyi elle düzenlemeyin.
+  // gameIds: OYUN/kişisel içerik — bot bunları videoIds'e ALMAZ; ana bölümde
+  // gösterilmez, "Oyun Geliştirme" bölümünde (index.html #game-videos) listelenir.
+  // Duplicate'lar elenir (aynı içerik birden çok yüklenmişse en iyi izleneli).
   youtube: {
     channelId: "UC1osc34xfn25nQWS-GTEjig",
     videoIds: [
-      "O8zr8lOirY4",
-      "Qe5QiXhmKns",
       "Ly4sDgWnafU",
       "l_bVrJwP4bM",
-      "vddAHA8wPDE",
       "z6gYV_PpxQg",
       "JAHIXwv-mHg",
       "61j-qy496-k",
-      "JXyCCSDdU9A"
+      "JXyCCSDdU9A",
+      "vvyPBfWGLVA",
+      "JkfMB4hMgww",
+      "rxbzlFuF10Y"
+    ],
+    gameIds: [
+      "dfZ3aES1YOY",
+      "jV6KbM_ntVk"
     ]
   },
 
