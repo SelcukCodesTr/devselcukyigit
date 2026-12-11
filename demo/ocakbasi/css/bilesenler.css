@@ -1,0 +1,119 @@
+/* ==========================================================================
+   bilesenler.css — yeniden kullanılabilir bileşenler: günlük seçki paneli,
+   görselli menü kartları, ilerleme çubuğu, yukarı çık butonu, scroll-reveal
+   ========================================================================== */
+
+/* Bugunun seckisi — hero'nun devamindaki gunluk pano */
+.secim{padding:26px 0;background:var(--ocak);position:relative}
+.secim-kart{
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;
+  align-items:center;
+  background:var(--ocak-koyu);
+  border:1.5px solid rgba(217,108,44,.4);
+  border-radius:18px;padding:26px 28px;
+  position:relative;overflow:hidden;
+  box-shadow:0 14px 34px rgba(0,0,0,.35);
+}
+.secim-kart::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(600px 260px at 88% 8%,rgba(217,108,44,.14),transparent 65%);
+}
+.secim-kart-sol{position:relative;z-index:2}
+.secim-kart-baslik{
+  font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--krem);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.secim-kart-acik{margin-top:10px;color:var(--krem-dusuk);max-width:56ch;font-size:.95rem}
+.secim-kart-alt{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.secim-kart-sag{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  background:rgba(217,108,44,.07);
+  border:1px dashed rgba(217,108,44,.4);
+  border-radius:14px;padding:18px 16px;
+}
+.secim-kart-sag .tabak{
+  width:112px;height:112px;flex:0 0 112px;border-radius:50%;
+  border:2px solid var(--alev);
+  display:grid;place-items:center;position:relative;
+  background:
+    radial-gradient(circle at 50% 118%, rgba(217,108,44,.32), transparent 62%),
+    var(--ocak);
+}
+.secim-kart-sag .tabak::before{
+  content:"";position:absolute;inset:10px;border-radius:50%;
+  border:1.5px dashed rgba(217,108,44,.5);
+}
+.secim-kart-sag .tabak svg{color:var(--alev)}
+.secim-kart-sag .puan-kutu{text-align:center}
+.secim-kart-sag .puan-buyuk{
+  font-family:var(--display);font-weight:700;font-size:1.9rem;color:#E8A33D;line-height:1;
+}
+.secim-kart-sag .puan-oy{display:inline-flex;gap:3px;margin-top:6px;color:#E8A33D}
+.secim-kart-sag .puan-etiket{font-size:.74rem;color:var(--krem-dusuk);margin-top:6px;letter-spacing:.03em}
+.secim-rozet{
+  font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--alev);color:var(--ocak-koyu);padding:4px 12px;border-radius:999px;
+  white-space:nowrap;
+}
+@media (max-width:700px){
+  .secim-kart{grid-template-columns:1fr;gap:20px}
+  .secim-kart-sag{padding:14px}
+}
+
+/* Menu kartlari (gorselli tahta) */
+.menu-kart{
+  display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;
+  padding:18px 4px;border-bottom:1px dashed rgba(245,239,227,.18);
+  align-items:center;
+}
+.menu-kart:last-of-type{border-bottom:none}
+.menu-kart-gorsel{
+  width:170px;height:124px;border-radius:14px;overflow:hidden;
+  border:1.5px solid rgba(217,108,44,.35);
+  background:var(--ocak-koyu);
+}
+.menu-kart-gorsel img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s cubic-bezier(.22,.9,.3,1);
+}
+.menu-kart:hover .menu-kart-gorsel img{transform:scale(1.08)}
+.menu-kart-satir{display:flex;align-items:baseline;gap:14px}
+.menu-kart-satir .ad{font-family:var(--display);font-weight:600;font-size:1.1rem;white-space:nowrap}
+.menu-kart-satir .ray{flex:1;border-bottom:2px dotted rgba(245,239,227,.3);transform:translateY(-4px);transition:border-color .25s ease}
+.menu-kart:hover .menu-kart-satir .ray{border-bottom-color:rgba(232,163,61,.6)}
+.menu-kart-satir .fiyat{font-weight:600;color:#E8A33D;white-space:nowrap;font-size:.95rem;transition:transform .25s ease}
+.menu-kart:hover .menu-kart-satir .fiyat{transform:translateY(-2px) scale(1.05)}
+.menu-kart-metin .aciklama{margin-top:6px;font-size:.88rem;color:var(--krem-dusuk);max-width:56ch}
+.menu-kart-alt{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.etiket-et{
+  background:rgba(107,142,78,.18);color:#8FB06E;
+  font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;
+}
+.menu-kart-sure{font-size:.76rem;color:var(--krem-dusuk);letter-spacing:.02em}
+@media (max-width:600px){
+  .menu-kart{grid-template-columns:1fr;gap:12px}
+  .menu-kart-gorsel{width:100%;height:180px}
+  .menu-kart-satir{flex-wrap:wrap}
+  .menu-kart-satir .ad{white-space:normal}
+}
+
+/* Kaydirma cubugu + yukari cik butonu */
+.ilerleme{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:rgba(245,239,227,.08);pointer-events:none}
+.ilerleme span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--alev),#E8A33D)}
+
+.yukari-cik{
+  position:fixed;bottom:28px;right:28px;z-index:55;
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--alev);color:var(--ocak-koyu);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  opacity:0;visibility:hidden;transform:translateY(16px) scale(.85);
+  transition:opacity .35s ease,transform .35s cubic-bezier(.22,.9,.3,1),visibility .35s;
+}
+.yukari-cik.goster{opacity:1;visibility:visible;transform:none}
+.yukari-cik:hover{background:#A64A15;color:var(--krem);transform:translateY(-3px)}
+
+/* Gorunure cikma (IntersectionObserver .goster ekliyor) */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.9,.3,1)}
+.reveal.goster{opacity:1;transform:none}

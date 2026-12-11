@@ -1,0 +1,112 @@
+/* ==========================================================================
+   hero.css — hero bölümü: üst şerit, başlık, CTA'lar, balon kümesi sahnesi,
+   dalga ayraçlar. Hero girişi transform-only (opacity asla 0'a düşmez).
+   ========================================================================== */
+
+/* ---------------- HERO (krem zemin, yumuşak renk halesi) ---------------- */
+.hero{
+  background:var(--krem);
+  position:relative;
+  overflow:hidden;
+  padding-bottom:0;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(760px 380px at 85% 12%,rgba(255,107,92,.12),transparent 62%),
+    radial-gradient(620px 340px at 8% 85%,rgba(33,185,170,.10),transparent 60%);
+}
+.ust-satir{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 0 0;
+  position:relative;z-index:2;
+}
+.balon-amblem{
+  width:44px;height:44px;flex:0 0 44px;
+  border-radius:50%;
+  background:var(--mercana);
+  display:grid;place-items:center;
+  color:var(--krem);
+}
+.kimlik{display:flex;flex-direction:column;line-height:1.25}
+.kimlik .ad{font-family:var(--display);font-weight:700;font-size:1.12rem}
+.kimlik .unvan{font-size:.82rem;color:var(--ikincil);letter-spacing:.02em}
+.taslak-ruzgar{
+  margin-left:auto;display:flex;align-items:center;gap:8px;
+  font-size:.82rem;font-weight:600;color:var(--ikincil);
+  background:var(--bant);
+  border:1.5px dashed rgba(122,106,88,.45);
+  padding:7px 14px;border-radius:999px;
+}
+.taslak-ruzgar .nokta{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--deniz);
+}
+
+.hero-izgara{
+  display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:40px;align-items:center;
+  padding:34px 0 30px;
+  position:relative;z-index:2;
+}
+.hero-sol h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.3rem,4.6vw,3.9rem);
+  line-height:1.05;
+  letter-spacing:-.01em;
+  text-wrap:balance;
+}
+.hero-sol h1>span{display:inline-block}
+.hero h1 .vurgu{
+  position:relative;display:inline-block;
+  color:var(--mercana);
+}
+.hero h1 .vurgu::after{
+  content:"";position:absolute;left:0;right:0;bottom:.02em;height:.14em;
+  background:var(--aycicegi);border-radius:999px;opacity:.9;
+}
+.subline{
+  margin-top:18px;max-width:52ch;
+  font-size:clamp(1rem,1.4vw,1.12rem);
+  color:var(--ikincil);
+}
+.cta-cifti{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap}
+
+/* Balon kümesi sahnesi */
+.balon-sahne{position:relative;display:grid;place-items:center;min-height:340px}
+.balon-kumesi{
+  width:min(100%,400px);height:auto;
+  transform:translate(var(--egim-x,0px),var(--egim-y,0px));
+  transition:transform .35s ease-out;
+}
+.balon-kumesi .balon>ellipse{filter:drop-shadow(0 8px 10px rgba(51,38,26,.14))}
+.balon-kumesi .dugum{fill:inherit;opacity:.85}
+.balon-kumesi .ip{
+  fill:none;stroke:rgba(122,106,88,.55);stroke-width:1.6;stroke-linecap:round;
+}
+.balon.b1>ellipse,.balon.b1 .dugum{fill:var(--mercana)}
+.balon.b2>ellipse,.balon.b2 .dugum{fill:var(--deniz)}
+.balon.b3>ellipse,.balon.b3 .dugum{fill:var(--aycicegi)}
+.balon.b4>ellipse,.balon.b4 .dugum{fill:var(--uzum)}
+.balon.b5>ellipse,.balon.b5 .dugum{fill:var(--mercana)}
+.balon.b6>ellipse,.balon.b6 .dugum{fill:var(--deniz)}
+
+.sahne-yazi{
+  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  background:#fff;color:var(--kakao);
+  font-size:.84rem;font-weight:600;line-height:1.35;
+  border-radius:16px;padding:10px 16px;
+  border:1.5px solid var(--bant);
+  box-shadow:0 10px 28px rgba(51,38,26,.14);
+  text-align:center;white-space:nowrap;
+}
+.sahne-yazi span{display:block;font-weight:400;color:var(--ikincil);font-size:.78rem}
+
+/* ---------------- Dalga ayraçlar (imza öğe) ---------------- */
+.dalga{display:block;width:100%;height:56px}
+.dalga-mercana{margin-top:-1px}
+.dalga-mercana path{fill:var(--bant)}
+.dalga-ust{position:absolute;top:0;left:0;right:0;z-index:1;margin:0}
+.bant-dalga path{fill:var(--krem)}

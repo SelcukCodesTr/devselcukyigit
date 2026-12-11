@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocakbaşı — Mevsimlik Yemek, Günlük Menü, Sıcak Ocak</title>
+<meta name="description" content="Mevsimlik yerel malzemeyle pişen ev yemeği; kahvaltı, akşam yemeği ve pastane. Masanı ayır, sipariş ver.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Stil katmanlari — siralama onemli: temel -> hero -> bolumler -> bilesenler -> hareket -> duyarli -->
+<link rel="stylesheet" href="css/temel.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/bolumler.css">
+<link rel="stylesheet" href="css/bilesenler.css">
+<link rel="stylesheet" href="css/hareket.css">
+<link rel="stylesheet" href="css/duyarli.css">
+</head>
+<body>
+
+<div class="ilerleme" aria-hidden="true"><span></span></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="saripsayfa">
+    <div class="ust-satir">
+      <div class="ocak-amblem" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3c1 2.5 4 3.5 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.5-3.5C10.5 5.5 11.5 4.5 12 3z"/>
+          <path d="M5 21h14"/>
+        </svg>
+      </div>
+      <div class="kimlik">
+        <span class="ad">Ocakbaşı</span>
+        <span class="unvan">mevsimlik yemek &amp; günlük menü</span>
+      </div>
+      <div class="taslak-ruzgar">
+        <span class="nokta" aria-hidden="true"></span>
+        DEMO · fiyatlar ve görseller örnek
+      </div>
+    </div>
+
+    <div class="hero-izgara">
+      <div class="hero-sol">
+        <h1>
+          <span>Sıcak ocaktan</span>
+          <span class="vurgu">ev yemeği,</span>
+          <span>her gün taze.</span>
+        </h1>
+        <p class="subline">Mevsimlik yerel malzemeyle pişen tabaklar; kahvaltıdan akşam yemeğine, pastaneden pakete. Masanı ayır ya da sipariş ver, ocak hep yanıyor.</p>
+        <div class="cta-cifti">
+          <a class="btn btn-dolu" href="#iletisim">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+            Masa ayır
+          </a>
+          <a class="btn btn-hat" href="#menu">Menüye bak</a>
+        </div>
+      </div>
+
+      <div class="ocak-sahne" aria-hidden="true">
+        <div class="buhar"><span></span><span></span><span></span></div>
+        <div class="ocak-halka">
+          <div class="ic">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c1 2.5 4 3.5 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.5-3.5C10.5 5.5 11.5 4.5 12 3z"/>
+              <path d="M4 21h16"/>
+              <path d="M6 17c0-3 2.5-4 2.5-6.5"/>
+              <path d="M18 17c0-3-2.5-4-2.5-6.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="ocak-yazi">
+          Günlük değişen menü
+          <span>mevsimlik · yerel · taze</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUGÜNÜN SEÇKİSİ (günlük pano — hero sonrası) ============ -->
+<section class="secim" aria-label="Bugünün seçkisi">
+  <div class="saripsayfa">
+    <div class="secim-kart reveal">
+      <div class="secim-kart-sol">
+        <div class="secim-kart-baslik">
+          <span class="secim-rozet">Bugünün seçkisi</span>
+          <span>Sebzeli güveç</span>
+        </div>
+        <p class="secim-kart-acik">Toprak kapta, mevsim sebzeleriyle; fırında uzun pişer, masaya sıcak gelir. Bugün ocaktan yeni çıktı — sınırlı porsiyon.</p>
+        <div class="secim-kart-alt">
+          <span class="etiket-et">Vegan</span>
+          <span class="etiket-et">220 – 300 ₺</span>
+          <span class="menu-kart-sure">~35 dk · sınırlı</span>
+        </div>
+      </div>
+      <div class="secim-kart-sag" aria-hidden="true">
+        <div class="tabak">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c1 2.5 4 3.5 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.5-3.5C10.5 5.5 11.5 4.5 12 3z"/>
+            <path d="M4 21h16"/>
+          </svg>
+        </div>
+        <div class="puan-kutu">
+          <div class="puan-buyuk">4/5</div>
+          <span class="puan-oy">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          </span>
+          <div class="puan-etiket">misafir notu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENÜ ============ -->
+<section class="menu" id="menu">
+  <div class="saripsayfa">
+    <h2 class="bolum-baslik reveal">Menü tahtası</h2>
+    <p class="bolum-alt reveal">Her gün taze, mevsimine göre değişen tabaklar. Aşağıdakiler örnek seçki; asıl liste mutfağın günlük tahtasında.</p>
+
+    <div class="menu-grup">
+      <div class="menu-grup-baslik">Kahvaltı <span style="font-size:.8rem;font-family:var(--govde);color:var(--krem-dusuk);font-weight:400">(08.30 – 11.30)</span></div>
+
+      <article class="menu-kart">
+        <div class="menu-kart-gorsel">
+          <img src="gorseller/menemen.jpg" alt="Sahanada servis edilen menemen; üstünde taze maydanoz" loading="lazy">
+        </div>
+        <div class="menu-kart-metin">
+          <div class="menu-kart-satir">
+            <span class="ad">Menemen &amp; köy ekmeği</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">150 – 220 ₺</span>
+          </div>
+          <p class="aciklama">Domates, biber, yumurta; yanında taş fırın ekmeği. Sahanada, kaynar gelir.</p>
+          <div class="menu-kart-alt">
+            <span class="etiket-et">Vejetaryen</span>
+            <span class="menu-kart-sure">~15 dk</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-kart">
+        <div class="menu-kart-gorsel">
+          <img src="gorseller/kahvalti.jpg" alt="Serpme kahvaltı sofrası: peynir çeşitleri, zeytin, reçel, domates-salatalık" loading="lazy">
+        </div>
+        <div class="menu-kart-metin">
+          <div class="menu-kart-satir">
+            <span class="ad">Serpme kahvaltı</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">320 – 450 ₺</span>
+          </div>
+          <p class="aciklama">Peynir çeşitleri, zeytin, reçel, bal-kaymak, tereyağı; masada kurulur, paylaşmalık.</p>
+          <div class="menu-kart-alt">
+            <span class="etiket-et">Vejetaryen</span>
+            <span class="etiket-et">2 kişilik</span>
+            <span class="menu-kart-sure">~25 dk</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="menu-grup">
+      <div class="menu-grup-baslik">Ana tabaklar</div>
+
+      <article class="menu-kart">
+        <div class="menu-kart-gorsel">
+          <img src="gorseller/kuzu.jpg" alt="Kasede sebzeli, tereyağlı soslu kuzu incik yahnisi" loading="lazy">
+        </div>
+        <div class="menu-kart-metin">
+          <div class="menu-kart-satir">
+            <span class="ad">Fırında kuzu incik</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">480 – 620 ₺</span>
+          </div>
+          <p class="aciklama">Sebzeli, tereyağlı sosla; günlük yanına mevsim salatası. Et kemikten ayrılır.</p>
+          <div class="menu-kart-alt">
+            <span class="etiket-et">Şefin seçimi</span>
+            <span class="menu-kart-sure">~40 dk</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-kart">
+        <div class="menu-kart-gorsel">
+          <img src="gorseller/corba.jpg" alt="Kasede mercimek çorbası; üstünde yoğurt ve pul biber" loading="lazy">
+        </div>
+        <div class="menu-kart-metin">
+          <div class="menu-kart-satir">
+            <span class="ad">Mevsim mercimek çorbası</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">90 – 130 ₺</span>
+          </div>
+          <p class="aciklama">Tereyağı ve pul biberle; yanında limon. Kase servis, ekmeğinle aç.</p>
+          <div class="menu-kart-alt">
+            <span class="etiket-et">Vegan</span>
+            <span class="menu-kart-sure">~10 dk</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-kart">
+        <div class="menu-kart-gorsel">
+          <img src="gorseller/saray.jpg" alt="Döküm sahanda servis edilen sıcak tabak" loading="lazy">
+        </div>
+        <div class="menu-kart-metin">
+          <div class="menu-kart-satir">
+            <span class="ad">Sebzeli güveç</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">220 – 300 ₺</span>
+          </div>
+          <p class="aciklama">Toprak kapta, mevsim sebzeleriyle; fırında uzun pişer, masaya sıcak gelir.</p>
+          <div class="menu-kart-alt">
+            <span class="etiket-et">Vegan</span>
+            <span class="menu-kart-sure">~35 dk</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="menu-grup">
+      <div class="menu-grup-baslik">Pastane</div>
+
+      <article class="menu-kart">
+        <div class="menu-kart-gorsel">
+          <img src="gorseller/cay-baklava.jpg" alt="İnce belli bardakta çay ve tabakta fıstıklı baklava dilimleri" loading="lazy">
+        </div>
+        <div class="menu-kart-metin">
+          <div class="menu-kart-satir">
+            <span class="ad">İrmik helvası &amp; çay</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">110 – 160 ₺</span>
+          </div>
+          <p class="aciklama">Ev yapımı, kaymaklı; yanında demlik çay. Tatlı sonrası sohbet uzun olur.</p>
+          <div class="menu-kart-alt">
+            <span class="etiket-et">Vejetaryen</span>
+            <span class="menu-kart-sure">~10 dk</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-kart">
+        <div class="menu-kart-gorsel">
+          <img src="gorseller/cay-baklava.jpg" alt="El yapımı börek ve kurabiyeler; günlük değişen pastane seçkisi" loading="lazy">
+        </div>
+        <div class="menu-kart-metin">
+          <div class="menu-kart-satir">
+            <span class="ad">Mevsim turtu &amp; kurabiye tabağı</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">140 – 200 ₺</span>
+          </div>
+          <p class="aciklama">Günlük değişen el yapımı seçki; paket de alınır, sofraya da gelir.</p>
+          <div class="menu-kart-alt">
+            <span class="etiket-et">Paket</span>
+            <span class="menu-kart-sure">hazır</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="menu-not">
+      <span class="etiket">Ortalama fiyat</span>
+      <span>Fiyatlar örnek ortalamalardır; asıl fiyat mutfağın günlük tahtasında. Vegan ve glütensiz seçenekler işaretli; soran olursa mutfak hazırlıyor.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HAKKIMIZDA ============ -->
+<section class="bolum hakkinda" id="hakkinda">
+  <div class="saripsayfa">
+    <h2 class="bolum-baslik reveal">Ocağın hikâyesi</h2>
+    <div class="hakkinda-izgara">
+      <div class="hakkinda-metin">
+        <p>Bu ocak, <strong>mevsim takvimine</strong> göre pişirir. Kışın çorba, yazın sebze; malzeme pazarın tezgâhından gelirse tabak da ondan. Süs yok, gösteriş yok; <strong>ocakta pişen ev yemeği</strong> var.</p>
+        <p>Mutfak açık, mutfak görünür: ne yediğini merak edersen mutfak kapısından bakabilirsin. <strong>Günlük menü tahtası</strong> her sabah değişir; sabah kahvaltısı, öğle yemeği ve akşam yemeği aynı ocaktan çıkar.</p>
+        <div class="degerler">
+          <div class="deger">
+            <div class="ikon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21c-4 0-7-2.5-7-7 0-4 3-7 7-11 4 4 7 7 7 11 0 4.5-3 7-7 7z"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Mevsimlik &amp; yerel</h3>
+              <p>Malzeme tezgâhı belirler; menü mevsime göre değişir.</p>
+            </div>
+          </div>
+          <div class="deger">
+            <div class="ikon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c1 2.5 4 3.5 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.5-3.5C10.5 5.5 11.5 4.5 12 3z"/>
+                <path d="M4 21h16"/>
+                <path d="M6 17c0-3 2.5-4 2.5-6.5"/>
+                <path d="M18 17c0-3-2.5-4-2.5-6.5"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Günlük taze</h3>
+              <p>Her sabah pişer; dünden kalan tabak servis edilmez.</p>
+            </div>
+          </div>
+          <div class="deger">
+            <div class="ikon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 3"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Açık mutfak</h3>
+              <p>Mutfak görünür; merak edersen kapıdan bakabilirsin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ocak-buyuk" aria-hidden="true">
+        <div class="halka">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c1 2.5 4 3.5 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.5-3.5C10.5 5.5 11.5 4.5 12 3z"/>
+            <path d="M4 21h16"/>
+          </svg>
+        </div>
+        <div class="yazi">her sabah yeniden yanar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERİ ============ -->
+<section class="galeri" id="galeri">
+  <div class="saripsayfa">
+    <h2 class="bolum-baslik reveal">Ocakten kareler</h2>
+    <p class="bolum-alt reveal">Ocağın, mutfağın ve masanın günlük kareleri — her sabah yeniden kurulur.</p>
+    <div class="galeri-izgara">
+      <div class="galeri-kutu dolu reveal">
+        <img class="galeri-foto" src="gorseller/tabak.jpg" alt="Döküm sahanada kıvrılan taze kırmızı biber şeritleri; mutfağın sıcak karesi" loading="lazy">
+        <span class="rozet">DEMO</span>
+        <div class="galeri-yazi"><p>Sahanada günün başlangıcı</p></div>
+      </div>
+      <div class="galeri-kutu dolu reveal">
+        <img class="galeri-foto" src="gorseller/mutfak.jpg" alt="Açık mutfakta büyük tencerede sebze yahnisi karıştıran aşçı" loading="lazy">
+        <span class="rozet">DEMO</span>
+        <div class="galeri-yazi"><p>Mutfak açık, ocak görünür</p></div>
+      </div>
+      <div class="galeri-kutu dolu reveal">
+        <img class="galeri-foto" src="gorseller/salon.jpg" alt="Mum ışığında kurulmuş restoran salonu; sıcak turuncu duvarlar ve şamdan" loading="lazy">
+        <span class="rozet">DEMO</span>
+        <div class="galeri-yazi"><p>Mum ışığı, sıcak masa</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ YORUMLAR (uydurma yok) ============ -->
+<section class="yorumlar">
+  <div class="saripsayfa">
+    <h2 class="bolum-baslik reveal">Misafirler ne diyor?</h2>
+    <div class="yorum-kutu reveal">
+      <span class="etiket">YER TUTUCU</span>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <p>Gerçek misafir yorumları burada yer alacak, uydurma yorum yok. İlk değerlendirmeler geldikçe bu alan dolacak.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ İLETİŞİM ============ -->
+<section class="iletisim" id="iletisim">
+  <div class="saripsayfa">
+    <div class="iletisim-izgara">
+      <div class="reveal">
+        <div class="kimlik">
+          <span class="ad">Ocakbaşı <span class="ad-taslak">(demo adı — devselcukyigit)</span></span>
+          <span class="unvan">mevsimlik yemek &amp; günlük menü</span>
+        </div>
+        <h2>Masanı ayır,<br>ocak sana kalsın.</h2>
+        <p class="iletisim-alt">Masanı ayırmak, sipariş vermek ya da yol tarifi için; aşağıdaki iletişim bilgileri demo sahibine aittir.</p>
+      </div>
+      <div class="iletisim-kart reveal">
+        <h3>Nasıl ulaşılır?</h3>
+        <ul>
+          <li><span class="no">1</span><span><strong>Selçuk Yiğit</strong><br><a href="tel:+905464738628">0546 473 86 28</a> · <a href="mailto:selcuk.dev.tr@gmail.com">selcuk.dev.tr@gmail.com</a></span></li>
+          <li><span class="no">2</span><span><a href="https://selcukcodestr.github.io/devselcukyigit/" target="_blank" rel="noopener">selcukcodestr.github.io/devselcukyigit</a> — portfolyo</span></li>
+          <li><span class="no">3</span><span>Marka adı ve logo: <strong>devselcukyigit</strong> (taslak — logo geliştiriliyor)</span></li>
+        </ul>
+        <div class="yer-tutucu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v4M12 16h.01"/>
+          </svg>
+          Adres ve çalışma saatleri henüz girilmedi; gerçek işletme bilgisi gelince bu alan ve DEMO rozetleri kaldırılır.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="alt-bilgi">
+  <div class="saripsayfa alt-bilgi-ic">
+    <span>© 2026 devselcukyigit · mevsimlik yemek &amp; günlük menü</span>
+    <span>Demo sayfa</span>
+  </div>
+</footer>
+
+<a class="yukari-cik" id="yukari" href="#" aria-label="Sayfanın başına dön" title="Başa dön">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</a>
+
+<!-- Komut dosyalari — klasik script (file:// uyumlu); siralama islevsel onem tasimaz -->
+<script src="js/kaydirma.js"></script>
+<script src="js/gorunurluk.js"></script>
+
+</body>
+</html>

@@ -69,6 +69,8 @@ const SITE = {
         { label: "Experiences", images: ["../img/diggo/3d.webp", "../img/diggo/contact.webp"] }
       ],
       link: "",
+      // Diggo is a private client project: live URL not published.
+      note: "🔒 Private project — live URL not published at the client's request. Contact me for technical details.",
       featured: true
     },
     {
@@ -170,7 +172,7 @@ const SITE = {
         { label: "About & Gallery", images: ["../img/restaurant/site-hakkinda.webp", "../img/restaurant/site-galeri.webp"] },
         { label: "Reviews & Contact", images: ["../img/restaurant/site-yorumlar.webp", "../img/restaurant/site-iletisim.webp"] }
       ],
-      link: "",
+      link: "../demo/ocakbasi/index.html",
       featured: false
     },
     {
@@ -187,7 +189,7 @@ const SITE = {
         { label: "Gallery & Reviews", images: ["../img/jelatin-foto/site-05.webp", "../img/jelatin-foto/site-06.webp"] },
         { label: "Contact", images: ["../img/jelatin-foto/site-07.webp"] }
       ],
-      link: "",
+      link: "../demo/jelatin-foto/index.html",
       featured: false
     },
     {
@@ -203,7 +205,7 @@ const SITE = {
         { label: "Process & Frames", images: ["../img/kare-cekim/site-03.webp", "../img/kare-cekim/site-04.webp"] },
         { label: "FAQ & Booking", images: ["../img/kare-cekim/site-05.webp", "../img/kare-cekim/site-06.webp"] }
       ],
-      link: "",
+      link: "../demo/kare-cekim/index.html",
       featured: false
     },
     {
@@ -220,7 +222,7 @@ const SITE = {
         { label: "Packages & Reviews", images: ["../img/balonluk/site-05.webp", "../img/balonluk/site-06.webp"] },
         { label: "Contact", images: ["../img/balonluk/site-07.webp"] }
       ],
-      link: "",
+      link: "../demo/balonluk/index.html",
       featured: false
     },
     {
@@ -236,7 +238,7 @@ const SITE = {
         { label: "Process & Key Frames", images: ["../img/hatira-kutusu/site-03.webp", "../img/hatira-kutusu/site-04.webp"] },
         { label: "Packages & Contact", images: ["../img/hatira-kutusu/site-05.webp", "../img/hatira-kutusu/site-06.webp"] }
       ],
-      link: "",
+      link: "../demo/hatira-kutusu/index.html",
       featured: false
     }
   ],

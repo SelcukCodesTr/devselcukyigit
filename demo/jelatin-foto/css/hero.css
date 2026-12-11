@@ -1,0 +1,177 @@
+/* ==========================================================================
+   hero.css — hero bölümü: üst şerit, başlık, CTA'lar, karanlık oda sahnesi
+   (safelight parıltısı + asılı film şeridi + makara halkası)
+   ========================================================================== */
+
+/* ---------------- HERO (karanlık oda zemini) ---------------- */
+.hero{
+  background:var(--zemin);
+  position:relative;
+  overflow:hidden;
+  padding-bottom:52px;
+}
+/* kırmızı safelight radial parıltısı — imza öğe */
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(920px 460px at 80% 12%,rgba(226,62,62,.20),transparent 62%);
+}
+.ust-satir{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 0 0;
+  position:relative;z-index:2;
+}
+.jel-amblem{
+  width:46px;height:46px;flex:0 0 46px;
+  border-radius:50%;
+  background:var(--kirmizi);
+  display:grid;place-items:center;
+  color:#1A0B0B;
+  box-shadow:0 0 22px rgba(226,62,62,.45);
+}
+.kimlik{display:flex;flex-direction:column;line-height:1.25}
+.kimlik .ad{font-family:var(--display);font-weight:700;font-size:1.16rem;letter-spacing:-.01em}
+.kimlik .unvan{font-size:.82rem;color:var(--metin-2);letter-spacing:.02em}
+.taslak-ruzgar{
+  margin-left:auto;display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:.76rem;color:var(--metin-2);
+  letter-spacing:.04em;
+  border:1px dashed rgba(237,232,224,.32);
+  padding:7px 14px;border-radius:999px;
+}
+.taslak-ruzgar .nokta{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--amber);
+}
+
+.hero-izgara{
+  display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:40px;align-items:center;
+  padding:34px 0 0;
+  position:relative;z-index:2;
+}
+.hero-sol{text-align:left}
+.spec-cip{
+  display:flex;gap:8px;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.hero h1{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(2.3rem,4.6vw,3.9rem);
+  line-height:1.04;
+  letter-spacing:-.02em;
+  text-wrap:balance;
+}
+.hero h1 .vurgu{
+  position:relative;display:inline-block;
+  color:var(--kirmizi-metin);
+}
+.hero h1 .vurgu::after{
+  content:"";position:absolute;left:0;right:0;bottom:.02em;height:.14em;
+  background:var(--kirmizi);border-radius:2px;opacity:.9;
+}
+.subline{
+  margin-top:18px;max-width:52ch;
+  font-size:clamp(1rem,1.4vw,1.12rem);
+  color:var(--metin-2);
+}
+.cta-cifti{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--govde);font-weight:600;font-size:.98rem;
+  text-decoration:none;cursor:pointer;
+  padding:15px 26px;border-radius:12px;
+  transition:transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+}
+.btn-dolu{background:#C22F2F;color:#FFF}
+.btn-dolu:hover{background:#A82727;color:#fff;transform:translateY(-2px)}
+.btn-hat{color:var(--metin);border:1.5px solid rgba(237,232,224,.35)}
+.btn-hat:hover{border-color:var(--kirmizi-metin);color:var(--kirmizi-metin);transform:translateY(-2px)}
+
+/* ---------------- karanlık oda sahnesi ---------------- */
+.oda-sahne{
+  position:relative;
+  min-height:380px;
+  display:grid;place-items:center;
+}
+.safelight{
+  position:absolute;top:-40px;right:-30px;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,62,62,.5),rgba(226,62,62,.12) 55%,transparent 72%);
+  filter:blur(2px);
+  pointer-events:none;
+}
+
+/* Asılı film şeridi — prosedürel CSS (perfolage + kareler), sahte fotoğraf değil */
+.asili-serit{
+  position:relative;z-index:2;
+  width:168px;
+  padding:16px 22px;
+  background:
+    /* sol perfolage delikleri */
+    repeating-linear-gradient(180deg,
+      transparent 0 8px,
+      rgba(14,12,15,.9) 8px 16px,
+      transparent 16px 24px) 4px 0/12px 24px repeat-y,
+    /* sağ perfolage delikleri */
+    repeating-linear-gradient(180deg,
+      transparent 0 8px,
+      rgba(14,12,15,.9) 8px 16px,
+      transparent 16px 24px) calc(100% - 16px) 0/12px 24px repeat-y,
+    #241C29;
+  border:1px solid var(--sinir);
+  border-radius:6px;
+  box-shadow:0 18px 40px rgba(0,0,0,.5);
+  transform-origin:top center;
+}
+.asili-serit::before{
+  /* asma teli */
+  content:"";position:absolute;top:-26px;left:50%;
+  width:1.5px;height:26px;transform:translateX(-50%);
+  background:linear-gradient(to bottom,transparent,rgba(237,232,224,.5));
+}
+.asili-serit .kare{
+  height:74px;margin:7px 0;
+  border:1px solid rgba(237,232,224,.18);
+  border-radius:3px;
+  background:
+    radial-gradient(120% 90% at 30% 20%,rgba(226,62,62,.16),transparent 60%),
+    linear-gradient(160deg,#171219,#100D12);
+  display:grid;place-items:center;
+  position:relative;overflow:hidden;
+}
+.asili-serit .kare::after{
+  /* kare içi hafif tane dokusu */
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(237,232,224,.09) 1px,transparent 1px);
+  background-size:5px 5px;
+}
+.asili-serit .kare span{
+  font-family:var(--mono);font-size:.78rem;font-weight:500;
+  color:var(--amber);letter-spacing:.12em;
+  position:relative;z-index:1;
+}
+
+/* Makara halkası — 35 mm makara SVG'si, safelight ışığında */
+.makara{
+  position:absolute;bottom:6px;left:2%;z-index:1;
+  color:var(--kirmizi);
+  opacity:.85;
+  filter:drop-shadow(0 0 14px rgba(226,62,62,.35));
+}
+
+.oda-yazi{
+  position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+  background:var(--kart);color:var(--metin);
+  border:1px solid var(--sinir);
+  font-size:.84rem;font-weight:600;line-height:1.35;
+  border-radius:12px;padding:10px 16px;
+  box-shadow:0 10px 28px rgba(0,0,0,.45);
+  text-align:center;
+  width:max-content;max-width:min(88vw,340px);
+}
+.oda-yazi span{
+  display:block;font-family:var(--mono);font-weight:400;
+  color:var(--metin-2);font-size:.72rem;letter-spacing:.04em;
+}

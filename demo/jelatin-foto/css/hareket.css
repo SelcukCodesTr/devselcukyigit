@@ -1,0 +1,77 @@
+/* ==========================================================================
+   hareket.css — tüm @keyframes + animasyon bağlamaları.
+   KURAL (2026-12-09 ders): hero'ye giden giriş animasyonlarında opacity
+   asla 0'a düşürülmez; yalnızca transform kullanılır (yukari-kay /
+   kelime-acilir / halka-otur). Opacity-0 pencereleri first-viewport
+   kapısını ve capture'ı bozar. Opacity animasyonu yalnızca sayfa-sonu
+   bölümlerinde (.reveal) güvenlidir.
+   Erişilebilirlik karşılığı (prefers-reduced-motion) duyarli.css'tedir.
+   ========================================================================== */
+
+/* Hero yuklenis: kademeli yukselis (yalnizca transform; opacity hic 0'a
+   dusmez — gorunurluk dogrulaması ve capture her anda tam gecer) */
+@keyframes yukari-kay{from{transform:translateY(24px)}to{transform:none}}
+.ust-satir{animation:yukari-kay .7s .05s ease both}
+.hero-izgara>div:first-child{animation:yukari-kay .7s .2s ease both}
+.oda-sahne{animation:yukari-kay .8s .35s ease both}
+
+/* Hero basligi: kademeli kelime acilimi (yalnizca transform — opacity sabit) */
+@keyframes kelime-acilir{from{transform:translateY(18px)}to{transform:none}}
+.hero-sol h1>span{display:inline-block;animation:kelime-acilir .8s cubic-bezier(.22,.9,.3,1) both}
+.hero-sol h1>span:nth-child(1){animation-delay:.15s}
+.hero-sol h1>span:nth-child(2){animation-delay:.3s}
+.hero-sol h1>span:nth-child(3){animation-delay:.45s}
+@keyframes kayarak-gel{from{transform:translateY(26px)}to{transform:none}}
+.spec-cip{animation:kayarak-gel .8s .1s cubic-bezier(.22,.9,.3,1) both}
+.subline{animation:kayarak-gel .8s .6s cubic-bezier(.22,.9,.3,1) both}
+.cta-cifti{animation:kayarak-gel .8s .75s cubic-bezier(.22,.9,.3,1) both}
+
+/* Safelight nefes aliyor: hero parıltısı + oda sahnesi küresi */
+@keyframes nefes{0%,100%{opacity:.8}50%{opacity:1}}
+.hero::after{animation:nefes 6s ease-in-out infinite}
+.safelight{animation:nefes 5s ease-in-out infinite}
+.iletisim::after{animation:nefes 7s ease-in-out infinite 1s}
+
+/* Asılı film şeridi: hafif salınım (transform-only, üst eksen sabit) */
+@keyframes salkinma{
+  0%,100%{transform:rotate(-1.4deg)}
+  50%{transform:rotate(1.4deg)}
+}
+.asili-serit{animation:salkinma 7s ease-in-out infinite}
+
+/* Makara halkası: ağır, sabırlı dönüş — laboratuvar ritmi */
+@keyframes makara-don{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.makara svg{animation:makara-don 26s linear infinite}
+.atolye-muhur .halka svg{animation:makara-don 34s linear infinite}
+
+/* Amblem: safelight ışığı titriyor */
+@keyframes isik-titrem{
+  0%,100%{box-shadow:0 0 18px rgba(226,62,62,.35)}
+  50%{box-shadow:0 0 30px rgba(226,62,62,.6)}
+}
+.jel-amblem{animation:isik-titrem 3.2s ease-in-out infinite}
+
+/* Ürün satırı hover: ray ve fiyat canlaniyor (bolumler.css'te temel geçiş,
+   burada yalnızca hareket katmanı) */
+.urun-kart .ray,.urun-kart .fiyat{transition:border-color .25s ease,transform .25s ease,color .25s ease}
+
+/* Galeri kutusu hover: kalkma (bolumler.css'te foto zoom var) */
+.galeri-kutu{transition:transform .3s ease,box-shadow .3s ease}
+.galeri-kutu:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.4)}
+
+/* Atölye mühür: otururken hafif büyüme (opacity sabit, sadece transform) */
+@keyframes muhur-otur{from{transform:scale(.85)}to{transform:scale(1)}}
+.atolye-muhur{animation:muhur-otur 1s cubic-bezier(.22,.9,.3,1) both}
+
+/* CTA butonlari: hover'da parlaklik kaymasi */
+.btn{position:relative;overflow:hidden}
+.btn-dolu::after{
+  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:skewX(-18deg);transition:left .55s ease;
+}
+.btn-dolu:hover::after{left:120%}
+
+/* Laboratuvar adım kartları: hover'da kırmızı sınır ısınması */
+.lab-adim{transition:border-color .25s ease,transform .25s ease}
+.lab-adim:hover{border-color:rgba(226,62,62,.4);transform:translateX(4px)}

@@ -1,0 +1,182 @@
+/* ==========================================================================
+   hero.css — hero bölümü: üst şerit, viewfinder başlık, CTA'lar,
+   prosedürel ışık kutusu (softbox) sahnesi
+   ========================================================================== */
+
+/* ---------------- HERO (stüdyo kâğıdı zemini, teknik grid) ---------------- */
+.hero{
+  background:
+    linear-gradient(var(--sinir) 1px,transparent 1px) 0 0/100% 96px,
+    linear-gradient(90deg,var(--sinir) 1px,transparent 1px) 0 0/96px 100%,
+    var(--kagit);
+  position:relative;
+  overflow:hidden;
+  padding-bottom:56px;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(820px 420px at 82% 24%,rgba(232,147,12,.13),transparent 62%);
+}
+.ust-satir{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 0 0;
+  position:relative;z-index:2;
+}
+.kc-amblem{
+  width:44px;height:44px;flex:0 0 44px;
+  border-radius:10px;
+  background:var(--murekkep);
+  display:grid;place-items:center;
+  color:var(--amber);
+}
+.kimlik{display:flex;flex-direction:column;line-height:1.25}
+.kimlik .ad{font-family:var(--display);font-weight:800;font-size:1.14rem;letter-spacing:-.01em}
+.kimlik .unvan{font-size:.82rem;color:var(--ikincil);letter-spacing:.02em}
+.taslak-ruzgar{
+  margin-left:auto;display:flex;align-items:center;gap:8px;
+  font-size:.82rem;color:var(--ikincil);font-weight:500;
+  border:1.5px dashed var(--sinir);
+  background:var(--kagit);
+  padding:7px 14px;border-radius:999px;
+}
+.taslak-ruzgar .nokta{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--amber);
+}
+
+.hero-izgara{
+  display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:48px;align-items:center;
+  padding:44px 0 0;
+  position:relative;z-index:2;
+}
+.hero-sol h1{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(2.4rem,4.8vw,4rem);
+  line-height:1.03;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.hero h1 .vurgu{
+  position:relative;display:inline-block;
+  color:var(--amber-koyu);
+}
+.hero h1 .vurgu::after{
+  content:"";position:absolute;left:0;right:0;bottom:.04em;height:.13em;
+  background:var(--amber);border-radius:2px;opacity:.85;
+}
+.subline{
+  margin-top:20px;max-width:52ch;
+  font-size:clamp(1rem,1.4vw,1.12rem);
+  color:var(--ikincil);
+}
+.cta-cifti{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--govde);font-weight:600;font-size:.98rem;
+  text-decoration:none;cursor:pointer;
+  padding:15px 26px;border-radius:12px;
+  border:1.5px solid transparent;
+  transition:transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+}
+.btn-dolu{background:var(--amber);color:var(--murekkep)}
+.btn-dolu:hover{background:var(--amber-koyu);color:var(--kagit);transform:translateY(-2px)}
+.btn-hat{color:var(--murekkep);border-color:var(--sinir);background:var(--kagit)}
+.btn-hat:hover{border-color:var(--amber);color:var(--amber-koyu);transform:translateY(-2px)}
+
+/* teknik şerit — f-stop / çözünürlük çipleri */
+.hero-teknik{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;
+}
+.hero-teknik span{
+  font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  font-size:.74rem;letter-spacing:.02em;
+  color:var(--ikincil);
+  border:1px solid var(--sinir);
+  background:var(--kagit);
+  padding:5px 10px;border-radius:7px;
+}
+
+/* ---------------- ışık kutusu sahnesi (prosedürel CSS) ---------------- */
+.kc-sahne{
+  position:relative;display:grid;place-items:center;
+  min-height:340px;
+}
+/* softbox — üstten eğimli difüzör paneli */
+.softbox{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:190px;text-align:center;
+}
+.softbox-yuzey{
+  width:190px;height:74px;
+  background:linear-gradient(to bottom,rgba(255,244,224,.95),rgba(232,147,12,.28));
+  border:2px solid var(--murekkep);
+  border-radius:10px 10px 40px 40px;
+  box-shadow:0 18px 60px rgba(232,147,12,.35);
+}
+.softbox-govde{
+  width:14px;height:64px;margin:0 auto;
+  background:var(--murekkep);
+  border-radius:0 0 6px 6px;
+  position:relative;
+}
+.softbox-govde::after{
+  content:"";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);
+  width:64px;height:8px;background:var(--murekkep);border-radius:4px;
+}
+/* ışık konisi + podyum + ürün kutusu */
+.isik-konusu{
+  position:relative;margin-top:86px;
+  display:grid;place-items:center;
+}
+.isik-konusu::before{
+  content:"";position:absolute;top:-70px;left:50%;transform:translateX(-50%);
+  width:0;height:0;pointer-events:none;
+  border-left:130px solid transparent;
+  border-right:130px solid transparent;
+  border-top:190px solid rgba(232,147,12,.14);
+}
+.urun-kutusu{
+  width:76px;height:96px;
+  background:linear-gradient(135deg,var(--murekkep) 0%,#2C2B31 100%);
+  border-radius:6px;
+  position:relative;z-index:2;
+  box-shadow:0 14px 30px rgba(23,23,27,.28);
+}
+.urun-kutusu::after{
+  content:"";position:absolute;inset:12px;
+  border:1.5px solid var(--amber);border-radius:3px;
+}
+.podyum{
+  position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);
+  width:230px;height:26px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(23,23,27,.22),transparent);
+}
+/* ölçü çizgisi — imza "ölçek" öğesi */
+.olcu-cizgi{
+  position:absolute;right:-6px;top:44%;
+  display:flex;align-items:center;gap:8px;
+}
+.olcu-cizgi::before{
+  content:"";width:54px;height:10px;
+  border-left:2px solid var(--murekkep);
+  border-right:2px solid var(--murekkep);
+  border-bottom:2px solid var(--murekkep);
+  opacity:.55;
+}
+.olcu-cizgi span{
+  font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  font-size:.72rem;color:var(--ikincil);
+}
+/* teyplik balonu */
+.kc-teyplik{
+  position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+  background:var(--murekkep);color:var(--kagit);
+  font-size:.84rem;font-weight:600;line-height:1.35;
+  border-radius:12px;padding:10px 16px;
+  box-shadow:0 10px 28px rgba(23,23,27,.28);
+  text-align:center;white-space:nowrap;
+}
+.kc-teyplik span{display:block;font-weight:400;color:#C9C6BD;font-size:.78rem}

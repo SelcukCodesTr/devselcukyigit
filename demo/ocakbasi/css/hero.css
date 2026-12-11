@@ -1,0 +1,116 @@
+/* ==========================================================================
+   hero.css — hero bölümü: üst şerit, başlık, CTA'lar, ocak halkası sahnesi
+   ========================================================================== */
+
+/* ---------------- HERO (ocak zemini) ---------------- */
+.hero{
+  background:var(--ocak);
+  position:relative;
+  overflow:hidden;
+  padding-bottom:44px;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(900px 420px at 82% 18%,rgba(217,108,44,.16),transparent 62%);
+}
+.ust-satir{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 0 0;
+  position:relative;z-index:2;
+}
+.ocak-amblem{
+  width:44px;height:44px;flex:0 0 44px;
+  border-radius:50%;
+  background:var(--alev);
+  display:grid;place-items:center;
+  color:var(--ocak-koyu);
+}
+.kimlik{display:flex;flex-direction:column;line-height:1.25}
+.kimlik .ad{font-family:var(--display);font-weight:700;font-size:1.12rem}
+.kimlik .unvan{font-size:.82rem;color:var(--krem-dusuk);letter-spacing:.02em}
+.taslak-ruzgar{
+  margin-left:auto;display:flex;align-items:center;gap:8px;
+  font-size:.82rem;color:var(--krem-dusuk);
+  border:1px dashed rgba(245,239,227,.35);
+  padding:7px 14px;border-radius:999px;
+}
+.taslak-ruzgar .nokta{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--fesligen);
+}
+
+.hero-izgara{
+  display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:40px;align-items:center;
+  padding:30px 0 0;
+  position:relative;z-index:2;
+}
+.hero-sol{text-align:center}
+.hero h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.3rem,4.6vw,3.9rem);
+  line-height:1.05;
+  letter-spacing:-.02em;
+  text-wrap:balance;
+}
+.hero h1 .vurgu{
+  position:relative;display:inline-block;
+  color:var(--alev);
+}
+.hero h1 .vurgu::after{
+  content:"";position:absolute;left:0;right:0;bottom:.02em;height:.14em;
+  background:var(--alev);border-radius:2px;opacity:.9;
+}
+.subline{
+  margin-top:18px;max-width:52ch;margin-inline:auto;
+  font-size:clamp(1rem,1.4vw,1.12rem);
+  color:var(--krem-dusuk);
+}
+.cta-cifti{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--govde);font-weight:600;font-size:.98rem;
+  text-decoration:none;cursor:pointer;
+  padding:15px 26px;border-radius:12px;
+  transition:transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+}
+.btn-dolu{background:var(--alev);color:var(--ocak-koyu)}
+.btn-dolu:hover{background:#A64A15;color:var(--krem);transform:translateY(-2px)}
+.btn-hat{color:var(--krem);border:1.5px solid rgba(245,239,227,.4)}
+.btn-hat:hover{border-color:var(--alev);color:var(--alev);transform:translateY(-2px)}
+
+/* ocak halkasi amblemi */
+.ocak-sahne{position:relative;display:grid;place-items:center;min-height:300px}
+.ocak-halka{
+  width:250px;height:250px;border-radius:50%;
+  border:2.5px solid var(--alev);
+  display:grid;place-items:center;position:relative;
+  background:
+    radial-gradient(circle at 50% 118%, rgba(217,108,44,.35), transparent 62%),
+    var(--ocak-koyu);
+}
+.ocak-halka .ic{
+  width:190px;height:190px;border-radius:50%;
+  border:1.5px dashed rgba(217,108,44,.55);
+  display:grid;place-items:center;
+}
+.ocak-halka svg{color:var(--alev)}
+.buhar{position:absolute;top:-6px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.buhar span{
+  width:3px;height:34px;border-radius:3px;
+  background:linear-gradient(to top,rgba(245,239,227,.55),transparent);
+}
+.buhar span:nth-child(1){transform:translateY(4px) rotate(-8deg)}
+.buhar span:nth-child(2){transform:translateY(0) rotate(0)}
+.buhar span:nth-child(3){transform:translateY(4px) rotate(8deg)}
+.ocak-yazi{
+  position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  background:var(--kagit);color:var(--ocak);
+  font-size:.84rem;font-weight:600;line-height:1.35;
+  border-radius:12px;padding:10px 16px;
+  box-shadow:0 10px 28px rgba(0,0,0,.38);
+  text-align:center;
+}
+.ocak-yazi span{display:block;font-weight:400;color:#6B5D4C;font-size:.78rem}

@@ -1,0 +1,35 @@
+/* ==========================================================================
+   temel.css — tasarım tokenları + reset + temel tipografi
+   "Banttan Belleğe": VHS nostaljisi × modern dijital (indigo gece + kromatik ikili)
+   Sıralama: bu dosya her zaman ilk yüklenir.
+   ========================================================================== */
+
+:root{
+  --gece:#171430;        /* zemin — gece indigo */
+  --derin:#100E22;       /* derin katman / bant zemini */
+  --kart:#221D42;        /* kart yüzeyi */
+  --metin:#EFECFA;       /* birincil metin */
+  --ikincil:#A9A3C7;     /* ikincil metin */
+  --magenta:#FF3E8A;     /* VHS magenta — ana aksan */
+  --cyan:#3EE8FF;        /* cyan — ikinci aksan (kromatik ikili) */
+  --sinir:rgba(239,236,250,.12);
+  --display:"Unbounded",sans-serif;
+  --govde:"Archivo",-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--govde);
+  background:var(--gece);
+  color:var(--metin);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--magenta);color:var(--derin)}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px;border-radius:4px}
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--derin)}
+::-webkit-scrollbar-thumb{background:var(--magenta);border-radius:6px;border:3px solid var(--derin)}
+img{max-width:100%;display:block}
+
+.saripsayfa{max-width:1120px;margin:0 auto;padding:0 24px}

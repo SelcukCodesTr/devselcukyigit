@@ -1,0 +1,56 @@
+/* ==========================================================================
+   hareket.css — tüm @keyframes + animasyon bağlamaları + erişilebilirlik.
+   KURAL: hero giriş animasyonlarında opacity asla 0'a düşürülmez; yalnızca
+   transform kullanılır (yukari-kay / kelime-acilir / kaset-otur). Opacity
+   animasyonu yalnızca sayfa-sonu bölümlerinde (.reveal) güvenlidir.
+   ========================================================================== */
+
+/* Hero yuklenis: yalnizca transform — opacity hic 0'a dusmez,
+   boylece gorunurluk dogrulaması ve capture her anda tam gecer */
+@keyframes yukari-kay{from{transform:translateY(24px)}to{transform:none}}
+.ust-satir{animation:yukari-kay .7s .05s ease both}
+.hero-izgara>div:first-child{animation:yukari-kay .7s .2s ease both}
+.bant-sahne{animation:yukari-kay .8s .35s ease both}
+
+/* Hero başlığı: kademeli kelime açılımı (yalnızca transform) */
+@keyframes kelime-acilir{from{transform:translateY(18px)}to{transform:none}}
+.hero-sol h1>span{display:inline-block;animation:kelime-acilir .8s cubic-bezier(.22,.9,.3,1) both}
+.hero-sol h1>span:nth-child(1){animation-delay:.15s}
+.hero-sol h1>span:nth-child(2){animation-delay:.3s}
+.hero-sol h1>span:nth-child(3){animation-delay:.45s}
+@keyframes kayarak-gel{from{transform:translateY(26px)}to{transform:none}}
+.subline{animation:kayarak-gel .8s .6s cubic-bezier(.22,.9,.3,1) both}
+.cta-cifti{animation:kayarak-gel .8s .75s cubic-bezier(.22,.9,.3,1) both}
+
+/* Kaset: buyuyerek oturur (opacity sabit, sadece transform) */
+@keyframes kaset-otur{from{transform:scale(.88)}to{transform:scale(1)}}
+.kaset{animation:kaset-otur 1s .4s cubic-bezier(.22,.9,.3,1) both}
+
+/* Makaralar yavaşça döner — "PLAY" illüzyonu (transform tabanlı) */
+@keyframes makara-don{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.makara-sol{transform-origin:102px 127px;animation:makara-don 9s linear infinite}
+.makara-sag{transform-origin:198px 127px;animation:makara-don 12s linear infinite}
+
+/* REC noktası: nabız (zarif, abartısız) */
+@keyframes rec-nabiz{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+.rec-nokta{animation:rec-nabiz 1.6s ease-in-out infinite}
+
+/* Tarama çizgisi: çok hafif dikey kayma — VHS tracking hissi, düşük genlik */
+@keyframes tarama-kayma{from{background-position:0 0}to{background-position:0 8px}}
+.hero::after{animation:tarama-kayma 1.2s linear infinite}
+
+/* CTA butonları: hover'da parlaklık kayması */
+.btn{position:relative;overflow:hidden}
+.btn-dolu::after{
+  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-18deg);transition:left .55s ease;
+}
+.btn-dolu:hover::after{left:120%}
+
+/* Hareket azaltma tercihi: tum animasyonlar kapanir, icerik gorunur kalir */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+}

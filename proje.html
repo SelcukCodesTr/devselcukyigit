@@ -127,6 +127,8 @@
 
   const linkBtn = p.link
     ? `<a class="btn btn-primary" href="${p.link}" target="_blank" rel="noopener">Projeyi Ziyaret Et →</a>` : "";
+  const noteHtml = p.note
+    ? `<p style="color:var(--muted);font-size:.9rem;margin:14px 0 0;line-height:1.6">${p.note}</p>` : "";
   const landingBtn = p.landing
     ? `<a class="btn btn-outline" href="${p.landing}">🎮 Tanıtım Sayfası</a>` : "";
   hero.innerHTML = `
@@ -138,7 +140,7 @@
       ${landingBtn}
       ${linkBtn}
       <a class="btn btn-outline" href="iletisim.html">Benzer Proje Yaptırmak İstiyorum</a>
-    </div>`;
+    </div>${noteHtml}`;
 
   if (p.tabs && p.tabs.length) {
     gal.innerHTML = p.tabs.map(t => `

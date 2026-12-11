@@ -1,0 +1,47 @@
+/* ==========================================================================
+   duyarli.css — responsive kırılımlar + prefers-reduced-motion karşılıkları
+   (en son yüklenir, her şeyi ezer)
+   ========================================================================== */
+
+@media (max-width:900px){
+  .hero-izgara{grid-template-columns:1fr}
+  .oda-sahne{order:-1;min-height:300px}
+  .asili-serit{width:150px}
+  .makara{width:90px;left:6%}
+  .makara svg{width:90px;height:90px}
+  .lab-izgara{grid-template-columns:1fr}
+  .atolye-izgara{grid-template-columns:1fr}
+  .atolye-muhur{right:6px}
+  .galeri-izgara{grid-template-columns:1fr 1fr}
+  .urun-seckili{grid-template-columns:1fr}
+  .iletisim-izgara{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .urun-kart{grid-template-columns:1fr;gap:10px}
+  .urun-spec{flex-direction:row;flex-wrap:wrap}
+  .tablo-satir{grid-template-columns:minmax(0,1fr) 110px;font-size:.86rem}
+  .tablo-satir .sure{display:none}
+}
+@media (max-width:600px){
+  .cta-cifti{flex-direction:column}
+  .cta-cifti .btn{width:100%;justify-content:center}
+  .galeri-izgara{grid-template-columns:1fr}
+  .bolum{padding:64px 0}
+  .taslak-ruzgar{display:none}
+  .oda-yazi{white-space:normal;max-width:88vw}
+  .atolye-muhur{width:120px;height:120px;bottom:-18px}
+  .atolye-muhur .halka{width:76px;height:76px}
+  .atolye-muhur .halka svg{width:40px;height:40px}
+}
+
+/* ---------------- HAREKET AZALTMA ----------------
+   Tercih açıksa: tüm animasyonlar ve geçişler kapanır, içerik
+   görünür kalır (reveal gizli kalmaz), yumuşak kayma devre dışı. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.spec-cip,.subline,.cta-cifti,
+  .hero-sol h1>span,.ust-satir,.hero-izgara>div:first-child,.oda-sahne{
+    opacity:1!important;transform:none!important;
+  }
+}

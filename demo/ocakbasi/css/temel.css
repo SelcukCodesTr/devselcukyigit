@@ -1,0 +1,36 @@
+/* ==========================================================================
+   temel.css — tasarım tokenları + reset + temel tipografi
+   Sıralama: bu dosya her zaman ilk yüklenir.
+   ========================================================================== */
+
+:root{
+  --ocak:#2A1A12;
+  --ocak-koyu:#1E120C;
+  --krem:#F5EFE3;
+  --kagit:#FBF7EE;
+  --kil:#E8DFCC;
+  --alev:#D96C2C;
+  --alev-koyu:#B8531B;
+  --fesligen:#6B8E4E;
+  --muhur:#3A2A20;
+  --krem-dusuk:#D8CDB8;
+  --display:"Lora",Georgia,serif;
+  --govde:"Archivo",-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--govde);
+  background:var(--ocak);
+  color:var(--krem);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--alev);color:var(--krem)}
+:focus-visible{outline:3px solid var(--alev);outline-offset:3px;border-radius:4px}
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--ocak-koyu)}
+::-webkit-scrollbar-thumb{background:var(--alev);border-radius:6px;border:3px solid var(--ocak-koyu)}
+img{max-width:100%;display:block}
+
+.saripsayfa{max-width:1120px;margin:0 auto;padding:0 24px}

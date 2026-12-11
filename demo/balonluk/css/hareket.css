@@ -1,0 +1,93 @@
+/* ==========================================================================
+   hareket.css — tüm @keyframes + animasyon bağlamaları + erişilebilirlik.
+   KURAL (2026-12-09 ders): hero'ye giden giriş animasyonlarında opacity
+   asla 0'a düşürülmez; yalnızca transform kullanılır. Opacity animasyonu
+   yalnızca sayfa-sonu bölümlerinde (.reveal) güvenlidir.
+   ========================================================================== */
+
+/* Hero yükleniş: kademeli yükseliş (yalnızca transform; opacity hiç 0'a
+   düşmez — görünürlük doğrulaması ve capture her anda tam geçer) */
+@keyframes yukari-kay{from{transform:translateY(24px)}to{transform:none}}
+.ust-satir{animation:yukari-kay .7s .05s ease both}
+.hero-izgara>div:first-child{animation:yukari-kay .7s .2s ease both}
+.balon-sahne{animation:yukari-kay .8s .35s ease both}
+
+/* Hero başlığı: kademeli kelime açılımı (yalnızca transform) */
+@keyframes kelime-acilir{from{transform:translateY(18px)}to{transform:none}}
+.hero-sol h1>span{display:inline-block;animation:kelime-acilir .8s cubic-bezier(.22,.9,.3,1) both}
+.hero-sol h1>span:nth-child(1){animation-delay:.15s}
+.hero-sol h1>span:nth-child(2){animation-delay:.3s}
+.hero-sol h1>span:nth-child(3){animation-delay:.45s}
+@keyframes kayarak-gel{from{transform:translateY(26px)}to{transform:none}}
+.subline{animation:kayarak-gel .8s .6s cubic-bezier(.22,.9,.3,1) both}
+.cta-cifti{animation:kayarak-gel .8s .75s cubic-bezier(.22,.9,.3,1) both}
+
+/* Balon kümesi: her balon kendi ekseninde süzülür — transform-only.
+   Farklı süre/gecikme ile küme birlikte "nefes" alır; opacity sabit. */
+@keyframes suzul-a{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-14px) rotate(-2.5deg)}
+}
+@keyframes suzul-b{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-10px) rotate(2deg)}
+}
+@keyframes suzul-c{
+  0%,100%{transform:translateY(-6px) rotate(1.5deg)}
+  50%{transform:translateY(6px) rotate(-1.5deg)}
+}
+.balon{transform-box:fill-box;transform-origin:50% 100%}
+.balon.b1{animation:suzul-a 5.2s ease-in-out infinite}
+.balon.b2{animation:suzul-b 6.1s ease-in-out infinite .4s}
+.balon.b3{animation:suzul-a 5.7s ease-in-out infinite .9s}
+.balon.b4{animation:suzul-c 6.6s ease-in-out infinite .2s}
+.balon.b5{animation:suzul-b 5.4s ease-in-out infinite 1.3s}
+.balon.b6{animation:suzul-c 6.9s ease-in-out infinite .7s}
+
+/* Amblem balonu hafifçe zıplar */
+@keyframes zipla{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.balon-amblem svg{animation:zipla 2.8s ease-in-out infinite}
+
+/* İlerleme çubuğu: dört renk kayarak akar (bayram halkası) */
+@keyframes palet-akisi{0%{background-position:0% 0}100%{background-position:300% 0}}
+.ilerleme span{animation:palet-akisi 6s linear infinite}
+
+/* CTA butonları: hover'da parlaklık kayması */
+.btn{position:relative;overflow:hidden}
+.btn-dolu::after{
+  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);
+  transform:skewX(-18deg);transition:left .55s ease;
+}
+.btn-dolu:hover::after{left:120%}
+
+/* Kartlar: kademeli açılma (bölüm .goster alınca) */
+.hizmet-izgara .hizmet-kart,
+.paket-izgara .paket-kart,
+.adim-izgara .adim{transition-delay:0s}
+.hizmetler.goster .hizmet-kart:nth-child(2),
+.paketler.goster .paket-kart:nth-child(2),
+.nasil.goster .adim-izgara .adim:nth-of-type(3){transition-delay:.1s}
+.hizmetler.goster .hizmet-kart:nth-child(3),
+.paketler.goster .paket-kart:nth-child(3),
+.nasil.goster .adim-izgara .adim:nth-of-type(5){transition-delay:.2s}
+.isler.goster .is-kutu:nth-child(2),
+.isler.goster .is-kutu:nth-child(4){transition-delay:.08s}
+.isler.goster .is-kutu:nth-child(3),
+.isler.goster .is-kutu:nth-child(5){transition-delay:.16s}
+.isler.goster .is-kutu:nth-child(6){transition-delay:.24s}
+
+/* Galeri/kart hover kalkması */
+.hizmet-kart:hover,.paket-kart:hover{transform:translateY(-5px)}
+.paket-kart.one-cikan:hover{transform:translateY(-5px) scale(1.01)}
+.is-kutu{transition:transform .3s ease,box-shadow .3s ease}
+.is-kutu:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(51,38,26,.16)}
+
+/* Hareket azaltma tercihi: tüm animasyonlar kapanır, içerik görünür kalır.
+   Balonlar sabit durur (süzülme yok), girişler anında tam görünür. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .balon-kumesi{transform:none!important}
+}

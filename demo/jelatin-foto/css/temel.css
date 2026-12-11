@@ -1,0 +1,73 @@
+/* ==========================================================================
+   temel.css — tasarım tokenları + reset + temel tipografi
+   "Karanlık Oda" — kırmızı safelight, film dili, monospace spec etiketleri.
+   Sıralama: bu dosya her zaman ilk yüklenir.
+   ========================================================================== */
+
+:root{
+  --zemin:#0E0C0F;        /* kadife siyah */
+  --derin:#16121A;        /* derin katman */
+  --kart:#1E1822;         /* kart yüzeyi */
+  --sinir:rgba(255,255,255,.09);
+  --metin:#EDE8E0;        /* birincil metin */
+  --metin-2:#A79E93;      /* ikincil metin */
+  --kirmizi:#E23E3E;      /* emniyet kırmızısı (safelight) */
+  --kirmizi-metin:#FF6B5E;/* koyu zeminde metin tonu */
+  --amber:#E8A33D;        /* film ışığı — fiyat/rozet */
+  --display:"Bricolage Grotesque",Georgia,serif;
+  --govde:"Archivo",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Spline Sans Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--govde);
+  background:var(--zemin);
+  color:var(--metin);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--kirmizi);color:var(--metin)}
+:focus-visible{outline:3px solid var(--kirmizi-metin);outline-offset:3px;border-radius:4px}
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--derin)}
+::-webkit-scrollbar-thumb{background:var(--kirmizi);border-radius:6px;border:3px solid var(--derin)}
+img{max-width:100%;display:block}
+a{color:var(--kirmizi-metin)}
+
+.saripsayfa{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Monospace spec çipi — ISO/DX/format etiketlerinin ortak dili */
+.cip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:.72rem;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--metin-2);
+  border:1px solid var(--sinir);
+  background:rgba(255,255,255,.03);
+  padding:4px 10px;border-radius:6px;
+  white-space:nowrap;
+}
+.cip::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--amber);flex:0 0 6px;
+}
+
+/* Film şeridi ayıracı — prosedürel perfolage (sahte fotoğraf değil, tasarım öğesi) */
+.film-serit{
+  height:44px;
+  background:
+    /* üst perfolage */
+    repeating-linear-gradient(90deg,
+      transparent 0 10px,
+      rgba(237,232,224,.14) 10px 20px,
+      transparent 20px 30px) 0 6px/30px 12px repeat-x,
+    /* alt perfolage */
+    repeating-linear-gradient(90deg,
+      transparent 0 10px,
+      rgba(237,232,224,.14) 10px 20px,
+      transparent 20px 30px) 0 calc(100% - 18px)/30px 12px repeat-x,
+    var(--derin);
+  border-top:1px solid var(--sinir);
+  border-bottom:1px solid var(--sinir);
+}

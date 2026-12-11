@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jelatin — Analog Fotoğraf Mağazası &amp; Karanlık Oda Laboratuvarı</title>
+<meta name="description" content="Film fotoğrafçılığı malzemeleri: siyah-beyaz ve renkli negatif, anlık film; elle geliştirme, tarama ve baskı laboratuvarı. Sipariş ver, karanlık odada işlensin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Archivo:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Stil katmanlari — siralama onemli: temel -> hero -> bolumler -> bilesenler -> hareket -> duyarli -->
+<link rel="stylesheet" href="css/temel.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/bolumler.css">
+<link rel="stylesheet" href="css/bilesenler.css">
+<link rel="stylesheet" href="css/hareket.css">
+<link rel="stylesheet" href="css/duyarli.css">
+</head>
+<body>
+
+<div class="ilerleme" aria-hidden="true"><span></span></div>
+
+<!-- ============ HERO — karanlık oda ============ -->
+<section class="hero">
+  <div class="saripsayfa">
+    <div class="ust-satir">
+      <div class="jel-amblem" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="2.4"/>
+          <path d="M12 3v3.4M20.4 15.6l-3.1-1.5M3.6 15.6l3.1-1.5"/>
+          <path d="M7.2 5.8a9 9 0 0 1 9.6 0" opacity=".55"/>
+          <path d="M19.6 17.4a9 9 0 0 1-15.2 0" opacity=".55"/>
+        </svg>
+      </div>
+      <div class="kimlik">
+        <span class="ad">Jelatin</span>
+        <span class="unvan">analog fotoğraf · mağaza &amp; laboratuvar</span>
+      </div>
+      <div class="taslak-ruzgar">
+        <span class="nokta" aria-hidden="true"></span>
+        DEMO · ürünler ve fiyatlar örnek
+      </div>
+    </div>
+
+    <div class="hero-izgara">
+      <div class="hero-sol">
+        <p class="spec-cip"><span class="cip">ISO 100–3200</span><span class="cip">135 · 120 · 110</span><span class="cip">C-41 / B&amp;W / E-6</span></p>
+        <h1>
+          <span>Filmi hâlâ</span>
+          <span class="vurgu">jelatin</span>
+          <span>üzerinde yaşıyor.</span>
+        </h1>
+        <p class="subline">Siyah-beyaz ve renkli negatif film, anlık film ve karanlık oda laboratuvarı: elle geliştirme, yüksek çözünürlüklü tarama ve baskı. Sipariş ver, filmin karanlık odada işlensin.</p>
+        <div class="cta-cifti">
+          <a class="btn btn-dolu" href="#iletisim">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+            </svg>
+            Sipariş ver
+          </a>
+          <a class="btn btn-hat" href="#katalog">Film kataloğu</a>
+        </div>
+      </div>
+
+      <div class="oda-sahne" aria-hidden="true">
+        <div class="safelight"></div>
+        <div class="asili-serit">
+          <div class="kare"><span>01A</span></div>
+          <div class="kare"><span>02</span></div>
+          <div class="kare"><span>03A</span></div>
+          <div class="kare"><span>04</span></div>
+        </div>
+        <div class="makara">
+          <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.2"/>
+            <circle cx="12" cy="12" r="2.2"/>
+            <path d="M12 2.8v4.2M12 17v4.2M4.1 7.4l3.7 2.1M16.2 14.5l3.7 2.1M4.1 16.6l3.7-2.1M16.2 9.5l3.7-2.1"/>
+            <circle cx="12" cy="12" r="6.4" stroke-dasharray="1.5 2.6" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="oda-yazi">
+          kırmızı safelight yanıyor
+          <span>geliştirme tankı 37.8°C · elle işleniyor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Film şeridi ayıracı (prosedürel tasarım öğesi) -->
+<div class="film-serit" aria-hidden="true"></div>
+
+<!-- ============ FİLM KATALOĞU ============ -->
+<section class="katalog bolum" id="katalog">
+  <div class="saripsayfa">
+    <h2 class="bolum-baslik reveal">Film kataloğu</h2>
+    <p class="bolum-alt reveal">Stokta tutulan jenerik seri filmler; her biri ISO, DX kodu ve format etiketiyle. Fiyatlar örnek aralıklardır — kargo ve stok miktarı sipariş anında teyit edilir.</p>
+
+    <div class="urun-grup">
+      <div class="urun-grup-baslik">Siyah-beyaz negatif <span class="grup-not">C-41 değil — B&amp;W kimya</span></div>
+
+      <article class="urun-kart">
+        <div class="urun-spec">
+          <span class="cip">ISO 100</span>
+          <span class="cip">DX 100/200</span>
+          <span class="cip">36 poz</span>
+        </div>
+        <div class="urun-metin">
+          <div class="urun-satir">
+            <span class="ad">Jelatin S&amp;B 100</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">180 – 240 ₺</span>
+          </div>
+          <p class="aciklama">İnce tanecikli, geniş ton skalası; portre ve stüdyo için klasik hız. Gündüz ışığında rahat çalışır.</p>
+        </div>
+      </article>
+
+      <article class="urun-kart">
+        <div class="urun-spec">
+          <span class="cip">ISO 400</span>
+          <span class="cip">DX 400</span>
+          <span class="cip">36 poz</span>
+        </div>
+        <div class="urun-metin">
+          <div class="urun-satir">
+            <span class="ad">Jelatin S&amp;B 400</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">200 – 270 ₺</span>
+          </div>
+          <p class="aciklama">Sokak fotoğrafçılığının iş atı: bulutluda, gölgede ve akşamüstünde dengeli pozlama verir.</p>
+        </div>
+      </article>
+
+      <article class="urun-kart">
+        <div class="urun-spec">
+          <span class="cip">ISO 1600</span>
+          <span class="cip">DX 800/1600</span>
+          <span class="cip">36 poz</span>
+        </div>
+        <div class="urun-metin">
+          <div class="urun-satir">
+            <span class="ad">Jelatin S&amp;B 1600</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">260 – 340 ₺</span>
+          </div>
+          <p class="aciklama">Düşük ışık ve push geliştirme (2 stopa kadar) için; taneciği karakterini sevenlerin filmi.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="urun-grup">
+      <div class="urun-grup-baslik">Renkli negatif <span class="grup-not">C-41 süreç</span></div>
+
+      <article class="urun-kart">
+        <div class="urun-spec">
+          <span class="cip">ISO 200</span>
+          <span class="cip">DX 100/200</span>
+          <span class="cip">36 poz</span>
+        </div>
+        <div class="urun-metin">
+          <div class="urun-satir">
+            <span class="ad">Jelatin Color 200</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">210 – 280 ₺</span>
+          </div>
+          <p class="aciklama">Gün ışığında doygun renkler, doğal ten tonları; seyahat ve gündüz çekimi için dengeli bir hız.</p>
+        </div>
+      </article>
+
+      <article class="urun-kart">
+        <div class="urun-spec">
+          <span class="cip">ISO 400</span>
+          <span class="cip">DX 400</span>
+          <span class="cip">36 poz</span>
+        </div>
+        <div class="urun-metin">
+          <div class="urun-satir">
+            <span class="ad">Jelatin Color 400</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">220 – 300 ₺</span>
+          </div>
+          <p class="aciklama">Değişken ışıkta güvenilir: gölge-detay dengesi yüksek, flaşla da iyi sonuç verir.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="urun-grup">
+      <div class="urun-grup-baslik">Anlık (instant) film <span class="grup-not">laboratuvar geliştirmez — kamera işler</span></div>
+
+      <article class="urun-kart">
+        <div class="urun-spec">
+          <span class="cip">ISO 600</span>
+          <span class="cip">mini format</span>
+          <span class="cip">20 poz</span>
+        </div>
+        <div class="urun-metin">
+          <div class="urun-satir">
+            <span class="ad">Jelatin Anlık Mini</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">450 – 560 ₺</span>
+          </div>
+          <p class="aciklama">Kart-postu boyu anlık kareler; parti, gezi ve albüm koleksiyonu için. Son kullanma tarihi kutuda yazar.</p>
+        </div>
+      </article>
+
+      <article class="urun-kart">
+        <div class="urun-spec">
+          <span class="cip">ISO 600</span>
+          <span class="cip">wide format</span>
+          <span class="cip">10 poz</span>
+        </div>
+        <div class="urun-metin">
+          <div class="urun-satir">
+            <span class="ad">Jelatin Anlık Wide</span>
+            <span class="ray" aria-hidden="true"></span>
+            <span class="fiyat">520 – 640 ₺</span>
+          </div>
+          <p class="aciklama">Panoram kare: manzara ve grup çekimlerinde daha geniş kadraj. Miniye göre iki kat enine.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="urun-seckili">
+      <div class="urun-seckili-metin">
+        <span class="rozet-seckili">Vitrin seçkisi</span>
+        <h3>Jelatin S&amp;B 400 — atölyenin favorisi</h3>
+        <p>Sokakta, düğünde, stüdyoda: en çok dönen film. Laboratuvarımızda bu film için geliştirme + tarama paketi uyguluyoruz; aynı kimyada tutarlılık, kare kare aynı ton.</p>
+        <div class="cta-kucuk">
+          <span class="cip">36 poz · 135 format</span>
+          <span class="cip fiyipcip">200 – 270 ₺ (örnek)</span>
+        </div>
+      </div>
+      <div class="urun-seckili-gorsel">
+        <img src="gorseller/jel-02.webp" alt="Vintage film kameranın içi: makaraya sarılı 35 mm film ve mekanizma detayı" loading="lazy">
+      </div>
+    </div>
+
+    <div class="katalog-not">
+      <span class="etiket">Örnek fiyat</span>
+      <span>Tüm fiyatlar gösterge amaçlıdır; kur, stok ve kargo dâhil değildir. Film markaları jenerik isimlerle örneklenmiştir — gerçek marka adı yoktur.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATUVAR ============ -->
+<section class="laboratuvar bolum" id="laboratuvar">
+  <div class="saripsayfa">
+    <h2 class="bolum-baslik reveal">Laboratuvar</h2>
+    <p class="bolum-alt reveal">Filmini gönder, karanlık odada işlensin: elle geliştirme, sabit sıcaklık, arşiv kalitesinde tarama. Süreç şeffaf — her aşama teslim raporunda işaretli.</p>
+
+    <div class="lab-izgara">
+      <div class="lab-tablo reveal">
+        <div class="tablo-baslik">Geliştirme &amp; tarama fiyatları</div>
+        <div class="tablo-satir tablo-baslik-satir">
+          <span>İşlem</span><span>Süre</span><span>Fiyat (örnek)</span>
+        </div>
+        <div class="tablo-satir">
+          <span class="islem">C-41 renkli geliştirme <small>35 mm · 120</small></span>
+          <span class="sure">~48 saat</span>
+          <span class="ucret">120 – 160 ₺</span>
+        </div>
+        <div class="tablo-satir">
+          <span class="islem">Siyah-beyaz geliştirme <small>elle tankta</small></span>
+          <span class="sure">~48 saat</span>
+          <span class="ucret">130 – 180 ₺</span>
+        </div>
+        <div class="tablo-satir">
+          <span class="islem">E-6 terslemim (slide) <small>siparişli</small></span>
+          <span class="sure">~72 saat</span>
+          <span class="ucret">280 – 380 ₺</span>
+        </div>
+        <div class="tablo-satir">
+          <span class="islem">Tarama — standart <small>2480 dpi · JPEG</small></span>
+          <span class="sure">aynı gün</span>
+          <span class="ucret">40 – 60 ₺ / rulo</span>
+        </div>
+        <div class="tablo-satir">
+          <span class="islem">Tarama — yüksek çözünürlük <small>4800 dpi · TIFF + JPEG</small></span>
+          <span class="sure">~24 saat</span>
+          <span class="ucret">90 – 140 ₺ / rulo</span>
+        </div>
+        <div class="tablo-satir">
+          <span class="islem">Baskı — optik büyütme <small>10×15 ve üzeri</small></span>
+          <span class="sure">~3 gün</span>
+          <span class="ucret">kare başına</span>
+        </div>
+      </div>
+
+      <div class="lab-yan reveal">
+        <div class="lab-adim">
+          <span class="no">1</span>
+          <div>
+            <h3>Filmin gelir</h3>
+            <p>Kargo veya elden teslim; rulo numarası ve istediğin süreç (C-41, B&amp;W, push/pull) notuna yazılır.</p>
+          </div>
+        </div>
+        <div class="lab-adim">
+          <span class="no">2</span>
+          <div>
+            <h3>Karanlık odada işlenir</h3>
+            <p>Tankta elle geliştirme; sıcaklık 37.8°C'de sabitlenir, süre filme ve istenen kontrastına göre ayarlanır.</p>
+          </div>
+        </div>
+        <div class="lab-adim">
+          <span class="no">3</span>
+          <div>
+            <h3>Taranır ve teslim edilir</h3>
+            <p>Negatifler kurutulan kılıflara, taramalar buluta ya da fiziksel diske; kare numaralı teslim raporu ile.</p>
+          </div>
+        </div>
+        <div class="lab-kimya">
+          <span class="cip">37.8°C ± 0.3</span>
+          <span class="cip">elle tank</span>
+          <span class="cip">kare numaralı rapor</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="katalog-not">
+      <span class="etiket">Örnek fiyat</span>
+      <span>Laboratuvar fiyatları örnek aralıklardır; rulo sayısı, push/pull talebi ve tarama çözünürlüğü fiyatı değiştirir.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATÖLYE HİKÂYESİ ============ -->
+<section class="bolum atolye" id="atolye">
+  <div class="saripsayfa">
+    <h2 class="bolum-baslik reveal">Karanlık odanın hikâyesi</h2>
+    <div class="atolye-izgara">
+      <div class="atolye-metin">
+        <p>Bu atölye bir <strong>satış vitrini değil, bir karanlık oda</strong>: kırmızı emniyet ışığı altında, jelatin katmanın nasıl ışığı tuttuğunu izleyerek çalışır. Film kutusundan negatife, negatiften kareye — her adımın bir kimyası, bir sıcaklığı, bir sabrı var.</p>
+        <p>Mağaza tarafında <strong>film, kılıf, geliştirme kimyası ve ekipman</strong>; laboratuvar tarafında <strong>elle geliştirme, tarama ve baskı</strong> var. İkisi aynı tezgâhta durur: aldığın filmi aynı ellerde işletirsin.</p>
+        <div class="degerler">
+          <div class="deger">
+            <div class="ikon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.4L3 18v3h3l5.3-5.3a4.5 4.5 0 0 0 6.4-6.4l-2.9 2.9-2.1-2.1 2.9-2.8z"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Elle geliştirme</h3>
+              <p>Toplu otomat yok; her rulo tankta, sıcaklık kontrolüyle elle işlenir.</p>
+            </div>
+          </div>
+          <div class="deger">
+            <div class="ikon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M5.6 18.4l2.1-2.1M12 18v3M18.4 18.4l-2.1-2.1M18 12h3M18.4 5.6l-2.1 2.1"/>
+                <circle cx="12" cy="12" r="3.4"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Sabit sıcaklık</h3>
+              <p>37.8°C ± 0.3: süre değil kimya belirler; tonlar rulo ruloya tutarlı çıkar.</p>
+            </div>
+          </div>
+          <div class="deger">
+            <div class="ikon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M3 9h18M8 4v16M16 4v16" opacity=".5"/>
+                <circle cx="12" cy="14.5" r="2.4"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Arşiv taraması</h3>
+              <p>4800 dpi TIFF + JPEG; negatifler numarası, kareyi arşivleyen sen kalarsın.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="atolye-gorsel" aria-hidden="false">
+        <figure>
+          <img src="gorseller/jel-01.webp" alt="Eski moda film kamera ve yanında sarılmış film makarası; atölye tezgâhı" loading="lazy">
+          <figcaption>Tezgâhtan: kamera, makara ve safelight — her şey aynı odada.</figcaption>
+        </figure>
+        <div class="atolye-muhur" aria-hidden="true">
+          <div class="halka">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.2"/>
+              <circle cx="12" cy="12" r="2.2"/>
+              <path d="M12 2.8v4.2M12 17v4.2M4.1 7.4l3.7 2.1M16.2 14.5l3.7 2.1M4.1 16.6l3.7-2.1M16.2 9.5l3.7-2.1"/>
+            </svg>
+          </div>
+          <div class="yazi">karanlık oda · her gün yanar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Film şeridi ayıracı -->
+<div class="film-serit" aria-hidden="true"></div>
+
+<!-- ============ KARE GALERİSİ ============ -->
+<section class="bolum galeri" id="galeri">
+  <div class="saripsayfa">
+    <h2 class="bolum-baslik reveal">Kare galerisi</h2>
+    <p class="bolum-alt reveal">Atölyeden üç kare: ekipman, film ve sokak. Görseller demo amaçlıdır; gerçek arşiv kareleri laboratuvar teslimlerinde gelir.</p>
+    <div class="galeri-izgara">
+      <div class="galeri-kutu reveal">
+        <img class="galeri-foto" src="gorseller/jel-03.webp" alt="Siyah-beyaz sokak fotoğrafı: eski bir apartman cephesi önünde geçici durak ve yayalar" loading="lazy">
+        <span class="rozet">DEMO</span>
+        <div class="galeri-yazi"><p>Sokak — S&amp;B 400 ile</p></div>
+      </div>
+      <div class="galeri-kutu reveal">
+        <img class="galeri-foto" src="gorseller/jel-02.webp" alt="Film kameranının iç görünümü: makaraya sarılmış 35 mm negatif şerit ve dişli mekanizma" loading="lazy">
+        <span class="rozet">DEMO</span>
+        <div class="galeri-yazi"><p>Makara içi — negatif dil</p></div>
+      </div>
+      <div class="galeri-kutu reveal">
+        <img class="galeri-foto" src="gorseller/jel-01.webp" alt="Ahşap tezgâhta vintage film kamera ve yanında duran film makarası" loading="lazy">
+        <span class="rozet">DEMO</span>
+        <div class="galeri-yazi"><p>Tezgâh — kamera &amp; makara</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ YORUMLAR (uydurma yok) ============ -->
+<section class="yorumlar">
+  <div class="saripsayfa">
+    <h2 class="bolum-baslik reveal">Fotoğrafçılar ne diyor?</h2>
+    <div class="yorum-kutu reveal">
+      <span class="etiket">YER TUTUCU</span>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <p>Burada gerçek müşteri yorumları yer alacak — uydurma yorum, sahte puan ve istatistik yok. İlk değerlendirmeler geldikçe bu alan dolacak.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ İLETİŞİM / SİPARİŞ ============ -->
+<section class="iletisim" id="iletisim">
+  <div class="saripsayfa">
+    <div class="iletisim-izgara">
+      <div class="reveal">
+        <div class="kimlik">
+          <span class="ad">Jelatin <span class="ad-taslak">(demo adı — devselcukyigit)</span></span>
+          <span class="unvan">analog fotoğraf · mağaza &amp; laboratuvar</span>
+        </div>
+        <h2>Filmini gönder,<br>karanlık odaya bırak.</h2>
+        <p class="iletisim-alt">Sipariş, geliştirme teslimi veya ekipman danışmanlığı için; aşağıdaki iletişim bilgileri demo sahibine aittir.</p>
+      </div>
+      <div class="iletisim-kart reveal">
+        <h3>Nasıl ulaşılır?</h3>
+        <ul>
+          <li><span class="no">1</span><span><strong>Selçuk Yiğit</strong><br><a href="tel:+905464738628">0546 473 86 28</a> · <a href="mailto:selcuk.dev.tr@gmail.com">selcuk.dev.tr@gmail.com</a></span></li>
+          <li><span class="no">2</span><span><a href="https://selcukcodestr.github.io/devselcukyigit/" target="_blank" rel="noopener">selcukcodestr.github.io/devselcukyigit</a> — portfolyo</span></li>
+          <li><span class="no">3</span><span>Sipariş notuna yaz: <strong>film adı, rulo sayısı, süreç</strong> (C-41 / B&amp;W / push) ve tarama tercihi</span></li>
+        </ul>
+        <div class="yer-tutucu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v4M12 16h.01"/>
+          </svg>
+          Adres, çalışma saatleri ve kargo noktası henüz girilmedi; gerçek işletme bilgisi gelince bu alan ve DEMO rozetleri kaldırılır.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="alt-bilgi">
+  <div class="saripsayfa alt-bilgi-ic">
+    <span>© 2026 devselcukyigit · jelatin-foto demo</span>
+    <span>Görseller: Openverse (CC0 / CC-BY 2.0) — bkz. <a href="gorseller/KAYNAK.md">gorseller/KAYNAK.md</a></span>
+  </div>
+</footer>
+
+<a class="yukari-cik" id="yukari" href="#" aria-label="Sayfanın başına dön" title="Başa dön">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</a>
+
+<!-- Komut dosyalari — klasik script (file:// uyumlu); siralama islevsel onem tasimaz -->
+<script src="js/kaydirma.js"></script>
+<script src="js/gorunurluk.js"></script>
+
+</body>
+</html>

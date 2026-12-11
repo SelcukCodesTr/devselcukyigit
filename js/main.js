@@ -102,10 +102,13 @@
     const galleryBtn = p.tabs
       ? `<button class="btn btn-outline gallery-btn" data-gallery="${totalImgs}">${ui.gallery} (${totalImgs})</button>`
       : "";
+    const noteHtml = p.note
+      ? `<p style="color:var(--muted);font-size:.82rem;margin:10px 0 0;line-height:1.5">${p.note}</p>`
+      : "";
     return `<div class="card project-card" data-slug="${p.slug || encodeURIComponent(p.title)}" data-project-tabs='${p.tabs ? JSON.stringify(p.tabs).replace(/'/g, "&#39;") : ""}'>
       <div class="project-img">${img}</div>
       <div class="project-body"><h3>${p.title}</h3>${p.period ? `<div style="color:var(--accent);font-size:.8rem;margin:-6px 0 8px;font-weight:600">${p.period}</div>` : ""}<p>${p.desc}</p>
-      <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>${link}${detail}${galleryBtn}</div></div>`;
+      <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>${link}${detail}${galleryBtn}${noteHtml}</div></div>`;
   }
 
   const featuredEl = document.getElementById("featured-projects");

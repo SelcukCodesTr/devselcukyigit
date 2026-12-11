@@ -1,0 +1,30 @@
+/* ==========================================================================
+   duyarli.css — responsive kırılımlar (en son yüklenir, her şeyi ezer)
+   ========================================================================== */
+
+@media (max-width:900px){
+  .hero-izgara{grid-template-columns:1fr}
+  .bant-sahne{order:-1;min-height:240px}
+  .kaset svg{width:min(78%,280px)}
+  .hizmet-izgara{grid-template-columns:1fr}
+  .adim-cizgi{grid-template-columns:1fr}
+  .adim-cizgi::before{display:none}
+  .paket-izgara{grid-template-columns:1fr}
+  .paket.one-cikan{order:-1}
+  .onemli-izgara{grid-template-columns:1fr}
+  .iletisim-izgara{grid-template-columns:1fr}
+  .hero-sol{text-align:center}
+  .subline{margin-inline:auto}
+  .cta-cifti{justify-content:center}
+}
+@media (max-width:600px){
+  .cta-cifti{flex-direction:column}
+  .cta-cifti .btn{width:100%;justify-content:center}
+  .bolum{padding:64px 0}
+  .ust-satir{flex-wrap:wrap}
+  .taslak-ruzgar{margin-left:0}
+  .play-rozet,.rec-rozet{font-size:.68rem;padding:5px 11px}
+  .bant-yazi{white-space:normal;width:max-content;max-width:92%}
+  .paket{padding:24px 20px}
+  .iletisim-kart{padding:24px 20px}
+}

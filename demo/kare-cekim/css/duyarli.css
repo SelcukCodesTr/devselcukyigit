@@ -1,0 +1,29 @@
+/* ==========================================================================
+   duyarli.css — responsive kırılımlar (en son yüklenir, her şeyi ezer)
+   ========================================================================== */
+
+@media (max-width:1020px){
+  .adim-izgara{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adim:nth-child(2)::after,.adim:nth-child(4)::after{display:none}
+  .kare-izgara{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hero-izgara{grid-template-columns:1fr;gap:56px}
+  .kc-sahne{order:-1;min-height:300px}
+  .olcu-cizgi{right:8px}
+  .paket-izgara{grid-template-columns:1fr;max-width:520px}
+  .paket-kart.onerilen{order:-1}
+  .randevu-izgara{grid-template-columns:1fr}
+  .hero h1.viewfinder::before,.hero h1.viewfinder::after{display:none}
+}
+@media (max-width:600px){
+  .bolum{padding:64px 0}
+  .cta-cifti{flex-direction:column}
+  .cta-cifti .btn{width:100%;justify-content:center}
+  .adim-izgara{grid-template-columns:1fr}
+  .adim::after{display:none}
+  .kare-izgara{grid-template-columns:1fr}
+  .ust-satir{flex-wrap:wrap}
+  .taslak-ruzgar{margin-left:0;order:3}
+  .kc-teyplik{white-space:normal;width:max-content;max-width:90%}
+}

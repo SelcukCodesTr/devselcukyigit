@@ -1,0 +1,87 @@
+/* ==========================================================================
+   bilesenler.css — yeniden kullanılabilir bileşenler: hap butonlar,
+   öne çıkan rozet, iletişim kartı, ilerleme çubuğu, yukarı çık butonu,
+   scroll-reveal
+   ========================================================================== */
+
+/* ---------------- Butonlar (hap form — imza öğe) ---------------- */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--govde);font-weight:700;font-size:.98rem;
+  text-decoration:none;cursor:pointer;
+  padding:14px 26px;border-radius:999px;
+  transition:transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.btn-dolu{
+  background:var(--mercana);color:#fff;
+  box-shadow:0 6px 16px rgba(255,107,92,.35);
+}
+.btn-dolu:hover{background:var(--mercana-koyu);transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,107,92,.4)}
+.btn-hat{color:var(--kakao);border:2px solid rgba(122,106,88,.5)}
+.btn-hat:hover{border-color:var(--mercana);color:var(--mercana-koyu);transform:translateY(-2px)}
+.btn-hap{padding:12px 22px;font-size:.92rem}
+.btn-hap-ice{border:2px solid var(--deniz);color:var(--deniz-koyu)}
+.btn-hap-ice:hover{background:var(--deniz);color:#fff;transform:translateY(-2px)}
+
+/* ---------------- Öne çıkan rozet (paket/hizmet kartı) ---------------- */
+.one-cikan{
+  border:2.5px solid var(--mercana)!important;
+  box-shadow:0 12px 30px rgba(255,107,92,.16)!important;
+}
+.one-rozet{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--aycicegi);color:var(--kakao);
+  font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 14px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 4px 10px rgba(51,38,26,.15);
+}
+
+/* ---------------- İletişim kartı ---------------- */
+.iletisim-kart{
+  background:var(--krem);color:var(--kakao);
+  border-radius:24px;padding:30px;
+  box-shadow:0 14px 34px rgba(0,0,0,.35);
+}
+.iletisim-kart h3{font-family:var(--display);font-weight:700;font-size:1.15rem}
+.iletisim-kart ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.iletisim-kart li{display:flex;gap:12px;align-items:flex-start;font-size:.94rem;color:#5A4A3A}
+.iletisim-kart li strong{color:var(--kakao)}
+.iletisim-kart li a{color:var(--mercana-koyu);text-decoration:none;font-weight:700}
+.iletisim-kart li a:hover{text-decoration:underline}
+.ad-taslak{font-family:var(--govde);font-size:.78rem;font-weight:600;color:var(--ikincil);letter-spacing:.02em}
+.iletisim-kart li .no{
+  flex:0 0 26px;height:26px;border-radius:50%;
+  background:var(--mercana);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:.8rem;
+}
+.yer-tutucu{
+  margin-top:18px;
+  border:2px dashed rgba(122,106,88,.4);border-radius:16px;
+  padding:12px 14px;font-size:.82rem;color:var(--ikincil);
+  display:flex;gap:10px;align-items:center;
+}
+.yer-tutucu svg{flex:0 0 18px;color:var(--uzum)}
+
+/* ---------------- Kaydırma çubuğu + yukarı çık butonu ---------------- */
+.ilerleme{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background:rgba(51,38,26,.08);pointer-events:none}
+.ilerleme span{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,var(--mercana),var(--aycicegi),var(--deniz),var(--uzum));
+  background-size:300% 100%;
+}
+
+.yukari-cik{
+  position:fixed;bottom:28px;right:28px;z-index:55;
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--mercana);color:#fff;
+  box-shadow:0 8px 24px rgba(51,38,26,.3);
+  opacity:0;visibility:hidden;transform:translateY(16px) scale(.85);
+  transition:opacity .35s ease,transform .35s cubic-bezier(.22,.9,.3,1),visibility .35s;
+}
+.yukari-cik.goster{opacity:1;visibility:visible;transform:none}
+.yukari-cik:hover{background:var(--mercana-koyu);transform:translateY(-3px)}
+
+/* ---------------- Görünür çıkmak (IntersectionObserver .goster ekliyor) ---------------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.9,.3,1)}
+.reveal.goster{opacity:1;transform:none}

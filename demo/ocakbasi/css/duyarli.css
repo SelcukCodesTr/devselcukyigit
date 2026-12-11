@@ -1,0 +1,21 @@
+/* ==========================================================================
+   duyarli.css — responsive kırılımlar (en son yüklenir, her şeyi ezer)
+   ========================================================================== */
+
+@media (max-width:900px){
+  .hero-izgara{grid-template-columns:1fr}
+  .ocak-sahne{order:-1;min-height:240px}
+  .ocak-halka{width:200px;height:200px}
+  .ocak-halka .ic{width:150px;height:150px}
+  .hakkinda-izgara{grid-template-columns:1fr}
+  .galeri-izgara{grid-template-columns:1fr 1fr}
+  .iletisim-izgara{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .cta-cifti{flex-direction:column}
+  .cta-cifti .btn{width:100%;justify-content:center}
+  .galeri-izgara{grid-template-columns:1fr}
+  .menu-satir{flex-wrap:wrap}
+  .menu-satir .ad{white-space:normal}
+  .bolum{padding:64px 0}
+}
