@@ -23,9 +23,9 @@ const SITE = {
 
   // videoIds: auto-updated by GitHub Actions (.github/scripts/yt-sync.mjs).
   // Order: most viewed first, then latest. Do not edit by hand.
-  // gameIds: game/personal content — the bot EXCLUDES these from videoIds;
-  // they are shown in the "Game Development" section (en/index.html #game-videos).
-  // Duplicates are removed (best-viewed version kept).
+  // gameIds: videos NEVER shown on the site (games/personal content).
+  // The bot never puts these IDs into videoIds (even if titles change).
+  // To hide a new video, add its ID here.
   youtube: {
     channelId: "UC1osc34xfn25nQWS-GTEjig",
     videoIds: [

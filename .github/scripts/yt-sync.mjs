@@ -122,9 +122,9 @@ for (const v of videos.values()) {
 }
 
 /* --- 5. Filtrele: ana bölüm profesyonel içerik gösterir.
+   - gameIds'teki videolar (config: "sitede gösterilmeyecekler") ASLA giremez.
    - Oyun/kişisel deneme videoları (başlıkta "oyun", "game", "matrix") ELENECEK —
-     bunlar "Oyun Geliştirme" bölümünde (config: gameIds) gösterilir.
-   - gameIds'teki videolar (dupe'lar dahil) ASLA videoIds'e giremez.
+     bu videolar sitede hiç gösterilmez.
    - Başlığı not taslağı gibi görünenler (ör. "Hero altına yeni section.") ELENECEK —
      kanal içeriği değil, yayınlanmamış taslak. --- */
 const GAME_PATTERNS = /\b(oyun|game|matrix|valorant|fps|rpg)\b/i;

@@ -225,15 +225,9 @@
   const ytEl = document.getElementById("yt-videos");
   // Liste artık GitHub Action ile otomatik güncelleniyor (en çok izlenenler +
   // yeniler). RSS'ten tarayıcıda çekme denemesi kaldırıldı (CORS + heuristik).
-  // Oyun/kişisel videolar (gameIds) bot tarafından videoIds'e ALINMAZ;
-  // bunlar "Oyun Geliştirme" bölümünde (#game-videos) gösterilir.
+  // Not: oyun/kişisel videolar bot tarafından videoIds'e alınmaz (filtre:
+  // .github/scripts/yt-sync.mjs) — sitede gösterilmezler.
   if (ytEl) ytEl.innerHTML = manualVideos();
-  const gameEl = document.getElementById("game-videos");
-  if (gameEl) {
-    gameEl.innerHTML = manualGameVideos();
-    // Oyun içeriği yoksa bölümü gizle (boş grid görünmesin)
-    if (gameEl.innerHTML.trim()) document.getElementById("games-section").style.display = "";
-  }
   // YouTube "lite embed": önce kapak görseli gösterilir, tıklayınca
   // iframe yüklenir. Embed hatası (153 vb.) sayfayı hiç etkilemez;
   // köşedeki ↗ simgesi videoyu YouTube'da açar.
@@ -261,15 +255,9 @@
     });
   }
   ytClickHandler(ytEl);
-  ytClickHandler(gameEl);
   function manualVideos() {
     const ids = SITE.youtube.videoIds.filter(id => !id.includes("ID_"));
     if (!ids.length) return `<p class="yt-placeholder" style="grid-column:1/-1">${ui.ytEmpty}</p>`;
-    return ids.map(ytIframe).join("");
-  }
-  function manualGameVideos() {
-    const ids = (SITE.youtube.gameIds || []).filter(id => !id.includes("ID_"));
-    if (!ids.length) return "";
     return ids.map(ytIframe).join("");
   }
 
