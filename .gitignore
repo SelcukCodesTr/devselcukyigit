@@ -1,6 +1,8 @@
 node_modules/
 .env
-node_modules/
-.env
-video.mp4
 video-frame.png
+
+# Projeye ilgisiz yerel çalışma dosyaları (balta Blender denemeleri vs.)
+balta_v2.blend
+balta_v2.blend1
+*.blend1

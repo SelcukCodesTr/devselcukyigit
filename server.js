@@ -37,10 +37,11 @@ const SITE_NAME = "Selçuk Yiğit";           // config.js ile aynı tutun
 // (ya da siteyi açıp config'i düzenledikten sonra burayı güncelleyin).
 const KNOWLEDGE = `
 Hizmetler: Web sitesi geliştirme, mobil uygulama, yapay zeka çözümleri, özel yazılım.
+Hizmet paketleri: Landing Page 1.500 TL'den (1-2 günde teslim), AI Otomasyon & Bot 5.000 TL'den, E-Ticaret Başlangıç 8.000 TL'den, Web→Android Dönüşüm 10.000 TL'den (Play Store yayınlama dahil). Kesin fiyat için teklif formu doldurulmalıdır.
+Projeler: Diggo e-ticaret storefront (Next.js), JarvisCore yerel AI ajan platformu (açık kaynak), Yıldızsavar Google Play uzay oyunu, English Word Rally eğitim uygulaması.
 Genel fiyat aralıkları: tanıtım web sitesi 15.000-40.000 TL, kurumsal/e-ticaret sitesi 40.000-120.000 TL, özel yazılım ve oyun projeleri 100.000 TL ve üzeri. Kesin fiyat için teklif formu doldurulmalıdır.
 Süre: basit siteler 1-2 hafta, büyük projeler birkaç ay. Revizyonlar kapsam dahilinde ücretsiz.
 Uzaktan çalışılıyor; iletişim WhatsApp, e-posta veya online toplantı ile.
-İletişim: E-posta, telefon ve WhatsApp üzerinden ulaşılabilir.
 Teklif almak için iletişim sayfasındaki form doldurulabilir.
 `
 

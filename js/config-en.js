@@ -21,20 +21,30 @@ const SITE = {
     youtube: "https://www.youtube.com/@selcukcodes"
   },
 
+  // List is auto-updated by GitHub Actions (.github/scripts/yt-sync.mjs).
+  // Order: most viewed first, then latest. Do not edit by hand.
   youtube: {
-    auto: false,
     channelId: "UC1osc34xfn25nQWS-GTEjig",
     videoIds: [
-      "vvyPBfWGLVA", "z6gYV_PpxQg", "JAHIXwv-mHg", "Ly4sDgWnafU",
-      "vddAHA8wPDE", "l_bVrJwP4bM", "rxbzlFuF10Y", "vh0728X9Blc"
+      "O8zr8lOirY4",
+      "Qe5QiXhmKns",
+      "Ly4sDgWnafU",
+      "l_bVrJwP4bM",
+      "vddAHA8wPDE",
+      "z6gYV_PpxQg",
+      "JAHIXwv-mHg",
+      "61j-qy496-k",
+      "JXyCCSDdU9A"
     ]
   },
 
   stats: [
-    { value: "4+",    label: "Completed Projects" },
-    { value: "2+",    label: "Years of Experience" },
+    { value: "11",    label: "Projects" },
+    { value: "8",     label: "Websites" },
+    { value: "2",     label: "Web Apps" },
+    { value: "1",     label: "Play Store Game" },
     { value: "1100+", label: "Automated Tests" },
-    { value: "1",     label: "Google Play Game" }
+    { value: "2+",    label: "Years of Experience" }
   ],
 
   services: [

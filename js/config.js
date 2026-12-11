@@ -30,30 +30,34 @@ const SITE = {
   },
 
   /* --- YouTube --- */
+  // Liste GITHUB ACTIONS ile otomatik güncellenir (.github/scripts/yt-sync.mjs,
+  // her Pazartesi 06:00 UTC + elle tetiklenebilir). Sıra: önce en çok
+  // izlenenler, sonra en yeni videolar. Bu diziyi elle düzenlemeyin.
   youtube: {
-    // "auto": kanal ID'nizi girerseniz en son videolar otomatik gelir.
-    // "manual": false yapıp videoId listesi girerseniz seçtikleriniz gösterilir.
-    auto: false,   // RSS tarayıcıdan okunamıyor (CORS); videoIds kullanılıyor
     channelId: "UC1osc34xfn25nQWS-GTEjig",
-    // Kanalınızın son videoları (youtube.com/@selcukcodes → video linklerindeki ID'ler)
     videoIds: [
-      "xvnSgeP7-co",
-      "vvyPBfWGLVA",
+      "O8zr8lOirY4",
+      "Qe5QiXhmKns",
+      "Ly4sDgWnafU",
+      "l_bVrJwP4bM",
+      "vddAHA8wPDE",
       "z6gYV_PpxQg",
       "JAHIXwv-mHg",
-      "Ly4sDgWnafU",
-      "vddAHA8wPDE",
-      "l_bVrJwP4bM",
-      "rxbzlFuF10Y"
+      "61j-qy496-k",
+      "JXyCCSDdU9A"
     ]
   },
 
   /* --- İstatistikler (ana sayfada gösterilir) --- */
+  // "Web Sitesi" sayısı config'teki demo/tanıtım sitesi sayısıdır (şu an 8).
+  // Yeni proje ekleyince bu sayıları ve "projects" listesini birlikte güncelleyin.
   stats: [
-    { value: "4+",    label: "Tamamlanan Proje" },
-    { value: "2+",    label: "Yıl Deneyim" },
+    { value: "11",    label: "Proje" },
+    { value: "8",     label: "Web Sitesi" },
+    { value: "2",     label: "Web Uygulaması" },
+    { value: "1",     label: "Play Store Oyunu" },
     { value: "1100+", label: "Otomatik Test" },
-    { value: "1",     label: "Google Play Oyunu" }
+    { value: "2+",    label: "Yıl Deneyim" }
   ],
 
   /* --- Hizmetler / Ürünler (ana sayfa + teklif formunda kullanılır) --- */

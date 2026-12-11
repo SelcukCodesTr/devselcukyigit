@@ -220,23 +220,9 @@
 
   // --- YouTube ---
   const ytEl = document.getElementById("yt-videos");
-  if (ytEl) {
-    if (SITE.youtube.auto && SITE.youtube.channelId && !SITE.youtube.channelId.includes("xxx")) {
-      // Kanal ID'si girilmişse RSS'ten son videoları çek (API anahtarı gerekmez)
-      const chId = SITE.youtube.channelId;
-      ytEl.innerHTML = '<p style="color:var(--muted)">Videolar yükleniyor...</p>';
-      fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${chId}`)
-        .then(r => r.text())
-        .then(xml => {
-          const ids = [...xml.matchAll(/<yt:videoId>([^<]+)<\/yt:videoId>/g)].slice(0, 6).map(m => m[1]);
-          if (!ids.length) throw new Error("video yok");
-          ytEl.innerHTML = ids.map(id => ytIframe(id)).join("");
-        })
-        .catch(() => { ytEl.innerHTML = manualVideos(); });
-    } else {
-      ytEl.innerHTML = manualVideos();
-    }
-  }
+  // Liste artık GitHub Action ile otomatik güncelleniyor (en çok izlenenler +
+  // yeniler). RSS'ten tarayıcıda çekme denemesi kaldırıldı (CORS + heuristik).
+  if (ytEl) ytEl.innerHTML = manualVideos();
   // YouTube "lite embed": önce kapak görseli gösterilir, tıklayınca
   // iframe yüklenir. Embed hatası (153 vb.) sayfayı hiç etkilemez;
   // köşedeki ↗ simgesi videoyu YouTube'da açar.
