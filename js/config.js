@@ -124,6 +124,21 @@ const SITE = {
       featured: true
     },
     {
+      slug: "uzay-site",
+      period: "2026 —",
+      title: "KEŞİF — Derin Uzay Programı",
+      desc: "Gezegenlerden ötegezegenlere, yıldız tozundan kara deliklere: otonom gözlem ve keşif ağıyla evreni anlatan derin uzay sitesi. Prosedürel hero sahnesi + N-body evren simülatörü gerçek zamanlı çalışıyor.",
+      detail: "KEŞİF Derin Uzay Programı, uzay keşfini anlatan etkileşimli tek sayfalık deneyim: prosedürel hero sahnesi ve N-body evren simülatörü tarayıcıda gerçek zamanlı çalışıyor; otonom gözlem, kuantum haberleşme ve yaşam desteği bölümleri derin uzay misyonlarını anlatıyor. Tamamen statik ve yerel çalışan yapı (harici bağımlılık yok), mobil öncelikli düzen.",
+      tags: ["Web", "Simülasyon", "Prosedürel", "Uzay"],
+      image: "img/uzay-site/hero.png",
+      tabs: [
+        { label: "Hero & Simülasyon", images: ["img/uzay-site/hero.png", "img/uzay-site/galaxy.png"] },
+        { label: "Etkileşim", images: ["img/uzay-site/sandbox.png"] }
+      ],
+      link: "",
+      featured: true
+    },
+    {
       slug: "yildizsavar",
       period: "Şub — Haz 2026",
       title: "Yıldızsavar: Space Shooter",
