@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEŞİF — Derin Uzay Programı | Yıldızların Ötesine</title>
+<meta name="description" content="KEŞİF Derin Uzay Programı: gezegenlerden ötegezegenlere, yıldız tozundan kara deliklere — otonom gözlem ve keşif ağıyla evreni anlamak.">
+<meta name="theme-color" content="#04060d">
+<meta property="og:title" content="KEŞİF — Derin Uzay Programı">
+<meta property="og:description" content="Yıldızların ötesine: otonom gözlem, kuantum haberleşme ve yaşam desteğiyle derin uzay keşfi.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%2367e8f9'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='5.5' fill='none' stroke='%23a78bfa' stroke-width='2' transform='rotate(-24 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#hero" aria-label="KEŞİF — başa dön">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="6" fill="url(#bg1)"/>
+        <ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="url(#bg2)" stroke-width="2" transform="rotate(-24 16 16)"/>
+        <defs>
+          <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+          <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+        </defs>
+      </svg>
+      <span class="brand-name">KEŞİF</span>
+    </a>
+    <nav class="nav-links" aria-label="Ana gezinme">
+      <a href="#gezegenler">Gezegenler</a>
+      <a href="#veriler">Rakamlarla Evren</a>
+      <a href="#misyonlar">Misyonlar</a>
+      <a href="#sistemler">Sistemler</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn btn-ghost btn-sm" id="btnSandbox" aria-pressed="false">Simülasyon</button>
+      <a class="btn btn-primary btn-sm" href="#katil">Katıl</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menüyü aç">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav aria-label="Mobil gezinme">
+    <a href="#gezegenler">Gezegenler</a>
+    <a href="#veriler">Rakamlarla Evren</a>
+    <a href="#misyonlar">Misyonlar</a>
+    <a href="#sistemler">Sistemler</a>
+    <a class="btn btn-primary" href="#katil">Misyona Katıl</a>
+  </nav>
+</div>
+
+<main>
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="hero">
+    <canvas id="sahne" aria-hidden="true"></canvas>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow" data-hero><span class="pulse-dot" aria-hidden="true"></span>Derin Uzay Ağı · 7 İstasyon Çevrimiçi</p>
+      <h1 class="hero-title">
+        <span class="line"><span class="line-inner">Yıldızların</span></span>
+        <span class="line"><span class="line-inner"><em>Ötesine</em></span></span>
+      </h1>
+      <p class="lead" data-hero>KEŞİF, insanlığın derin uzay hayalini gerçekliğe dönüştüren otonom gözlem ve keşif programıdır. Gezegenlerden ötegezegenlere, yıldız tozundan kara deliklere — evreni anlamak için buradayız.</p>
+      <div class="hero-cta" data-hero>
+        <a class="btn btn-primary" href="#misyonlar">Misyonu Keşfet
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#gezegenler">Gezegenleri İncele</a>
+      </div>
+      <div class="hero-hud" data-hero aria-hidden="true">
+        <div class="hud-chip hud-chip--a"><span class="hud-k">Hedef</span><span class="hud-v">Sagittarius A*</span></div>
+        <div class="hud-chip hud-chip--b"><span class="hud-k">Menzil</span><span class="hud-v">26.000 ışık yılı</span></div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#gezegenler" aria-label="Aşağı kaydır">
+      <span class="scroll-cue-line" aria-hidden="true"></span><span class="scroll-cue-txt">kaydır</span>
+    </a>
+  </section>
+
+  <!-- ═══════════ TİCKER ═══════════ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Işık, Proxima Centauri'ye 4,24 yılda ulaşır</span><span class="tick-sep">✦</span>
+      <span>Samanyolu'nda yaklaşık 200 milyar yıldız var</span><span class="tick-sep">✦</span>
+      <span>Ay, her yıl 3,8 cm kadar uzaklaşıyor</span><span class="tick-sep">✦</span>
+      <span>ISS her 90 dakikada Dünya'yı bir kez dolaşır</span><span class="tick-sep">✦</span>
+      <span>JWST, 1,5 milyon km ötedeki L2 noktasında süzülüyor</span><span class="tick-sep">✦</span>
+      <span>Bir nötron yıldızının çay kaşığı ≈ 1 milyar ton</span><span class="tick-sep">✦</span>
+      <span>Venüs'te bir gün, bir yıldan uzundur</span><span class="tick-sep">✦</span>
+      <span>Gözlenebilir evren 93 milyar ışık yılı çapındadır</span><span class="tick-sep">✦</span>
+      <span>Işık, Proxima Centauri'ye 4,24 yılda ulaşır</span><span class="tick-sep">✦</span>
+      <span>Samanyolu'nda yaklaşık 200 milyar yıldız var</span><span class="tick-sep">✦</span>
+      <span>Ay, her yıl 3,8 cm kadar uzaklaşıyor</span><span class="tick-sep">✦</span>
+      <span>ISS her 90 dakikada Dünya'yı bir kez dolaşır</span><span class="tick-sep">✦</span>
+      <span>JWST, 1,5 milyon km ötedeki L2 noktasında süzülüyor</span><span class="tick-sep">✦</span>
+      <span>Bir nötron yıldızının çay kaşığı ≈ 1 milyar ton</span><span class="tick-sep">✦</span>
+      <span>Venüs'te bir gün, bir yıldan uzundur</span><span class="tick-sep">✦</span>
+      <span>Gözlenebilir evren 93 milyar ışık yılı çapındadır</span><span class="tick-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ GEZEGENLER ═══════════ -->
+  <section class="section" id="gezegenler">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Keşif Hedefleri</p>
+        <h2>Gezegenlerden Kara Deliklere — <em>Evrenin Vitrini</em></h2>
+        <p class="lede">Kızıl tozdan halkalı güzellliğe, mavi dev fırtınalardan karanlık merkeze: programın gözlem listesindeki altı durağı tanı.</p>
+      </div>
+      <div class="planet-grid">
+        <article class="planet-card" data-reveal data-tilt>
+          <div class="planet-visual" aria-hidden="true"><div class="planet planet--mars"></div></div>
+          <div class="planet-info">
+            <div class="planet-head"><h3>Mars</h3><span class="tag tag--mars">Sonraki Durak</span></div>
+            <dl class="planet-data">
+              <div><dt>Güneş'e uzaklık</dt><dd>228 mn km</dd></div>
+              <div><dt>Çap</dt><dd>6.779 km</dd></div>
+              <div><dt>Uydu</dt><dd>2</dd></div>
+              <div><dt>Yüzey sıcaklığı</dt><dd>−140…+20 °C</dd></div>
+            </dl>
+            <p class="planet-note">Vadileri, kutup buzulları ve en derin volkanıyla sismik mirası koruyan kızıl dünya.</p>
+          </div>
+        </article>
+        <article class="planet-card" data-reveal data-tilt>
+          <div class="planet-visual" aria-hidden="true"><div class="planet planet--jupiter"></div></div>
+          <div class="planet-info">
+            <div class="planet-head"><h3>Jüpiter</h3><span class="tag tag--jup">Sistemin Devi</span></div>
+            <dl class="planet-data">
+              <div><dt>Güneş'e uzaklık</dt><dd>778 mn km</dd></div>
+              <div><dt>Çap</dt><dd>139.820 km</dd></div>
+              <div><dt>Uydu</dt><dd>95</dd></div>
+              <div><dt>Bulut sıcaklığı</dt><dd>−110 °C</dd></div>
+            </dl>
+            <p class="planet-note">350 yıldır süren Büyük Kırmızı Leke'si ve 95 uydusuyla mini bir güneş sistemi.</p>
+          </div>
+        </article>
+        <article class="planet-card" data-reveal data-tilt>
+          <div class="planet-visual" aria-hidden="true">
+            <div class="planet planet--saturn"></div>
+            <div class="saturn-ring" aria-hidden="true"></div>
+          </div>
+          <div class="planet-info">
+            <div class="planet-head"><h3>Satürn</h3><span class="tag tag--sat">Halkalı Güzellik</span></div>
+            <dl class="planet-data">
+              <div><dt>Güneş'e uzaklık</dt><dd>1,43 mr km</dd></div>
+              <div><dt>Çap</dt><dd>116.460 km</dd></div>
+              <div><dt>Uydu</dt><dd>146</dd></div>
+              <div><dt>Bulut sıcaklığı</dt><dd>−140 °C</dd></div>
+            </dl>
+            <p class="planet-note">Buz ve kaya tozundan 280.000 km çapında halkalar; yoğunluğu suyun yarısından az.</p>
+          </div>
+        </article>
+        <article class="planet-card" data-reveal data-tilt>
+          <div class="planet-visual" aria-hidden="true"><div class="planet planet--neptun"></div></div>
+          <div class="planet-info">
+            <div class="planet-head"><h3>Neptün</h3><span class="tag tag--npt">Fırtına Okyanusu</span></div>
+            <dl class="planet-data">
+              <div><dt>Güneş'e uzaklık</dt><dd>4,5 mr km</dd></div>
+              <div><dt>Çap</dt><dd>49.244 km</dd></div>
+              <div><dt>Uydu</dt><dd>16</dd></div>
+              <div><dt>Rüzgâr hızı</dt><dd>2.100 km/sa</dd></div>
+            </dl>
+            <p class="planet-note">Güneş sistemi'nin en hızlı rüzgârları; metan bulutları ve dev dalgalarla süpürür.</p>
+          </div>
+        </article>
+        <article class="planet-card" data-reveal data-tilt>
+          <div class="planet-visual" aria-hidden="true"><div class="planet planet--trappist"></div></div>
+          <div class="planet-info">
+            <div class="planet-head"><h3>TRAPPIST-1e</h3><span class="tag tag--tra">Yaşanabilir Aday</span></div>
+            <dl class="planet-data">
+              <div><dt>Uzaklık</dt><dd>40 ışık yılı</dd></div>
+              <div><dt>Çap</dt><dd>≈ Dünya boyu</dd></div>
+              <div><dt>Yıl uzunluğu</dt><dd>18,8 gün</dd></div>
+              <div><dt>Su</dt><dd>Sıvı su adayı</dd></div>
+            </dl>
+            <p class="planet-note">Kızıl cüdesinin konforlu bölgesinde; kütleçekim-kilizlenme ve buhar atmosferi sinyali izleniyor.</p>
+          </div>
+        </article>
+        <article class="planet-card" data-reveal data-tilt>
+          <div class="planet-visual" aria-hidden="true">
+            <div class="bh"><div class="bh-disk"></div><div class="bh-core"></div></div>
+          </div>
+          <div class="planet-info">
+            <div class="planet-head"><h3>Sagittarius A*</h3><span class="tag tag--bh">Karanlık Merkez</span></div>
+            <dl class="planet-data">
+              <div><dt>Uzaklık</dt><dd>26.000 ışık yılı</dd></div>
+              <div><dt>Kütle</dt><dd>≈4 mn Güneş</dd></div>
+              <div><dt>Ufuk çapı</dt><dd>≈24 mn km</dd></div>
+              <div><dt>Keşif</dt><dd>1974 · radyo</dd></div>
+            </dl>
+            <p class="planet-note">Samanyolu'nun kalbindeki süperkütleli kara delik; 2022'de ilk görüntüsü çekildi.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ RAKAMLARLA EVREN ═══════════ -->
+  <section class="section section-stats" id="veriler">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Gözlem Verileri</p>
+        <h2>Rakamlarla <em>Evren</em></h2>
+        <p class="lede">Kamu kaynaklı ölçümler; program envanterinin ölçeği.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat" data-reveal>
+          <div class="stat-num"><span data-count="93" data-dec="0">0</span></div>
+          <p class="stat-label">MrY ışık yılı · gözlenebilir evrenin çapı</p>
+        </div>
+        <div class="stat" data-reveal>
+          <div class="stat-num"><span data-count="200" data-dec="0">0</span></div>
+          <p class="stat-label">MrY yıldız · yalnızca Samanyolu'nda</p>
+        </div>
+        <div class="stat" data-reveal>
+          <div class="stat-num"><span data-count="4.6" data-dec="1">0</span></div>
+          <p class="stat-label">MrY yıl · Güneş Sistemi'nin yaşı</p>
+        </div>
+        <div class="stat" data-reveal>
+          <div class="stat-num"><span data-count="5500" data-dec="0" data-suffix="+">0</span></div>
+          <p class="stat-label">onaylı ötegezegen · sayı her yıl büyüyor</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ MİSYONLAR ═══════════ -->
+  <section class="section" id="misyonlar">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Program Arşivi</p>
+        <h2>Misyonlar · <em>Zaman Çizgisi</em></h2>
+        <p class="lede">Sputnik'ten Mars'a, insanlığın gökyüzüne uzanan dokuz durak.</p>
+      </div>
+      <ol class="timeline" id="timeline">
+        <div class="t-line" id="tLine" aria-hidden="true"></div>
+        <li class="t-item" data-reveal><span class="t-dot" aria-hidden="true"></span>
+          <div class="t-card"><span class="t-year">1957</span><h3>Sputnik 1</h3>
+          <p>83,6 kg'lık pasif küre, 96 dakikalık yörüngesiyle uzay çağını açtı; sinyali 21 gün boyunca duyuldu.</p></div></li>
+        <li class="t-item" data-reveal><span class="t-dot" aria-hidden="true"></span>
+          <div class="t-card"><span class="t-year">1961</span><h3>Vostok 1 · Gagarin</h3>
+          <p>108 dakika: insanlık ilk kez gezegeninin çekiminden koptu ve mavi bir ufka baktı.</p></div></li>
+        <li class="t-item" data-reveal><span class="t-dot" aria-hidden="true"></span>
+          <div class="t-card"><span class="t-year">1969</span><h3>Apollo 11</h3>
+          <p>384.000 km, sekiz gün; 600 milyon seyirci önünde atılan adım "küçük"dü, izleyici kitlesi devatti.</p></div></li>
+        <li class="t-item" data-reveal><span class="t-dot" aria-hidden="true"></span>
+          <div class="t-card"><span class="t-year">1977</span><h3>Voyager Kardeşleri</h3>
+          <p>Büyük gezegen turu için fırlatıldı; ikisi de hâlâ konuşuyor — 2012 ve 2018'den beri yıldızlararası uzayda.</p></div></li>
+        <li class="t-item" data-reveal><span class="t-dot" aria-hidden="true"></span>
+          <div class="t-card"><span class="t-year">1990</span><h3>Hubble Uzay Teleskobu</h3>
+          <p>Atmosferin ötesine bakan göz: 30+ yılda 1,5 milyondan fazla gözlem, kozmolojinin yeniden yazımı.</p></div></li>
+        <li class="t-item" data-reveal><span class="t-dot" aria-hidden="true"></span>
+          <div class="t-card"><span class="t-year">1998</span><h3>Uluslararası Uzay İstasyonu</h3>
+          <p>2000'den beri kesintisiz insan varlığı; 30'dan fazla ulusun yörüngedeki ortak laboratuvarı.</p></div></li>
+        <li class="t-item" data-reveal><span class="t-dot" aria-hidden="true"></span>
+          <div class="t-card"><span class="t-year">2021</span><h3>JWST · James Webb</h3>
+          <p>Kızılötesi derin alanlar: 13,5 milyar yıl öncesine, ilk yıldız oluşumunun kıvılcımlarına bakıyor.</p></div></li>
+        <li class="t-item" data-reveal><span class="t-dot" aria-hidden="true"></span>
+          <div class="t-card"><span class="t-year">2026</span><h3>Artemis · Ay'a Dönüş</h3>
+          <p>Mürettebatlı Ay geçişi ve güney kutbu inişi hedefi; insanlı derin uzayın kapısının eşiğinde.</p></div></li>
+        <li class="t-item t-item--goal" data-reveal><span class="t-dot t-dot--goal" aria-hidden="true"></span>
+          <div class="t-card"><span class="t-year">2040'lar<span class="badge-goal">HEDEF</span></span><h3>Mars · Kırmızı İniş</h3>
+          <p>Programın nihaî ufku: mürettebatlı Mars missiyonu. İlk ayak izleri yeni bir türün başlangıcı olacak.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══════════ SİSTEMLER ═══════════ -->
+  <section class="section" id="sistemler">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Donanım ve Altyapı</p>
+        <h2>Gemiyi Uçuran <em>Dört Sistem</em></h2>
+        <p class="lede">Derin uzayda mürettebat ve veri: otonom, güvenli ve sürekli.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat" data-reveal data-tilt>
+          <div class="feat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 20 14 6l4 3L8 20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 3.5 17 2l3 4-1.5 2.5M6 17l1 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Derin Uzay Gözlemi</h3>
+          <p>12 m'lik optik dizi ve yedi istasyonluk radyo ağı, ışıkyılı ölçeğinde haritalama üretir; gece gökyüzü her gece yeniden taranır.</p>
+        </article>
+        <article class="feat" data-reveal data-tilt>
+          <div class="feat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4.4" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-22 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.4" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(28 12 12)"/></svg>
+          </div>
+          <h3>Kuantum Haberleşme</h3>
+          <p>L2 yörünge aynasından yer istasyonlarına kuantum anahtar dağıtımı: düşük gecikmeli, kırılamaz bağlantı.</p>
+        </article>
+        <article class="feat" data-reveal data-tilt>
+          <div class="feat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Otonom Seyrüsefer</h3>
+          <p>Yıldız izleyicileri ve otonom karar motoru, mürettebatsız missiyonlarda binlerce manevrayı insan müdahalesi olmadan planlar.</p>
+        </article>
+        <article class="feat" data-reveal data-tilt>
+          <div class="feat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21c-4 0-7-2.8-7-7 0-4.7 4.2-8.6 7-12 2.8 3.4 7 7.3 7 12 0 4.2-3 7-7 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11v6M9.5 14.5 12 12l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Yaşam Desteği</h3>
+          <p>%98 döngüsel su geri kazanımı ve biyorejenik oksijen üretimi; 1.000 günlük yüzey ikameti için tasarlandı.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ KATIL / CTA ═══════════ -->
+  <section class="section" id="katil">
+    <div class="wrap">
+      <div class="cta-panel" data-reveal>
+        <div class="cta-glow" aria-hidden="true"></div>
+        <p class="kicker">Görev Katılımı</p>
+        <h2>Sıradaki Misyon <em>Sensin</em></h2>
+        <p class="lead">Görev brifingleri, canlı yayınlar ve keşif bildirimleri e-postana gelsin. Ay döngüsüne katıl — ilk yayın yeni ayda.</p>
+        <form class="cta-form" id="kayitForm" novalidate>
+          <label class="sr-only" for="kayitEmail">E-posta adresin</label>
+          <input id="kayitEmail" type="email" name="email" placeholder="adr@ornek.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Kayıt Ol</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        <p class="form-fine">Spam yok; yalnızca görev bildirimleri. İstediğin an çık.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#hero" aria-label="KEŞİF — başa dön">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="6" fill="url(#bg3)"/>
+          <ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="url(#bg4)" stroke-width="2" transform="rotate(-24 16 16)"/>
+          <defs>
+            <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+            <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name">KEŞİF</span>
+      </a>
+      <p>Derin uzay programı — hayal gücü ile bilimin kesiştiği yer. Bu tanıtım sayfası, qwen4 otonom üretim protokolüyle üretildi.</p>
+    </div>
+    <nav class="foot-col" aria-label="Program bağlantıları">
+      <h4>Program</h4>
+      <a href="#gezegenler">Gezegenler</a>
+      <a href="#veriler">Rakamlarla Evren</a>
+      <a href="#misyonlar">Misyonlar</a>
+      <a href="#sistemler">Sistemler</a>
+    </nav>
+    <nav class="foot-col" aria-label="Dış kaynaklar">
+      <h4>Kaynaklar</h4>
+      <a href="https://science.nasa.gov" target="_blank" rel="noopener">NASA Science</a>
+      <a href="https://www.esa.int" target="_blank" rel="noopener">ESA</a>
+      <a href="https://www.jpl.nasa.gov" target="_blank" rel="noopener">JPL</a>
+      <a href="https://exoplanetarchive.ipac.caltech.edu" target="_blank" rel="noopener">Ötegezegen Arşivi</a>
+    </nav>
+    <div class="foot-col">
+      <h4>İletişim</h4>
+      <a href="mailto:merhaba@kesif.uzay">merhaba@kesif.uzay</a>
+      <a href="https://github.com/SelcukCodesTr/kesif-uzay-site" target="_blank" rel="noopener">GitHub deposu</a>
+      <a href="#katil">Görev bülteni</a>
+      <a href="#hero">Başa dön</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="yil">2026</span> KEŞİF Derin Uzay Programı</span>
+    <span>Örnek tanıtım sitesi — sayısal veriler kamu kaynaklıdır.</span>
+  </div>
+</footer>
+
+<aside class="sb-panel" id="sbPanel" hidden aria-label="Evren simülasyonu kontrolleri">
+  <div class="sb-head">
+    <span class="sb-title">EVREN SİMÜLASYONU</span>
+    <span class="sb-count" id="simCount">— cisim</span>
+    <button class="sb-close" id="simClose" aria-label="Simülasyonu kapat">✕</button>
+  </div>
+  <div class="sb-group">
+    <p class="sb-label">Görünüm</p>
+    <div class="sim-views" role="group" aria-label="Görünüm seçimi">
+      <button class="chip on" data-view="solar">Güneş Sistemi</button>
+      <button class="chip" data-view="trappist">TRAPPIST-1</button>
+      <button class="chip" data-view="proxima">Proxima</button>
+      <button class="chip" data-view="galaxy">Samanyolu</button>
+      <button class="chip" data-view="free">Serbest</button>
+    </div>
+  </div>
+  <div class="sb-group">
+    <p class="sb-label">Zaman</p>
+    <div class="sim-time">
+      <button class="sb-close" id="simPause" aria-label="Duraklat veya başlat">⏸</button>
+      <input type="range" id="simSpeed" min="0" max="100" value="30" aria-label="Zaman hızı">
+      <output id="simUnit">—/s</output>
+    </div>
+  </div>
+  <div class="sb-group">
+    <p class="sb-label">Ekle · bilinen + teori</p>
+    <div class="sim-spawns">
+      <button class="chip" data-spawn="rock">Kayaç</button>
+      <button class="chip" data-spawn="gas">Gaz</button>
+      <button class="chip" data-spawn="ice">Buz</button>
+      <button class="chip" data-spawn="star">Yıldız</button>
+      <button class="chip" data-spawn="bigstar">Ağır yıldız</button>
+      <button class="chip" data-spawn="bh">Kara delik</button>
+      <button class="chip" data-spawn="ns">Nötron yıldızı</button>
+      <button class="chip" data-spawn="comet">Kuyrukluyıldız</button>
+      <button class="chip chip-theory" data-spawn="wormhole">Solucuk · teori</button>
+    </div>
+    <label class="sb-row sb-check"><input type="checkbox" id="simDM"> Karanlık madde · teori (galaksi)</label>
+    <label class="sb-row sb-check"><input type="checkbox" id="simTrails" checked> Yörünge izleri</label>
+  </div>
+  <div class="sb-group sim-card" id="simCard" hidden>
+    <div class="sim-card-head">
+      <span class="sb-label">Seçili: <b id="simSelName">—</b></span>
+      <span class="sim-tag" id="simSelTag"></span>
+    </div>
+    <dl class="sim-data" id="simSelData"></dl>
+    <p class="sim-note" id="simSelNote"></p>
+    <div class="sb-btns"><button class="btn btn-ghost btn-sm sb-danger" id="simExplode" hidden>Süpernova patlat</button></div>
+  </div>
+  <div class="sb-group">
+    <p class="sb-label">Olay günlüğü</p>
+    <ul class="sim-log" id="simLog"></ul>
+  </div>
+  <p class="sb-hint" id="simFoot"></p>
+</aside>
+
+<script>
+  // file:// altında ES modüller engellenir (tarayıcı güvenliği) — sessiz ölüm yerine uyarı.
+  if (location.protocol === 'file:') {
+    document.addEventListener('DOMContentLoaded', function () {
+      var d = document.createElement('div');
+      d.className = 'file-warn';
+      d.innerHTML = '<strong>Bu sayfa file:// ile açıldı.</strong> Tarayıcılar dosya protokolünde ES modüllerini ' +
+        'engellediği için sahne ve sandbox çalışmaz. Çözüm: klasördeki <code>BASLAT.bat</code> (çift tık) ' +
+        'veya <code>http://127.0.0.1:8823</code> adresi.';
+      document.body.appendChild(d);
+    });
+  }
+</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

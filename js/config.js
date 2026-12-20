@@ -135,7 +135,7 @@ const SITE = {
         { label: "Hero & Simülasyon", images: ["img/uzay-site/hero.png", "img/uzay-site/galaxy.png"] },
         { label: "Etkileşim", images: ["img/uzay-site/sandbox.png"] }
       ],
-      link: "",
+      link: "demo/uzay-site/index.html",
       featured: true
     },
     {
