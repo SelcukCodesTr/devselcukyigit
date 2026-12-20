@@ -96,6 +96,21 @@ const SITE = {
       featured: true
     },
     {
+      slug: "uzay-site",
+      period: "2026 —",
+      title: "KEŞİF — Deep Space Program",
+      desc: "From planets to exoplanets, from stardust to black holes: a deep-space site told through an autonomous observation and discovery network. Procedural hero scene + N-body universe simulator run in real time.",
+      detail: "KEŞİF Deep Space Program is an interactive single-page experience about space exploration: a procedural hero scene and an N-body universe simulator run live in the browser; autonomous observation, quantum communication and life-support sections narrate deep-space missions. Fully static and locally runnable (no external dependencies), mobile-first layout.",
+      tags: ["Web", "Simulation", "Procedural", "Space"],
+      image: "../img/uzay-site/hero.png",
+      tabs: [
+        { label: "Hero & Simulation", images: ["../img/uzay-site/hero.png", "../img/uzay-site/galaxy.png"] },
+        { label: "Interaction", images: ["../img/uzay-site/sandbox.png"] }
+      ],
+      link: "",
+      featured: true
+    },
+    {
       slug: "yildizsavar",
       period: "Feb — Jun 2026",
       title: "Yıldızsavar: Space Shooter",
