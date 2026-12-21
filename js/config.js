@@ -39,15 +39,15 @@ const SITE = {
   youtube: {
     channelId: "UC1osc34xfn25nQWS-GTEjig",
     videoIds: [
+      "Uj1oT3bWlEI",
       "VosQ41N9gHE",
+      "UydJN79ZhQ4",
+      "IV8YGCQYxDU",
       "m6oPdimkKMg",
-      "l_bVrJwP4bM",
-      "Ly4sDgWnafU",
-      "z6gYV_PpxQg",
-      "61j-qy496-k",
-      "JXyCCSDdU9A",
-      "vvyPBfWGLVA",
-      "JkfMB4hMgww"
+      "BWRChXcOLVM",
+      "2HqTk8mdxxQ",
+      "_6w4sqgcGhs",
+      "qJ9qxIF9FFs"
     ],
     gameIds: [
       "dfZ3aES1YOY",
